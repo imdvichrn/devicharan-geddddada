@@ -1,22 +1,19 @@
 import { Link } from 'react-router-dom';
 import { SEOHead } from '@/components/SEOHead';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'motion/react';
 import { WindowChrome } from '@/components/WindowChrome';
 import { PageShell } from '@/components/PageShell';
-import {
-  ArrowLeft,
-  ExternalLink,
-} from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { TableOfContents } from '@/components/TableOfContents';
 
 const CANONICAL = 'https://geddadadevicharan.vercel.app/writing/monetization-of-10-year-studio';
-const TITLE = 'Monetization of a 10-Year Studio: Chasing Longevity Over Short-Term Gains | Devicharan Geddada';
-const DESCRIPTION = 'A thoughtful reflection on sustainable solo software development, avoiding intrusive advertising, and the discipline required to build products that remain useful for a decade.';
+const TITLE = 'Sustainable Indie Software: Chasing Longevity Over Short-Term Gains | Devicharan Geddada';
+const DESCRIPTION = 'A thoughtful reflection on sustainable solo software development, avoiding intrusive advertising, and building durable tools that stay useful for years.';
 
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
-  headline: 'Monetization of a 10-Year Studio: Chasing Longevity Over Short-Term Gains',
+  headline: 'Sustainable Indie Software: Chasing Longevity Over Short-Term Gains',
   description: DESCRIPTION,
   datePublished: '2026-10-08',
   dateModified: '2026-10-08',
@@ -44,32 +41,9 @@ const articleSchema = {
   ],
 };
 
-const breadcrumbSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    {
-      '@type': 'ListItem',
-      position: 1,
-      name: 'Home',
-      item: 'https://geddadadevicharan.vercel.app/',
-    },
-    {
-      '@type': 'ListItem',
-      position: 2,
-      name: 'Writing',
-      item: 'https://geddadadevicharan.vercel.app/writing',
-    },
-    {
-      '@type': 'ListItem',
-      position: 3,
-      name: 'Monetization of a 10-Year Studio',
-      item: CANONICAL,
-    },
-  ],
-};
-
 export default function TenYearStudioMonetization() {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <PageShell maxWidth="default">
       <SEOHead
@@ -77,13 +51,13 @@ export default function TenYearStudioMonetization() {
         description={DESCRIPTION}
         path="/writing/monetization-of-10-year-studio"
         ogType="article"
-        ogImage="https://geddadadevicharan.vercel.app/og/og-sri-lahari.png"
+        ogImage="https://geddadadevicharan.vercel.app/og/og-writing-ten-year-studio.png"
         breadcrumbs={[
           { name: 'Home', url: 'https://geddadadevicharan.vercel.app/' },
           { name: 'Writing', url: 'https://geddadadevicharan.vercel.app/writing' },
-          { name: 'Monetization of a 10-Year Studio', url: CANONICAL }
+          { name: 'Sustainable Indie Software', url: CANONICAL }
         ]}
-        structuredData={[articleSchema, breadcrumbSchema]}
+        structuredData={articleSchema}
       />
 
       <div className="w-full">
@@ -99,7 +73,7 @@ export default function TenYearStudioMonetization() {
             </li>
             <li aria-hidden>/</li>
             <li className="text-foreground truncate max-w-[200px] sm:max-w-none">
-              10-Year Studio
+              Sustainable Indie Software
             </li>
           </ol>
         </nav>
@@ -117,20 +91,14 @@ export default function TenYearStudioMonetization() {
         <div className="relative flex justify-center 2xl:justify-between items-start gap-10">
           {/* Article Container */}
           <motion.article
-            initial={{ opacity: 0, y: 16 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.5 }}
             className="glass-panel border border-glass-border rounded-2xl overflow-hidden flex-1 max-w-full 2xl:max-w-[880px]"
           >
-          <div className="flex items-center justify-between px-4 py-3 border-b border-glass-border bg-background/40">
-            <WindowChrome />
-            <span className="text-xs text-muted-foreground font-mono">
-              monetization-philosophy.md
-            </span>
-            <div className="w-12" />
-          </div>
+          <WindowChrome title="monetization-philosophy.md" className="px-4 py-3 border-b border-glass-border bg-background/40" />
 
-          <div className="p-6 sm:p-10 md:p-12 space-y-10">
+          <div className="p-5 sm:p-10 md:p-12 space-y-10">
             
             {/* Header */}
             <header className="border-b border-border/40 pb-8 space-y-6">
@@ -147,7 +115,7 @@ export default function TenYearStudioMonetization() {
                   SaaS & Solo Ventures
                 </span>
                 <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-tight text-foreground font-sans">
-                  Monetization of a 10-Year Studio: Chasing Longevity Over Short-Term Gains
+                  Sustainable Indie Software: Chasing Longevity Over Short-Term Gains
                 </h1>
                 <p className="text-sm sm:text-base text-muted-foreground font-sans">
                   How adopting a decadal horizon changes how you design software, build trust, and structure monetization models.
@@ -156,9 +124,9 @@ export default function TenYearStudioMonetization() {
             </header>
 
             {/* Editorial Body */}
-            <div className="font-editorial text-[17px] sm:text-[19px] leading-[1.75] text-foreground/90 space-y-8 tracking-[0.01em] max-w-prose">
+            <div className="font-editorial text-[15.5px] sm:text-[18px] leading-[1.7] sm:leading-[1.75] text-foreground/90 space-y-7 sm:space-y-8 tracking-[0.01em] max-w-prose">
               
-              <p className="text-lg sm:text-xl text-foreground leading-relaxed italic border-l-2 border-primary/60 pl-4 py-1">
+              <p className="text-base sm:text-xl text-foreground leading-relaxed italic border-l-2 border-primary/60 pl-4 py-1">
                 The modern tech landscape is obsessed with speed. Startups are encouraged to validate fast, monetize aggressively, and hit hockey-stick growth metrics within quarters. But when you build alone, speed is a fragile variable. Longevity, however, is a competitive advantage.
               </p>
 
@@ -179,7 +147,7 @@ export default function TenYearStudioMonetization() {
               </p>
 
               <p>
-                These mechanisms might generate a trickle of short-term revenue, but they introduce massive friction. For a student prep tool like ExamFlowOS, inserting third-party programmatic ads would completely degrade the focused, calm environment required for preparation. For visual assets like my post-production bundle, *Perfect Pack*, hiding essential updates behind recurring micro-transactions would turn high-affinity users into frustrated former customers.
+                These mechanisms might generate a trickle of short-term revenue, but they introduce massive friction. For a student prep tool like ExamFlowOS, inserting third-party programmatic ads would completely degrade the focused, calm environment required for preparation. For visual assets like my post-production bundle, <em className="text-foreground">Perfect Pack</em>, hiding essential updates behind recurring micro-transactions would turn high-affinity users into frustrated former customers.
               </p>
 
               <p>

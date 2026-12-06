@@ -1,8 +1,18 @@
 {
-  "degree": "Bachelor of Technology (B.Tech)",
+  "degree": "Bachelor of Technology (B.Tech) — Final Year",
   "field": "Electrical and Electronics Engineering (EEE)",
-  "location": "Andhra Pradesh, India",
-  "period": "Graduated with Engineering Distinction",
+  "location": "Visakhapatnam (Vizag), Andhra Pradesh, India",
+  "diploma": "Diploma in Electrical & Electronics Engineering — M.R.A.G.R. Government Polytechnic, Vizianagaram (PIN: 2103800057)",
+  "schooling": "10th (PDL)",
+  "certifications": [
+    "DaVinci Resolve 20 Certified End User (94% score — Blackmagic Design)",
+    "NPTEL / SWAYAM Cloud Computing (IIT Kharagpur, Jul–Oct 2026 — Elite 77%, Roll No: NPTEL26CS150S673402488, Certificate ID: NOC-7GK9-C3JC-Y66TV)"
+  ],
+  "workshopsAndTraining": [
+    "Bharat Heavy Electricals Limited (BHEL HPVP), Visakhapatnam — Industrial Training",
+    "Renewable Energy Solar and Wind Workshop — Organized by ALATHALA Industries Pvt Limited, Visakhapatnam at M.R.A.G.R Government Polytechnic, Vizianagaram",
+    "MATLAB Industrial Internship — APSCHE & HMIES Solutions (2025)"
+  ],
   "engineeringPrinciples": [
     "First-principles systems analysis",
     "Control systems theory and feedback loops",

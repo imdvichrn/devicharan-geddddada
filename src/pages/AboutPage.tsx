@@ -19,9 +19,10 @@ export function AboutPage() {
   return (
     <PageShell>
       <SEOHead
-        title="About — Geddada Devicharan"
-        description="Geddada Devicharan — Digital Product Builder · Video Editor · Digital Systems based in Visakhapatnam & Vizianagaram, AP, India."
+        title="About Geddada Devicharan — Digital Product Builder · Video Editor · Digital Systems"
+        description="Background, B.Tech EEE education, DaVinci Resolve 20 certification (94%), systems philosophy, and work history of Geddada Devicharan (@imdvichrn)."
         path="/about"
+        ogImage="https://geddadadevicharan.vercel.app/og/og-about.png"
         breadcrumbs={[
           { name: 'Home', url: 'https://geddadadevicharan.vercel.app' },
           { name: 'About', url: 'https://geddadadevicharan.vercel.app/about' }
@@ -39,7 +40,7 @@ export function AboutPage() {
             <span aria-hidden="true">·</span>
             <span className="flex items-center gap-1">
               <MapPin size={12} className="text-primary" />
-              Visakhapatnam & Vizianagaram, AP, India
+              Visakhapatnam (Vizag) · Visakhagram · Remote Worldwide
             </span>
           </div>
 
@@ -70,10 +71,10 @@ export function AboutPage() {
               I work at the intersection of <strong className="text-foreground font-medium">software engineering</strong>, <strong className="text-foreground font-medium">digital product architecture</strong>, <strong className="text-foreground font-medium">high-volume video post-production</strong>, and <strong className="text-foreground font-medium">business operational systems</strong>.
             </p>
             <p>
-              Rather than confining myself to abstract theories or endless corporate hierarchies, I build self-sustaining software products (like <strong className="text-foreground font-medium">ExamFlowOS</strong>, serving 10,000+ registered students with zero recurring server bills) and manage the live digital presence for real businesses (including <strong className="text-foreground font-medium">Sri Lahari Studios</strong> and <strong className="text-foreground font-medium">8+ active websites</strong>).
+              Rather than confining myself to abstract theories or endless corporate hierarchies, I build self-sustaining software products (like <strong className="text-foreground font-medium">ExamFlowOS</strong>, a 100% free CBT entrance exam platform for AP &amp; TG students with zero recurring server bills) and manage the live digital presence for real organizations (including <strong className="text-foreground font-medium">Sri Lahari Studios</strong> and <strong className="text-foreground font-medium">Annapurna Foundation</strong>).
             </p>
             <p>
-              In video post-production, having delivered over <strong className="text-foreground font-medium">700+ commercial video projects</strong> in DaVinci Resolve Studio on macOS, I bring engineering rigor to creative finishing: mathematically consistent color science, strict ITU broadcast audio loudness, and rhythmic visual pacing.
+              In video post-production, certified in <strong className="text-foreground font-medium">DaVinci Resolve 20 (94% score)</strong> on macOS, I take raw footage from clients through finished delivery with engineering rigor: consistent node-based color science, strict ITU broadcast audio loudness, and rhythmic visual pacing.
             </p>
           </div>
         </section>
@@ -94,9 +95,9 @@ export function AboutPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             
-            <div className="p-6 rounded-2xl depth-widget depth-interactive space-y-3 flex flex-col justify-between">
+            <div className="p-5 sm:p-6 rounded-2xl depth-widget depth-interactive space-y-3 flex flex-col justify-between">
               <div className="space-y-3">
                 <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
                   <GraduationCap size={20} />
@@ -106,22 +107,22 @@ export function AboutPage() {
                   <div className="text-xs font-mono text-primary font-medium pt-0.5">Final-Year Undergraduate (2023–2026)</div>
                 </div>
                 <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                  Andhra University (AU) affiliated engineering college, Visakhapatnam. Focus on power electronics, linear control systems, and renewable energy conversion.
+                  Andhra University (AU) affiliated engineering college, Visakhapatnam (Vizag). Focus on power electronics, linear control systems, and renewable energy conversion.
                 </p>
               </div>
               <div className="text-[11px] font-mono text-muted-foreground/80 pt-3 border-t border-border/30">
-                Visakhapatnam, Andhra Pradesh
+                Visakhapatnam (Vizag), Andhra Pradesh
               </div>
             </div>
 
-            <div className="p-6 rounded-2xl depth-widget depth-interactive space-y-3 flex flex-col justify-between">
+            <div className="p-5 sm:p-6 rounded-2xl depth-widget depth-interactive space-y-3 flex flex-col justify-between">
               <div className="space-y-3">
                 <div className="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500">
                   <GraduationCap size={20} />
                 </div>
                 <div>
                   <h3 className="text-base font-semibold text-foreground">Diploma in Electrical & Electronics Engineering</h3>
-                  <div className="text-xs font-mono text-emerald-500 font-medium pt-0.5">M.R.A.G.R. Government Polytechnic</div>
+                  <div className="text-xs font-mono text-emerald-500 font-medium pt-0.5">M.R.A.G.R. Government Polytechnic · PIN 2103800057</div>
                 </div>
                 <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                   M.R.A.G.R. Government Polytechnic, Vizianagaram. Established core engineering discipline in circuit analysis, electrical measurements, and machine laboratory work.
@@ -132,7 +133,43 @@ export function AboutPage() {
               </div>
             </div>
 
-            <div className="p-6 rounded-2xl depth-widget depth-interactive space-y-3 flex flex-col justify-between">
+            <div className="p-5 sm:p-6 rounded-2xl depth-widget depth-interactive space-y-3 flex flex-col justify-between">
+              <div className="space-y-3">
+                <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
+                  <GraduationCap size={20} />
+                </div>
+                <div>
+                  <h3 className="text-base font-semibold text-foreground">10th (PDL)</h3>
+                  <div className="text-xs font-mono text-primary font-medium pt-0.5">Secondary Schooling Foundation</div>
+                </div>
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  Completed 10th (PDL) prior to entering the Diploma in Electrical &amp; Electronics Engineering track at M.R.A.G.R. Government Polytechnic, Vizianagaram.
+                </p>
+              </div>
+              <div className="text-[11px] font-mono text-muted-foreground/80 pt-3 border-t border-border/30">
+                Andhra Pradesh, India
+              </div>
+            </div>
+
+            <div className="p-5 sm:p-6 rounded-2xl depth-widget depth-interactive space-y-3 flex flex-col justify-between">
+              <div className="space-y-3">
+                <div className="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500">
+                  <Cpu size={20} />
+                </div>
+                <div>
+                  <h3 className="text-base font-semibold text-foreground">NPTEL Cloud Computing (Elite · 77%)</h3>
+                  <div className="text-xs font-mono text-emerald-500 font-medium pt-0.5">IIT Kharagpur · SWAYAM · Jul–Oct 2026</div>
+                </div>
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  12-week MoE course. Score breakdown: 24.38/25 online assignments and 52.5/75 proctored exam. Roll No: NPTEL26CS150S673402488.
+                </p>
+              </div>
+              <div className="text-[11px] font-mono text-muted-foreground/80 pt-3 border-t border-border/30 break-all">
+                Certificate ID: NOC-7GK9-C3JC-Y66TV
+              </div>
+            </div>
+
+            <div className="p-5 sm:p-6 rounded-2xl depth-widget depth-interactive space-y-3 flex flex-col justify-between">
               <div className="space-y-3">
                 <div className="w-10 h-10 rounded-lg bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-500">
                   <Briefcase size={20} />
@@ -146,43 +183,61 @@ export function AboutPage() {
                 </p>
               </div>
               <div className="text-[11px] font-mono text-muted-foreground/80 pt-3 border-t border-border/30">
-                BHEL HPVP · Visakhapatnam
+                BHEL HPVP · Visakhapatnam (Vizag)
               </div>
             </div>
 
-            <div className="p-6 rounded-2xl depth-widget depth-interactive space-y-3 flex flex-col justify-between">
+            <div className="p-5 sm:p-6 rounded-2xl depth-widget depth-interactive space-y-3 flex flex-col justify-between">
+              <div className="space-y-3">
+                <div className="w-10 h-10 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-500">
+                  <Cpu size={20} />
+                </div>
+                <div>
+                  <h3 className="text-base font-semibold text-foreground">Internship — VLSI Design Using Verilog</h3>
+                  <div className="text-xs font-mono text-cyan-400 font-medium pt-0.5">Sanketika Vidya Parishad Engineering College &amp; Datapro</div>
+                </div>
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  Dept. of EEE training in VLSI design, Verilog HDL modeling, and digital synthesis under HOD Mr. P. Murari. Affiliated to Andhra University, Visakhapatnam (Regd. No-323132914075).
+                </p>
+              </div>
+              <div className="text-[11px] font-mono text-muted-foreground/80 pt-3 border-t border-border/30">
+                Visakhapatnam (Vizag) · Regd. No-323132914075
+              </div>
+            </div>
+
+            <div className="p-5 sm:p-6 rounded-2xl depth-widget depth-interactive space-y-3 flex flex-col justify-between">
               <div className="space-y-3">
                 <div className="w-10 h-10 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-500">
                   <Zap size={20} />
                 </div>
                 <div>
-                  <h3 className="text-base font-semibold text-foreground">Renewable Energy Workshop (Solar & Wind)</h3>
-                  <div className="text-xs font-mono text-amber-500 font-medium pt-0.5">Ahalya Industrial · 2024</div>
+                  <h3 className="text-base font-semibold text-foreground">Renewable Energy Solar &amp; Wind Workshop</h3>
+                  <div className="text-xs font-mono text-amber-500 font-medium pt-0.5">ALATHALA Industries Pvt Limited, Visakhapatnam</div>
                 </div>
                 <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                  Specialized workshop on solar photovoltaic panel orientation, Maximum Power Point Tracking (MPPT) algorithms, inverter harmonics, and wind generation synchronization.
+                  Workshop certificate obtained from M.R.A.G.R Government Polytechnic, Vizianagaram (Dept. of EEE · PIN No: 2103800057), covering solar photovoltaic and wind power systems.
                 </p>
               </div>
               <div className="text-[11px] font-mono text-muted-foreground/80 pt-3 border-t border-border/30">
-                Visakhapatnam · 2024
+                M.R.A.G.R. Govt Polytechnic, Vizianagaram
               </div>
             </div>
 
-            <div className="p-6 rounded-2xl depth-widget depth-interactive space-y-3 flex flex-col justify-between md:col-span-2 lg:col-span-2">
+            <div className="p-5 sm:p-6 rounded-2xl depth-widget depth-interactive space-y-3 flex flex-col justify-between md:col-span-2 lg:col-span-3">
               <div className="space-y-3">
                 <div className="w-10 h-10 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-500">
                   <Cpu size={20} />
                 </div>
                 <div>
                   <h3 className="text-base font-semibold text-foreground">MATLAB Industrial Internship</h3>
-                  <div className="text-xs font-mono text-cyan-400 font-medium pt-0.5">APSCHE & HMIES Solutions · 2025</div>
+                  <div className="text-xs font-mono text-cyan-400 font-medium pt-0.5">APSCHE &amp; HMIES Solutions · 2025</div>
                 </div>
                 <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                   Completed an intensive industrial internship in collaboration with Andhra Pradesh State Council of Higher Education (APSCHE) and HMIES Solutions. Focused on computational modeling, electrical signal processing, feedback loops, and numerical simulation.
                 </p>
               </div>
               <div className="text-[11px] font-mono text-muted-foreground/80 pt-3 border-t border-border/30">
-                HMIES Solutions & APSCHE · 2025
+                HMIES Solutions &amp; APSCHE · 2025
               </div>
             </div>
 

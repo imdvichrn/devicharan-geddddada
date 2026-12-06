@@ -29,13 +29,13 @@ export const TELGLISH_COMPOSER = {
   contact: "Meeru Devicharan ni direct ga WhatsApp leda email dwara contact cheyavachu.",
 
   buildsSummary: [
-    "Devicharan main ga software engineering, video post-production, and business systems lo work chesthadu. Athani core builds: ExamFlowOS (10K+ users unna free CBT platform), DaVinci Resolve kosam Perfect Pack, and Annapurna Foundation digital web ecosystem.",
-    "Athani main projects: ExamFlowOS CBT entrance exam system, DaVinci Resolve Studio lo 700+ video deliverables, and 8+ actively managed business websites."
+    "Devicharan main ga software engineering, video post-production, and business systems lo work chesthadu. Athani core builds: ExamFlowOS (AP & TG students kosam free CBT platform), DaVinci Resolve kosam Perfect Pack, and Annapurna Foundation digital web ecosystem.",
+    "Athani main projects: ExamFlowOS CBT entrance exam system, certified DaVinci Resolve 20 (94%) post-production workflow, and managed client websites like Sri Lahari Studios OS."
   ],
 
   examflowos: {
     explain: [
-      "ExamFlowOS anedhi students kosam Devicharan build chesina 100% free CBT (Computer Based Test) practice platform. Idhi AP & Telangana entrance exams (ECET, POLYCET, ICET) kosam 10K+ users and ~700 active students ki help chesthondi.",
+      "ExamFlowOS anedhi students kosam Devicharan build chesina 100% free CBT (Computer Based Test) practice platform. Idhi AP & Telangana entrance exams (ECET, POLYCET, ICET) kosam Google Drive cloud sync tho work chesthondi.",
       "Idhi state entrance exams prepare ayye students kosam create chesina free study OS. Andhulo realistic CBT interface, active recall engines and cloud sync untayi."
     ],
     expand: [
@@ -47,7 +47,7 @@ export const TELGLISH_COMPOSER = {
 
   video: {
     explain: [
-      "Video post-production lo Devicharan DaVinci Resolve Studio lo 700+ commercial, narrative, wedding, and corporate deliverables complete chesadu.",
+      "Video post-production lo Devicharan DaVinci Resolve 20 Certified Colorist (94% score) — commercial, promotional, corporate, YouTube, and short-form edits chesthadu (raw footage in to finished edit out).",
       "Athani main video work DaVinci Resolve Studio meeda untundhi—ACES, DaVinci Wide Gamut color grading, Fusion VFX and Fairlight audio post."
     ],
     expand: [
@@ -80,7 +80,7 @@ export const TELGLISH_COMPOSER = {
 
   web: {
     explain: [
-      "Web development lo React, TypeScript, Next.js and Tailwind CSS tho 8+ business websites ni build and actively manage chesthunnadu.",
+      "Web development lo React, TypeScript, Next.js and Tailwind CSS tho Sri Lahari Studios OS and Annapurna Foundation lanti websites ni build and actively manage chesthunnadu.",
       "Fast load times, clean typography, and search engine optimization (SEO) athani key focus areas."
     ],
     expand: [
@@ -107,7 +107,7 @@ export const TELGLISH_COMPOSER = {
 
   devicharan: {
     explain: [
-      "Geddada Devicharan Visakhapatnam and Vizianagaram base unna digital product builder, video editor (700+ deliverables), and web developer.",
+      "Geddada Devicharan Visakhapatnam (Vizag) & Visakhagram based freelance video editor (DaVinci Resolve 20 Certified — 94%), motion designer, and digital product builder.",
       "Athani core domains: software engineering (ExamFlowOS), video post-production in DaVinci Resolve Studio, and web automation systems."
     ],
     expand: [

@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { 
   ArrowRight, 
   ExternalLink, 
-  Cpu, 
   BookOpen, 
   Terminal,
   Database,
@@ -12,21 +11,19 @@ import {
 } from 'lucide-react';
 import { 
   CloudSyncIcon, 
-  SoftwareProductIcon,
-  VerifiedCheckIcon 
+  SoftwareProductIcon
 } from '@/components/icons/PortfolioIcons';
 import { WindowChrome } from '@/components/WindowChrome';
 import { PageShell } from '@/components/PageShell';
-import { AnimatedCounter } from '@/components/motion/AnimatedCounter';
-import { SvgStrokeReveal } from '@/components/motion/SvgStrokeReveal';
 
 export function SoftwarePage() {
   return (
     <PageShell>
       <SEOHead
-        title="Software & Products — Geddada Devicharan"
-        description="Software and digital products created by Geddada Devicharan: ExamFlowOS (free CBT platform for 10K+ students, ~700 active users) and Perfect Pack ($10 DaVinci Resolve toolkit)."
+        title="Software & Digital Products — Geddada Devicharan"
+        description="Free student CBT platform (ExamFlowOS for AP & TG entrance exams) and native DaVinci Resolve creative toolkits built by Geddada Devicharan."
         path="/software"
+        ogImage="https://geddadadevicharan.vercel.app/og/og-software.png"
         breadcrumbs={[
           { name: 'Home', url: 'https://geddadadevicharan.vercel.app' },
           { name: 'Works', url: 'https://geddadadevicharan.vercel.app/works' },
@@ -71,7 +68,7 @@ export function SoftwarePage() {
               title="ExamFlowOS — Computer-Based Testing & Exam Command Center"
               rightElement={
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <span className="w-2 h-2 rounded-full bg-emerald-500" />
                   <span className="text-xs font-mono text-emerald-500 font-medium">Live</span>
                 </div>
               }
@@ -96,16 +93,9 @@ export function SoftwarePage() {
                     <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-muted-foreground">
                       <span className="text-primary font-semibold uppercase tracking-wider">Flagship Product</span>
                       <span aria-hidden="true">·</span>
-                      <span className="text-foreground font-semibold inline-flex items-center gap-1">
-                        <AnimatedCounter value={10000} suffix="+" />
-                        <span>Total Users</span>
-                      </span>
+                      <span className="text-foreground font-semibold">AP &amp; TG Entrance Exams</span>
                       <span aria-hidden="true">·</span>
-                      <span className="text-foreground/90 font-medium inline-flex items-center gap-1">
-                        <span>~</span>
-                        <AnimatedCounter value={700} />
-                        <span>Active</span>
-                      </span>
+                      <span className="text-foreground/90 font-medium">Google Drive Sync</span>
                       <span aria-hidden="true">·</span>
                       <span className="text-muted-foreground font-medium">100% Free</span>
                     </div>
@@ -129,7 +119,7 @@ export function SoftwarePage() {
                     <ExternalLink size={13} />
                   </a>
                   <Link 
-                    to="/project/examflow-os"
+                    to="/works/examflow-os"
                     className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-medium depth-surface depth-interactive hover:border-foreground/40 text-foreground transition-colors"
                   >
                     <span>Read Case Study</span>
@@ -173,15 +163,15 @@ export function SoftwarePage() {
 
               </div>
 
-              {/* Verified Product Metrics Panel */}
+              {/* Verified Product Architecture Summary */}
               <div className="p-6 rounded-2xl border border-border/50 bg-muted/30 grid grid-cols-2 sm:grid-cols-4 gap-6 text-xs font-mono">
                 <div>
-                  <span className="text-foreground block font-bold text-base">10,000+</span>
-                  <span className="text-muted-foreground">Total Registered Users</span>
+                  <span className="text-foreground block font-bold text-base">AP &amp; TG</span>
+                  <span className="text-muted-foreground">ECET · POLYCET · ICET</span>
                 </div>
                 <div>
-                  <span className="text-foreground/90 block font-bold text-base">~700 Active</span>
-                  <span className="text-muted-foreground">Regular Students</span>
+                  <span className="text-foreground/90 block font-bold text-base">Google Drive</span>
+                  <span className="text-muted-foreground">User-Owned Cloud Sync</span>
                 </div>
                 <div>
                   <span className="text-foreground block font-bold text-base">100% Free</span>
@@ -219,12 +209,12 @@ export function SoftwarePage() {
                     Perfect Pack for DaVinci Resolve Studio
                   </h2>
                   <p className="text-base text-muted-foreground leading-relaxed">
-                    A curated creative toolkit tailored for DaVinci Resolve Studio editors. Derived directly from 700+ commercial video deliverables, it packages custom motion graphics, kinetic typography treatments, film grain textures, and audio design macros into an accessible drag-and-drop DRFX bundle.
+                    A curated creative toolkit tailored for DaVinci Resolve Studio editors. Built from real post-production editing workflows, it packages custom motion graphics, kinetic typography treatments, film grain textures, and audio design macros into an accessible drag-and-drop DRFX bundle.
                   </p>
                 </div>
 
                 <Link 
-                  to="/perfect-pack"
+                  to="/works/perfect-pack"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-medium bg-primary text-primary-foreground hover:bg-primary/95 depth-interactive shrink-0 shadow-sm"
                 >
                   <span>Explore Perfect Pack ($10)</span>

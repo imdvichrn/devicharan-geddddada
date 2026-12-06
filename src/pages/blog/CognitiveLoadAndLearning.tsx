@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { SEOHead } from '@/components/SEOHead';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'motion/react';
 import { WindowChrome } from '@/components/WindowChrome';
 import { PageShell } from '@/components/PageShell';
 import {
@@ -43,32 +43,9 @@ const articleSchema = {
   ],
 };
 
-const breadcrumbSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    {
-      '@type': 'ListItem',
-      position: 1,
-      name: 'Home',
-      item: 'https://geddadadevicharan.vercel.app/',
-    },
-    {
-      '@type': 'ListItem',
-      position: 2,
-      name: 'Writing',
-      item: 'https://geddadadevicharan.vercel.app/writing',
-    },
-    {
-      '@type': 'ListItem',
-      position: 3,
-      name: 'Cognitive Load & Spaced Repetition',
-      item: CANONICAL,
-    },
-  ],
-};
-
 export default function CognitiveLoadAndLearning() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <PageShell maxWidth="default">
       <SEOHead
@@ -76,13 +53,13 @@ export default function CognitiveLoadAndLearning() {
         description={DESCRIPTION}
         path="/writing/cognitive-load-spaced-repetition-learning"
         ogType="article"
-        ogImage="https://geddadadevicharan.vercel.app/og/og-systems.png"
+        ogImage="https://geddadadevicharan.vercel.app/og/og-writing-cognitive-load.png"
         breadcrumbs={[
           { name: 'Home', url: 'https://geddadadevicharan.vercel.app/' },
           { name: 'Writing', url: 'https://geddadadevicharan.vercel.app/writing' },
           { name: 'Cognitive Load & Spaced Repetition', url: CANONICAL }
         ]}
-        structuredData={[articleSchema, breadcrumbSchema]}
+        structuredData={articleSchema}
       />
 
       <div className="w-full">
@@ -116,20 +93,14 @@ export default function CognitiveLoadAndLearning() {
         <div className="relative flex justify-center 2xl:justify-between items-start gap-10">
           {/* Article Container */}
           <motion.article
-            initial={{ opacity: 0, y: 16 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.4 }}
             className="glass-panel border border-glass-border rounded-2xl overflow-hidden flex-1 max-w-full 2xl:max-w-[880px]"
           >
-          <div className="flex items-center justify-between px-4 py-3 border-b border-glass-border bg-background/40">
-            <WindowChrome />
-            <span className="text-xs text-muted-foreground font-mono">
-              cognitive-load-learning.md
-            </span>
-            <div className="w-12" />
-          </div>
+          <WindowChrome title="cognitive-load-learning.md" />
 
-          <div className="p-6 sm:p-10 md:p-12 space-y-10">
+          <div className="p-5 sm:p-10 md:p-12 space-y-10">
             
             {/* Header */}
             <header className="border-b border-border/40 pb-8 space-y-6">
@@ -155,9 +126,9 @@ export default function CognitiveLoadAndLearning() {
             </header>
 
             {/* Editorial Body */}
-            <div className="font-editorial text-[17px] sm:text-[19px] leading-[1.75] text-foreground/90 space-y-8 tracking-[0.01em] max-w-prose">
+            <div className="font-editorial text-[15.5px] sm:text-[18px] leading-[1.7] sm:leading-[1.75] text-foreground/90 space-y-7 sm:space-y-8 tracking-[0.01em] max-w-prose">
               
-              <p className="text-lg sm:text-xl text-foreground leading-relaxed italic border-l-2 border-primary/60 pl-4 py-1">
+              <p className="text-base sm:text-xl text-foreground leading-relaxed italic border-l-2 border-primary/60 pl-4 py-1">
                 Modern educational websites are loud. They are packed with leaderboards, flash animations, video course alerts, pop-up chat widgets, and progress badges. But human attention is a bottleneck, and simply displaying more content does not improve learning. In fact, it often prevents it.
               </p>
 
@@ -231,7 +202,7 @@ export default function CognitiveLoadAndLearning() {
                 <div className="space-y-1 text-left">
                   <span className="text-xs font-mono text-muted-foreground">Next Article</span>
                   <Link to="/writing/lessons-from-700-active-users" className="block text-sm font-semibold text-primary hover:underline">
-                    Lessons from 700+ Monthly Active Users →
+                    Reality of Solo Product Growth →
                   </Link>
                 </div>
                 <div className="space-y-1 text-right">

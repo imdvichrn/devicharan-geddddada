@@ -6,8 +6,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { WindowChrome } from './WindowChrome';
 import { useToast } from '@/hooks/use-toast';
-import { Send } from 'lucide-react';
-import { SVGLoadingSpinner, SVGSuccessCheckmark, SVGErrorCross } from '@/components/motion/MicroFeedback';
+import { SVGLoadingSpinner, SVGErrorCross } from '@/components/motion/MicroFeedback';
+import { MorphIcon } from '@/components/motion/MorphIcon';
 
 interface FormData {
   name: string;
@@ -329,22 +329,16 @@ export function ContactForm({ showChrome = true, className = '', title = 'Get In
                 <span>Transmitting message...</span>
               </span>
             )}
-            {submitStatus === 'success' && (
-              <span className="inline-flex items-center justify-center gap-2 text-white font-medium">
-                <SVGSuccessCheckmark size={17} className="shrink-0 text-white" />
-                <span>Message Transmitted Successfully</span>
-              </span>
-            )}
             {submitStatus === 'error' && (
               <span className="inline-flex items-center justify-center gap-2 text-white font-medium">
                 <SVGErrorCross size={17} className="shrink-0 text-white" />
                 <span>Failed — Please Try Again</span>
               </span>
             )}
-            {submitStatus === 'idle' && (
+            {(submitStatus === 'idle' || submitStatus === 'success') && (
               <span className="inline-flex items-center justify-center gap-2">
-                <Send className="h-4 w-4 shrink-0" />
-                <span>Send Direct Message</span>
+                <MorphIcon variant="arrow-check" active={submitStatus === 'success'} size={17} />
+                <span>{submitStatus === 'success' ? 'Message Transmitted Successfully' : 'Send Direct Message'}</span>
               </span>
             )}
           </Button>

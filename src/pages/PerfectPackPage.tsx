@@ -114,8 +114,8 @@ export default function PerfectPackPage() {
   return (
     <>
       <SEOHead
-        title="Perfect Pack for DaVinci Resolve — Geddada Devicharan"
-        description="In-development professional DaVinci Resolve toolkit featuring cinematic presets, sound effects, motion titles, and workflow assets by Geddada Devicharan."
+        title="Perfect Pack for DaVinci Resolve — Post-Production Toolkit | Geddada Devicharan"
+        description="DaVinci Resolve Studio asset toolkit featuring cinematic presets, sound design, motion titles, and DRFX macros crafted from commercial post-production workflows."
         path="/works/perfect-pack"
         ogImage="https://geddadadevicharan.vercel.app/og/og-perfectpack.png"
         ogType="website"
@@ -154,11 +154,11 @@ export default function PerfectPackPage() {
                   title="Perfect Pack — Creative Toolkit for DaVinci Resolve"
                   rightElement={
                     <span className="text-xs font-mono text-primary font-medium flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+                      <span className="w-2 h-2 rounded-full bg-primary" />
                       <span>In Development</span>
                     </span>
                   }
-                  className="mb-6" 
+                  className="mb-6 rounded-xl border border-border/50" 
                 />
 
                 <div className="flex flex-wrap items-center gap-3 mb-4">
@@ -198,6 +198,8 @@ export default function PerfectPackPage() {
                     <video
                       src="/assets/perfect-pack-demo.mp4"
                       controls
+                      preload="none"
+                      playsInline
                       className="w-full h-full object-cover"
                       poster="/assets/perfect-pack-preview.png"
                       aria-label="Perfect Pack All-In-One Creative Assets Demo"
@@ -228,11 +230,13 @@ export default function PerfectPackPage() {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {features.map((f, i) => (
-                    <div
+                  {features.map((f) => (
+                    <button
+                      type="button"
                       key={f.id}
                       onClick={() => setActivePreview(f.id)}
-                      className={`p-5 rounded-xl border transition-all cursor-pointer depth-interactive ${
+                      aria-pressed={activePreview === f.id}
+                      className={`text-left p-5 rounded-xl border transition-all cursor-pointer depth-interactive ${
                         activePreview === f.id
                           ? 'border-primary bg-primary/5 shadow-xs'
                           : 'border-border/70 bg-card hover:border-foreground/30'
@@ -248,7 +252,7 @@ export default function PerfectPackPage() {
                       </div>
                       <h3 className="font-medium text-sm text-foreground mb-1">{f.label}</h3>
                       <p className="text-xs text-muted-foreground leading-relaxed">{f.desc}</p>
-                    </div>
+                    </button>
                   ))}
                 </div>
               </CardContent>
@@ -291,8 +295,9 @@ export default function PerfectPackPage() {
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="your.email@example.com"
+                          aria-label="Email address for Perfect Pack launch notification"
                           disabled={submitState === 'submitting'}
-                          className="flex-1 px-4 py-2.5 rounded-xl bg-background border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary text-xs sm:text-sm"
+                          className="flex-1 h-11 px-4 rounded-xl bg-background border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary text-xs sm:text-sm"
                           onKeyDown={(e) => e.key === 'Enter' && handleRegister()}
                         />
                         <Button

@@ -24,7 +24,31 @@ export const generatePersonSchema = () => ({
   "image": `${BASE_URL}/profile-avatar.png`,
   "jobTitle": "Digital Product Builder · Video Editor · Digital Systems",
   "description":
-    "Geddada Devicharan — Digital Product Builder · Video Editor · Digital Systems based in Visakhapatnam & Vizianagaram, AP, India.",
+    "Geddada Devicharan — Independent Freelance Video Editor, Motion Designer (DaVinci Resolve 20 Certified Colorist — 94%) & Digital Product Builder based in Visakhapatnam (Vizag) and Visakhagram, AP, India, serving clients remotely worldwide.",
+  "homeLocation": {
+    "@type": "City",
+    "name": "Visakhapatnam",
+    "alternateName": "Vizag",
+    "containedInPlace": {
+      "@type": "State",
+      "name": "Andhra Pradesh"
+    }
+  },
+  "workLocation": [
+    { "@type": "City", "name": "Visakhapatnam", "alternateName": "Vizag" },
+    { "@type": "Place", "name": "Visakhagram" },
+    { "@type": "Place", "name": "Remote Worldwide" }
+  ],
+  "alumniOf": [
+    {
+      "@type": "CollegeOrUniversity",
+      "name": "Andhra University Affiliated Engineering College, Visakhapatnam"
+    },
+    {
+      "@type": "EducationalOrganization",
+      "name": "M.R.A.G.R. Government Polytechnic, Vizianagaram"
+    }
+  ],
   "sameAs": SOCIAL_PROFILES,
 });
 
@@ -130,12 +154,34 @@ export const generateExamFlowOSSchema = () => ({
     "priceCurrency": "USD",
     "availability": "https://schema.org/InStock",
   },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "ratingCount": "12",
-    "bestRating": "5",
-  },
+});
+
+/** Verified Service schema for Video Post-Production, Digital Products & Systems */
+export const generateServiceSchema = () => ({
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": `${BASE_URL}/#services`,
+  "name": "Video Editing, Post-Production & Digital Systems by Geddada Devicharan",
+  "serviceType": [
+    "Professional Video Editing",
+    "Commercial & Promotional Videos",
+    "Motion Graphics & Animation",
+    "Cinematic Colour Grading",
+    "Social Media Reels & Shorts",
+    "Corporate & Educational Videos",
+    "YouTube & Content Editing",
+    "Web & Digital Systems Engineering"
+  ],
+  "provider": { "@id": `${BASE_URL}/#person` },
+  "areaServed": [
+    { "@type": "City", "name": "Visakhapatnam", "alternateName": "Vizag" },
+    { "@type": "Place", "name": "Visakhagram" },
+    { "@type": "AdministrativeArea", "name": "Vizianagaram" },
+    { "@type": "State", "name": "Andhra Pradesh" },
+    { "@type": "Place", "name": "Remote Worldwide" }
+  ],
+  "description":
+    "DaVinci Resolve Studio post-production (DaVinci Resolve 20 Certified Colorist — 94% score), commercial editing, colour grading, Fusion motion graphics, Fairlight audio mastering, and clean web/automation engineering across Visakhapatnam (Vizag), Visakhagram, and remote teams worldwide."
 });
 
 export const generateSoftwareApplicationSchema = (data: {

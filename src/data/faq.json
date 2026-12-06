@@ -3,7 +3,7 @@
     "id": "who-is-devicharan",
     "question": "Who is Geddada Devicharan?",
     "keywords": ["who are you", "who is devicharan", "tell me about yourself", "bio", "background", "about"],
-    "answer": "Geddada Devicharan (@imdvichrn) is a multidisciplinary digital product builder, video editor, and systems creator based in Visakhapatnam & Vizianagaram, AP, India. He builds minimal software systems, finishes commercial video projects in DaVinci Resolve Studio (700+ deliverables), and manages digital infrastructure.",
+    "answer": "Geddada Devicharan (@imdvichrn) is an independent freelance video editor, motion designer (DaVinci Resolve 20 Certified — 94%), and digital product builder based in Visakhapatnam (Vizag) & Visakhagram, AP, India, working remotely worldwide.",
     "links": ["/about", "/works"]
   },
   {
@@ -17,14 +17,14 @@
     "id": "examflowos-details",
     "question": "What is ExamFlowOS and why is it free?",
     "keywords": ["examflowos", "exam app", "ecet", "cbt", "free exam prep", "cost", "google drive"],
-    "answer": "ExamFlowOS is a free competitive exam preparation and CBT platform built for students preparing for AP & TG ECET, ICET, and POLYCET. Built solo by Devicharan, it serves 10,000+ students (~700 active) with a novel Google Drive cloud backup architecture that keeps it 100% free forever without database paywalls.",
+    "answer": "ExamFlowOS is a free competitive exam preparation and CBT platform built for students preparing for AP & TG ECET, ICET, and POLYCET. Built solo by Devicharan, it pairs an authentic exam interface with a Google Drive cloud backup architecture that keeps it 100% free forever without database paywalls.",
     "links": ["/works/examflow-os", "https://examflowos.in"]
   },
   {
     "id": "perfect-pack-details",
     "question": "What is Perfect Pack for DaVinci Resolve?",
     "keywords": ["perfect pack", "presets", "davinci plugin", "drfx", "transitions", "sfx"],
-    "answer": "Perfect Pack is a curated post-production asset toolkit for DaVinci Resolve Studio. Built from 700+ deliverables of editing experience, it bundles cinematic presets, motion titles, seamless transitions, and sound effects.",
+    "answer": "Perfect Pack is a curated post-production asset toolkit currently in development for DaVinci Resolve Studio, bundling DRFX presets, motion titles, transitions, and sound effects.",
     "links": ["/works/perfect-pack"]
   },
   {
@@ -51,8 +51,8 @@
   {
     "id": "location",
     "question": "Where is Devicharan located?",
-    "keywords": ["location", "where are you", "city", "country", "india", "vizag", "vizianagaram"],
-    "answer": "Devicharan is based in Visakhapatnam and Vizianagaram, Andhra Pradesh, India, working remotely with clients across India and globally.",
+    "keywords": ["location", "where are you", "city", "country", "india", "vizag", "visakhapatnam", "visakhagram"],
+    "answer": "Devicharan is based in Visakhapatnam (Vizag / Visakhagram), Andhra Pradesh, India, collaborating with local clients and remote teams worldwide.",
     "links": ["/contact"]
   }
 ]

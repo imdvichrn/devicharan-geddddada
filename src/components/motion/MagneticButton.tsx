@@ -1,5 +1,5 @@
-import React, { useRef } from 'react';
-import { motion, useSpring, useReducedMotion } from 'framer-motion';
+import React, { useEffect, useRef, useState } from 'react';
+import { motion, useSpring, useReducedMotion } from 'motion/react';
 
 export interface MagneticButtonProps {
   children: React.ReactNode;
@@ -16,8 +16,8 @@ export interface MagneticButtonProps {
 /**
  * MagneticButton — Tactile Physics-Based Spring Interaction Component
  *
- * Pulls buttons and interactive links slightly toward the cursor on hover using
- * Framer Motion springs, providing a refined "Linear & Apple" precision feel.
+ * Pulls buttons and interactive links slightly toward the cursor on fine-pointer desktop
+ * devices using motion/react springs. Automatically disabled on touch & reduced-motion devices.
  */
 export function MagneticButton({
   children,
@@ -32,13 +32,35 @@ export function MagneticButton({
 }: MagneticButtonProps) {
   const ref = useRef<HTMLDivElement | null>(null);
   const prefersReducedMotion = useReducedMotion();
+  const [isFinePointer, setIsFinePointer] = useState(false);
 
-  // Spring physics for x and y magnetic displacement
-  const x = useSpring(0, { stiffness: 180, damping: 15, mass: 0.1 });
-  const y = useSpring(0, { stiffness: 180, damping: 15, mass: 0.1 });
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(pointer: fine)');
+    const sync = () => setIsFinePointer(mq.matches);
+    sync();
+
+    if (typeof mq.addEventListener === 'function') {
+      mq.addEventListener('change', sync);
+      return () => mq.removeEventListener('change', sync);
+    }
+    return undefined;
+  }, []);
+
+  const isMagneticActive = isFinePointer && !prefersReducedMotion && !disabled;
+
+  const x = useSpring(0, { stiffness: 220, damping: 20, mass: 0.2 });
+  const y = useSpring(0, { stiffness: 220, damping: 20, mass: 0.2 });
+
+  useEffect(() => {
+    if (!isMagneticActive) {
+      x.set(0);
+      y.set(0);
+    }
+  }, [isMagneticActive, x, y]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (prefersReducedMotion || disabled) return;
+    if (!isMagneticActive) return;
     const element = ref.current;
     if (!element) return;
 
@@ -49,12 +71,12 @@ export function MagneticButton({
     const distanceX = e.clientX - centerX;
     const distanceY = e.clientY - centerY;
 
-    // Pull limit factor (max magnetic shift)
-    x.set(distanceX * 0.3);
-    y.set(distanceY * 0.3);
+    x.set(distanceX * 0.28);
+    y.set(distanceY * 0.28);
   };
 
   const handleMouseLeave = () => {
+    if (!isMagneticActive) return;
     x.set(0);
     y.set(0);
   };
@@ -64,9 +86,9 @@ export function MagneticButton({
   return (
     <motion.div
       ref={ref}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{ x, y }}
+      onMouseMove={isMagneticActive ? handleMouseMove : undefined}
+      onMouseLeave={isMagneticActive ? handleMouseLeave : undefined}
+      style={isMagneticActive ? { x, y } : undefined}
       className="inline-block"
     >
       <Component

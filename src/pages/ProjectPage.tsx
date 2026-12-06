@@ -83,15 +83,16 @@ function ExamFlowDownloadCTA() {
         <input
           type="email"
           placeholder="your@email.com"
+          aria-label="Email address for ExamFlowOS desktop build alerts"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           required
-          className="flex-1 px-3.5 py-2 rounded-lg bg-background border border-border text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+          className="flex-1 h-11 px-3.5 rounded-lg bg-background border border-border text-xs sm:text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
         />
         <button
           type="submit"
           disabled={loading}
-          className="px-5 py-2 rounded-lg bg-primary text-primary-foreground text-xs font-medium hover:bg-primary/95 transition-colors shrink-0 disabled:opacity-50 depth-interactive"
+          className="h-11 px-5 rounded-lg bg-primary text-primary-foreground text-xs font-medium hover:bg-primary/95 transition-colors shrink-0 disabled:opacity-50 depth-interactive"
         >
           {loading ? (
             <span className="inline-flex items-center gap-1.5">
@@ -149,13 +150,42 @@ export default function ProjectPage() {
   // Related projects filtering
   const relatedProjects = projects.filter(p => p.id !== project.id).slice(0, 2);
 
+  const projectMetaMap: Record<string, { title: string; description: string; ogImage: string }> = {
+    'examflow-os': {
+      title: 'ExamFlowOS Case Study — Free CBT Exam Platform | Geddada Devicharan',
+      description: 'Full case study on ExamFlowOS: free competitive exam CBT platform for AP & TG entrance exam students with client-owned Google Drive cloud backup architecture.',
+      ogImage: 'https://geddadadevicharan.vercel.app/og/og-examflowos.png',
+    },
+    'sri-lahari-studios': {
+      title: 'Sri Lahari Studios — Digital Business OS | Geddada Devicharan',
+      description: 'Digital operating system, web platform, branding, local SEO, and inquiry automation for Sri Lahari Studios.',
+      ogImage: 'https://geddadadevicharan.vercel.app/og/og-sri-lahari.png',
+    },
+    'managed-websites': {
+      title: 'Managed Client Websites & Stewardship | Geddada Devicharan',
+      description: 'Full-stack web engineering, technical SEO, reliable uptime maintenance, and sitemap infrastructure for active commercial and community websites.',
+      ogImage: 'https://geddadadevicharan.vercel.app/og/og-managed-websites.png',
+    },
+    'business-systems-automation': {
+      title: 'Business Systems & Workflow Automation | Geddada Devicharan',
+      description: 'Event-driven webhooks, n8n automations, and lead triage pipelines eliminating operational drag.',
+      ogImage: 'https://geddadadevicharan.vercel.app/og/og-business-systems.png',
+    },
+    'video-editing-showcase': {
+      title: 'Video Post-Production Pipeline — DaVinci Resolve Studio | Geddada Devicharan',
+      description: 'Commercial video editing, node-based color grading, and Fairlight audio mastering in DaVinci Resolve Studio on macOS (Certified Resolve 20 User · 94%).',
+      ogImage: 'https://geddadadevicharan.vercel.app/og/og-video-postproduction.png',
+    },
+  };
+  const seoMeta = projectMetaMap[project.id];
+
   return (
     <PageShell>
       <SEOHead
-        title={`${project.title} | Case Study | Geddada Devicharan`}
-        description={project.shortDescription}
+        title={seoMeta ? seoMeta.title : `${project.title} | Case Study | Geddada Devicharan`}
+        description={seoMeta ? seoMeta.description : project.shortDescription}
         path={`/works/${project.id}`}
-        ogImage={project.id === 'examflow-os' ? 'https://geddadadevicharan.vercel.app/og/og-examflowos.png' : undefined}
+        ogImage={seoMeta ? seoMeta.ogImage : 'https://geddadadevicharan.vercel.app/og/og-works.png'}
         breadcrumbs={[
           { name: 'Home', url: 'https://geddadadevicharan.vercel.app' },
           { name: 'Works', url: 'https://geddadadevicharan.vercel.app/works' },
@@ -351,7 +381,7 @@ export default function ProjectPage() {
         <section className="grid grid-cols-1 md:grid-cols-2 gap-8">
           
           <ScrollReveal distance={16} staggerIndex={0}>
-            <div className="p-8 sm:p-10 rounded-2xl border border-border/50 bg-card/25 space-y-4 h-full">
+            <div className="p-5 sm:p-8 rounded-2xl border border-border/50 bg-card/25 space-y-4 h-full">
               <div className="flex items-center gap-2 text-amber-500 text-xs font-mono uppercase tracking-wider font-semibold">
                 <Lightbulb size={16} />
                 <span>The Challenge</span>
@@ -366,7 +396,7 @@ export default function ProjectPage() {
           </ScrollReveal>
 
           <ScrollReveal distance={16} staggerIndex={1}>
-            <div className="p-8 sm:p-10 rounded-2xl border border-border/50 bg-card/25 space-y-4 h-full">
+            <div className="p-5 sm:p-8 rounded-2xl border border-border/50 bg-card/25 space-y-4 h-full">
               <div className="flex items-center gap-2 text-emerald-500 text-xs font-mono uppercase tracking-wider font-semibold">
                 <Trophy size={16} />
                 <span>My Approach & Results</span>
@@ -393,7 +423,7 @@ export default function ProjectPage() {
             5. TECHNICAL & CREATIVE SPECIFICATIONS
             ========================================================================= */}
         <ScrollReveal distance={18}>
-          <section className="p-8 sm:p-10 rounded-2xl border border-border/50 bg-card/25 space-y-8">
+          <section className="p-5 sm:p-8 rounded-2xl border border-border/50 bg-card/25 space-y-8">
             <div className="space-y-2">
               <div className="text-xs font-mono uppercase tracking-wider text-primary font-medium flex items-center gap-2">
                 <Wrench size={14} />

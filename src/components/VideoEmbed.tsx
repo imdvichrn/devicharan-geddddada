@@ -20,24 +20,26 @@ export function VideoEmbed({ youtubeId, title = "Pro-Stream Plugin Demo", classN
   };
 
   return (
-    <div className={`relative w-full aspect-video rounded-3xl overflow-hidden shadow-2xl bg-black/20 border border-white/5 ${className}`}>
+    <div className={`relative w-full aspect-video rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl bg-black/20 border border-border/40 ${className}`}>
       {!isLoaded ? (
         <button
+          type="button"
           onClick={() => setIsLoaded(true)}
-          className="absolute inset-0 w-full h-full group"
-          aria-label={`Watch the Pro-Stream DaVinci Resolve Plugin workflow demonstration by Geddada Devicharan`}
+          className="absolute inset-0 w-full h-full group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          aria-label={`Play ${title} video demonstration by Geddada Devicharan`}
         >
           <img 
             src={thumb} 
-            loading="lazy" 
+            loading="lazy"
+            decoding="async"
             fetchPriority="low" 
             onError={handleImgError}
-            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
-            alt={`${title} – cinematic 3D titles created in DaVinci Resolve by Geddada Devicharan`} 
+            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100" 
+            alt={`${title} — DaVinci Resolve post-production reel by Geddada Devicharan`} 
           />
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="w-20 h-20 bg-primary/90 rounded-full flex items-center justify-center group-hover:scale-110 transition-all duration-500 group-hover:shadow-[0_0_30px_rgba(var(--primary),0.5)] shadow-xl">
-              <Play className="w-10 h-10 text-white fill-white ml-1" />
+          <div className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/30 transition-colors">
+            <div className="w-14 h-14 sm:w-20 sm:h-20 bg-primary/90 rounded-full flex items-center justify-center group-hover:scale-110 transition-all duration-300 group-hover:shadow-[0_0_30px_rgba(var(--primary),0.5)] shadow-xl motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+              <Play className="w-6 h-6 sm:w-9 sm:h-9 text-white fill-white ml-0.5 sm:ml-1" />
             </div>
           </div>
         </button>

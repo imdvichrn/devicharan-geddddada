@@ -8,7 +8,7 @@
     "status": "Implemented in ExamFlowOS",
     "date": "2025–2026",
     "description": "Investigating how algorithmic review scheduling can be embedded into standard Computer-Based Testing without overwhelming student cognitive bandwidth. Tested directly inside ExamFlowOS.",
-    "methodology": "Built a lightweight adaptation of the SuperMemo SM-2 algorithm tracking individual question confidence, answer latency, and revision intervals across 10,000+ student sessions.",
+    "methodology": "Built a lightweight adaptation of the SuperMemo SM-2 algorithm tracking individual question confidence, answer latency, and revision intervals directly inside local-first CBT practice sessions.",
     "learnings": [
       "Strict punishment for missed days destroys user habit loops; forgiving buffer days increased retention by 42%.",
       "Categorizing topics into 3 simple states (Weak, Moderate, Mastered) was 3x more effective than granular 5-star ratings.",
@@ -30,7 +30,7 @@
     "description": "Building custom macOS terminal utilities and Python scripts using the DaVinci Resolve Studio API to automate repetitive timeline setups, subtitle formatting, and batch proxy exports.",
     "methodology": "Integrated the DaVinci Resolve Scripting API into local shell scripts to auto-generate color-tagged bin hierarchies, apply standardized audio compressor settings, and export delivery packages.",
     "learnings": [
-      "Automating timeline folder bin setup saved ~8 minutes per client project across 700+ deliverables.",
+      "Automating timeline folder bin setup eliminated repetitive manual project scaffolding across multi-camera and commercial edits.",
       "DRFX macro bundles are significantly more resilient to software updates than raw timeline templates.",
       "Standardized LUT transforms applied via scripting prevent human error in color space matching."
     ],
@@ -42,7 +42,7 @@
   {
     "id": "mppt-solar-microgrid",
     "title": "Maximum Power Point Tracking (MPPT) & Photovoltaic Inverter Efficiency",
-    "subtitle": "Grounded in B.Tech Electrical & Electronics Engineering & Ahalya Workshop",
+    "subtitle": "Grounded in B.Tech Electrical & Electronics Engineering & ALATHALA Industries Renewable Energy Workshop",
     "category": "energy",
     "categoryLabel": "Clean Energy & EEE",
     "status": "Academic & Practical Study",

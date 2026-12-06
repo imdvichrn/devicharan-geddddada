@@ -24,7 +24,7 @@ export const experiments: ExperimentItem[] = [
     subtitle: 'Applying Ebbinghaus Forgetting Curves & SM-2 to Student Test Prep',
     date: '2025–2026',
     description: 'Investigating how algorithmic review scheduling can be embedded into standard Computer-Based Testing without overwhelming student cognitive bandwidth. Tested directly inside ExamFlowOS.',
-    methodology: 'Built a lightweight adaptation of the SuperMemo SM-2 algorithm tracking individual question confidence, answer latency, and revision intervals across 10,000+ student sessions.',
+    methodology: 'Built a lightweight adaptation of the SuperMemo SM-2 algorithm tracking individual question confidence, answer latency, and revision intervals directly inside local-first CBT practice sessions.',
     status: 'Implemented in ExamFlowOS',
     relatedWorkTitle: 'ExamFlowOS',
     relatedWorkLink: '/works/examflow-os',
@@ -52,7 +52,7 @@ export const experiments: ExperimentItem[] = [
     relatedWorkTitle: 'Perfect Pack for DaVinci Resolve',
     relatedWorkLink: '/works/perfect-pack',
     learnings: [
-      'Automating timeline folder bin setup saved ~8 minutes per client project across 700+ deliverables.',
+      'Automating timeline folder bin setup eliminated repetitive manual project scaffolding across multi-camera and commercial edits.',
       'DRFX macro bundles are significantly more resilient to software updates than raw timeline templates.',
       'Standardized LUT transforms applied via scripting prevent human error in color space matching.'
     ],
@@ -67,7 +67,7 @@ export const experiments: ExperimentItem[] = [
     category: 'energy',
     categoryLabel: 'Clean Energy & EEE',
     title: 'Maximum Power Point Tracking (MPPT) & Photovoltaic Inverter Efficiency',
-    subtitle: 'Grounded in B.Tech Electrical & Electronics Engineering & Ahalya Workshop',
+    subtitle: 'Grounded in B.Tech Electrical & Electronics Engineering & ALATHALA Industries Renewable Energy Workshop',
     date: '2023–2025',
     description: 'Investigating solar cell efficiency curves, perturb-and-observe MPPT algorithms, and inverter topologies for decentralized solar-wind hybrid microgrids.',
     methodology: 'Simulated perturb-and-observe MPPT algorithms in MATLAB/Simulink and evaluated photovoltaic voltage-current (V-I) non-linear characteristics under partial shading conditions during industrial training.',

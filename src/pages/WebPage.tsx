@@ -18,8 +18,9 @@ export function WebPage() {
     <PageShell>
       <SEOHead
         title="Websites & Digital Presence — Geddada Devicharan"
-        description="End-to-end website development, ongoing management, SEO, and digital presence architectures. Actively managing 8+ business websites including Sri Lahari Studios and Annapurna Foundation."
+        description="Full-stack web architecture, technical SEO, and ongoing operational stewardship for Sri Lahari Studios, Annapurna Foundation, and commercial clients."
         path="/web"
+        ogImage="https://geddadadevicharan.vercel.app/og/og-web.png"
         breadcrumbs={[
           { name: 'Home', url: 'https://geddadadevicharan.vercel.app' },
           { name: 'Works', url: 'https://geddadadevicharan.vercel.app/works' },
@@ -49,7 +50,7 @@ export function WebPage() {
             Websites Built for Long-Term Operation
           </h1>
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-            Web engineering is not just writing code; it is technical stewardship. I design, deploy, maintain, and optimize <strong className="text-foreground font-medium">8+ business web platforms</strong>—ensuring high uptime, strong local search rankings, and friction-free inquiry journeys.
+            Web engineering is not just writing code; it is technical stewardship. I design, deploy, maintain, and optimize <strong className="text-foreground font-medium">commercial and community web platforms</strong>—ensuring reliable uptime, strong local search rankings, and friction-free inquiry journeys.
           </p>
         </header>
 
@@ -62,7 +63,7 @@ export function WebPage() {
               title="srilaharistudios.com — Commercial Studio Digital OS"
               rightElement={
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <span className="w-2 h-2 rounded-full bg-emerald-500" />
                   <span className="text-xs font-mono text-emerald-500 font-medium">Active Operations</span>
                 </div>
               }
@@ -88,7 +89,7 @@ export function WebPage() {
                 </div>
 
                 <Link 
-                  to="/project/sri-lahari-studios"
+                  to="/works/sri-lahari-studios"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-medium bg-primary text-primary-foreground hover:bg-primary/95 depth-interactive transition-colors shrink-0 shadow-sm"
                 >
                   <span>Read Full Case Study</span>
@@ -110,7 +111,7 @@ export function WebPage() {
                   <div className="text-xs font-mono text-primary font-medium">02 / LOCAL SEO</div>
                   <div className="font-semibold text-foreground text-sm">Regional Map Presence</div>
                   <p className="text-xs text-muted-foreground leading-relaxed">
-                    Optimized Google Business Profiles, structured schema markup, and geo-targeted keywords across Vizag & Vizianagaram.
+                    Optimized Google Business Profiles, structured schema markup, and geo-targeted keywords across Kothavalasa and Visakhapatnam (Vizag).
                   </p>
                 </div>
 
@@ -192,7 +193,7 @@ export function WebPage() {
               Active Production Roster
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-normal text-foreground">
-              8+ Managed Business Websites
+              Managed Commercial &amp; NGO Websites
             </h2>
           </div>
 
@@ -216,7 +217,7 @@ export function WebPage() {
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-mono text-primary font-semibold uppercase">Non-Profit NGO</span>
                   <span className="text-xs font-mono text-emerald-500 flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                     Live & Managed
                   </span>
                 </div>
@@ -242,7 +243,7 @@ export function WebPage() {
 
               <div className="pt-3 flex items-center justify-between border-t border-border/40">
                 <Link 
-                  to="/project/annapurna-foundation"
+                  to="/works/annapurna-foundation"
                   className="inline-flex items-center gap-1.5 text-xs font-mono text-primary hover:underline font-medium"
                 >
                   <span>Read Case Study</span>

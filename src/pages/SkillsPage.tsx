@@ -59,7 +59,7 @@ const skillPillars: SkillPillar[] = [
       {
         name: "Product Architecture & Problem Framing",
         description: "End-to-end scope definition: user journeys, data flow, failure modes, and low-operating-cost architecture.",
-        evidence: "Architected ExamFlowOS to serve 10K+ total registered students and ~700 active users at negligible recurring server costs."
+        evidence: "Architected ExamFlowOS with offline-first client persistence and Google Drive cloud sync so students practice free with negligible recurring server overhead."
       },
       {
         name: "Computer-Based Testing (CBT) Systems",
@@ -74,20 +74,20 @@ const skillPillars: SkillPillar[] = [
       {
         name: "Product Maintenance & Growth Architecture",
         description: "Semantic JSON-LD schema, dynamic XML sitemaps, open-graph cards, and continuous feature iterations based on direct student feedback.",
-        evidence: "10K+ organic student registrations achieved through search positioning and peer distribution."
+        evidence: "Organic student adoption achieved through structured technical SEO and peer recommendations across Andhra Pradesh and Telangana."
       }
     ]
   },
   {
     category: "Video & Post-Production",
-    subtitle: "High-volume editing, DaVinci Resolve Studio & broadcast finishing",
+    subtitle: "DaVinci Resolve Studio, color science & broadcast finishing",
     icon: VideoStudioIcon,
     philosophy: "Video is visual rhythm, narrative compression, and acoustic precision. Every cut serves narrative clarity, color continuity, and emotional cadence.",
     capabilities: [
       {
         name: "DaVinci Resolve Studio (macOS Workflows)",
         description: "Operating on high-performance macOS workstations utilizing DaVinci Resolve Studio for timeline assembly, proxy management, and hardware-accelerated exports.",
-        evidence: "Completed over 700+ client video deliverables across short-form, commercial, event, and documentary formats."
+        evidence: "Blackmagic Design DaVinci Resolve 20 Certified Colorist (94% score) handling raw-footage-to-final-edit post-production."
       },
       {
         name: "Node-Based Color Grading & Color Science",
@@ -97,12 +97,12 @@ const skillPillars: SkillPillar[] = [
       {
         name: "Motion Design & Fusion Kinetic Titles",
         description: "Custom motion graphics, kinetic typography, lower thirds, callouts, and clean graphical treatments built inside Fusion and After Effects.",
-        evidence: "Creator of 'Perfect Pack' ($10 USD) — a bespoke creative toolkit and macro pack for DaVinci Resolve editors."
+        evidence: "Creator of 'Perfect Pack' ($10 USD, in development) — a bespoke creative toolkit and macro pack for DaVinci Resolve editors."
       },
       {
         name: "Fairlight Audio Mastering & Sound Design",
         description: "Dialogue cleanup, parametric EQ, multi-band compression, noise profiling, sound effects placement, and ITU-R BS.1770 broadcast loudness compliance.",
-        evidence: "Crisp, balanced dialogue mixes and punchy cinematic soundscapes across 700+ finished projects."
+        evidence: "Crisp, balanced dialogue mixes and punchy cinematic soundscapes calibrated to -14 LUFS across commercial and creator cuts."
       }
     ]
   },
@@ -115,7 +115,7 @@ const skillPillars: SkillPillar[] = [
       {
         name: "Website Management & Continuous Maintenance",
         description: "Active technical stewardship, DNS configuration, SSL management, asset optimization, and zero-downtime content updates.",
-        evidence: "Responsible for managing and maintaining 8+ live business websites (excluding ExamFlowOS)."
+        evidence: "Ongoing technical maintenance, SEO architecture, and deployments for commercial and non-profit web properties including Annapurna Foundation."
       },
       {
         name: "Digital Operating Systems for Local Enterprises",
@@ -189,9 +189,10 @@ export default function SkillsPage() {
   return (
     <PageShell>
       <SEOHead
-        title="Technical & Creative Capabilities — Geddada Devicharan"
-        description="A grounded breakdown of capabilities across Software Development, Digital Products, Video Post-Production (700+ projects), Business Systems, and Automation."
+        title="Technical Capabilities & Disciplines — Geddada Devicharan"
+        description="Concrete inventory of capabilities across Software Engineering, Video Post-Production, Technical SEO, and Electrical Engineering."
         path="/skills"
+        ogImage="https://geddadadevicharan.vercel.app/og/og-skills.png"
         breadcrumbs={[
           { name: 'Home', url: 'https://geddadadevicharan.vercel.app' },
           { name: 'Skills', url: 'https://geddadadevicharan.vercel.app/skills' }
@@ -294,7 +295,7 @@ export default function SkillsPage() {
 
           <div className="flex flex-wrap items-center gap-4">
             <Link 
-              to="/work" 
+              to="/works" 
               className="depth-interactive inline-flex items-center gap-2 px-5 py-2.5 text-xs font-medium rounded-lg border border-border/80 bg-background/80 text-foreground"
             >
               <span>View Case Studies</span>

@@ -6,21 +6,16 @@ import {
   Film, 
   Palette, 
   Volume2, 
-  Sliders, 
   Sparkles,
-  ExternalLink,
-  Monitor,
-  CheckCircle2,
   ArrowUpRight
 } from 'lucide-react';
 import { VideoWindow } from '@/components/VideoWindow';
-import { WindowChrome } from '@/components/WindowChrome';
 import { PageShell } from '@/components/PageShell';
-import { generateBreadcrumbSchema, generateVideoObjectSchema, generateCreativeWorkSchema } from '@/lib/structuredData';
+import { generateVideoObjectSchema, generateCreativeWorkSchema } from '@/lib/structuredData';
 
 export function VideoEditingPostProduction() {
   const title = "Video Editing & Post-Production";
-  const description = "High-volume commercial post-production operating in DaVinci Resolve Studio on macOS. Over 700 client video projects delivered across commercial spots, short-form reels, color grading, Fusion motion graphics, and Fairlight audio mastering.";
+  const description = "Commercial video editing, node-based color grading, and Fairlight audio mastering in DaVinci Resolve Studio on macOS (Certified Resolve 20 User · 94%).";
   const year = "2024–Present";
   const primaryVideoId = "cmk8S96EDQ0";
 
@@ -44,26 +39,26 @@ export function VideoEditingPostProduction() {
     {
       num: "01",
       title: "Short-Form Content & Social Reels",
-      count: "250+ Delivered",
+      count: "9:16 Vertical & Retention",
       desc: "Fast-paced, hook-driven edits engineered for high retention across Instagram Reels and YouTube Shorts. Focus on tight pacing, dynamic sound layering, and visual continuity."
     },
     {
       num: "02",
       title: "Product Ads & Commercial Spots",
-      count: "120+ Delivered",
+      count: "Ad & Brand Promos",
       desc: "Polished brand promos, studio product showcases, and launch commercials featuring crisp typography, callout animations, and broadcast-ready audio polish."
     },
     {
       num: "03",
       title: "Song Shoots & Music Videos",
-      count: "80+ Delivered",
+      count: "Beat-Synced Grading",
       desc: "Rhythmic cutting aligned precisely with musical beats, mood-driven color palettes, speed ramping, and cinematic storytelling for musical productions."
     },
     {
       num: "04",
-      title: "Creative & Event Productions",
-      count: "250+ Delivered",
-      desc: "Multi-camera timeline synchronization, chronological storytelling, and comprehensive audio levelling for studio events, documentaries, and wedding films."
+      title: "Corporate, Educational & Event Films",
+      count: "Multi-Cam & Clean Dialogue",
+      desc: "Multi-camera timeline synchronization, chronological storytelling, and comprehensive audio levelling for corporate modules, documentaries, and YouTube channels."
     }
   ];
 
@@ -93,9 +88,10 @@ export function VideoEditingPostProduction() {
   return (
     <PageShell maxWidth="wide">
       <SEOHead
-        title="Video Editing & Post-Production — Geddada Devicharan"
+        title="Video Post-Production Pipeline — DaVinci Resolve Studio | Geddada Devicharan"
         description={description}
         path="/works/video-editing-post-production"
+        ogImage="https://geddadadevicharan.vercel.app/og/og-video-postproduction.png"
         breadcrumbs={[
           { name: "Home", url: "https://geddadadevicharan.vercel.app" },
           { name: "Works", url: "https://geddadadevicharan.vercel.app/works" },
@@ -149,22 +145,22 @@ export function VideoEditingPostProduction() {
                 Post-Production · DaVinci Resolve Studio
               </span>
               <span className="text-muted-foreground">·</span>
-              <span className="text-muted-foreground">700+ Client Projects</span>
+              <span className="text-muted-foreground">Certified Resolve 20 (94%)</span>
               <span className="text-muted-foreground">·</span>
               <span className="text-muted-foreground">{year}</span>
             </div>
 
             <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-normal tracking-tight text-foreground leading-[1.05]">
-              Video Editing & Post-Production
+              Video Editing &amp; Post-Production
             </h1>
 
             <p className="text-lg sm:text-2xl font-light text-muted-foreground leading-relaxed">
-              "700+ client video projects delivered with precision pacing, node-based color grading, and broadcast audio."
+              &ldquo;Raw footage in, finished edit out — narrative pacing, node-based DaVinci Resolve colour grading, and broadcast-compliant audio.&rdquo;
             </p>
           </div>
 
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-3xl">
-            As a video editor, post-production specialist, and colorist operating in <strong className="text-foreground font-medium">DaVinci Resolve Studio</strong> on macOS, I handle the full post-production lifecycle for commercial spots, short-form social reels, product advertisements, song shoots, and creative productions.
+            Operating in <strong className="text-foreground font-medium">DaVinci Resolve Studio (Certified DaVinci Resolve 20 User · 94% score)</strong> on macOS, this case study documents the repeatable post-production workflow for commercial spots, short-form reels, song shoots, and brand films — taking raw client media from ingest to final delivery.
           </p>
 
           {/* Specialty Tags */}
@@ -213,10 +209,10 @@ export function VideoEditingPostProduction() {
               01 · PRODUCTION SCOPE
             </div>
             <h2 className="font-display text-3xl sm:text-5xl font-normal tracking-tight text-foreground">
-              700+ Delivered Projects Across Formats
+              Post-Production Across Formats
             </h2>
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-              Consistently executing high-volume client deliverables while maintaining tight visual standards and audio clarity.
+              Executing tight visual standards, color continuity, and audio clarity across short-form, commercial, and long-form formats.
             </p>
           </div>
 
@@ -327,10 +323,10 @@ export function VideoEditingPostProduction() {
         {/* =========================================================================
             6. POST-PRODUCTION PRINCIPLES
             ========================================================================= */}
-        <section className="p-8 sm:p-12 rounded-2xl border border-border/50 bg-card/30 space-y-6">
+        <section className="p-5 sm:p-8 rounded-2xl border border-border/50 bg-card/30 space-y-6">
           <div className="space-y-1">
             <div className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
-              04 · PHILOSOPHY
+              04 · PHILOSOPHY &amp; VERIFIED STATUS
             </div>
             <h3 className="font-display text-2xl sm:text-4xl font-normal text-foreground">
               Editorial Discipline
@@ -351,12 +347,21 @@ export function VideoEditingPostProduction() {
               Clean dialogue leveling, surgical EQ filtering, and precise sound effects placement transform raw edits into polished productions.
             </div>
           </div>
+
+          <div className="p-4 rounded-xl bg-background/50 border border-border/40 text-xs text-muted-foreground flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span>
+              <strong className="text-foreground font-medium">Credential &amp; Status Distinction:</strong> Blackmagic Design DaVinci Resolve 20 Certification (94%) covers active client post-production commissions; Perfect Pack ($10 USD Resolve toolkit) remains in active pre-release development.
+            </span>
+            <Link to="/works/perfect-pack" className="font-mono text-primary hover:underline shrink-0">
+              Preview Perfect Pack →
+            </Link>
+          </div>
         </section>
 
         {/* =========================================================================
             7. BOTTOM WAYFINDING & CALL TO ACTION
             ========================================================================= */}
-        <section className="p-8 sm:p-12 rounded-2xl border border-border/60 bg-card/40 space-y-8">
+        <section className="p-5 sm:p-8 rounded-2xl border border-border/60 bg-card/40 space-y-8">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-border/40">
             <div className="space-y-2">
               <div className="text-xs font-mono text-primary font-medium uppercase tracking-wider">
@@ -366,13 +371,13 @@ export function VideoEditingPostProduction() {
                 Need Professional Post-Production?
               </h3>
               <p className="text-sm sm:text-base text-muted-foreground max-w-xl">
-                Available for commercial post-production, short-form editing, and color grading projects.
+                Available locally in Visakhapatnam (Vizag / Visakhagram) and remotely worldwide for commercial post-production, short-form editing, and colour grading.
               </p>
             </div>
 
             <Link 
               to="/contact"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-xs font-medium bg-foreground text-background hover:bg-foreground/90 transition-colors shrink-0 shadow-md"
+              className="inline-flex items-center justify-center gap-2 px-6 min-h-[44px] rounded-xl text-xs font-medium bg-foreground text-background hover:bg-foreground/90 transition-colors shrink-0 shadow-md"
             >
               <span>Get in Touch</span>
               <ArrowUpRight size={14} />

@@ -1,5 +1,6 @@
 import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'motion/react';
+import { easePresets } from '@/lib/motion';
 
 export interface HeadingRevealProps {
   text: string;
@@ -25,7 +26,7 @@ export function HeadingReveal({ text, className = '' }: HeadingRevealProps) {
       <motion.h1
         initial={{ clipPath: 'inset(0 100% 0 0)' }}
         animate={{ clipPath: 'inset(0 0% 0 0)' }}
-        transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 1.2, ease: easePresets.apple }}
         className="relative"
       >
         {text}

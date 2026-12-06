@@ -7,13 +7,11 @@ import {
   Monitor
 } from 'lucide-react';
 import { 
-  VideoStudioIcon, 
   ColorScienceIcon 
 } from '@/components/icons/PortfolioIcons';
 import { VideoEmbed } from '@/components/VideoEmbed';
 import { WindowChrome } from '@/components/WindowChrome';
 import { PageShell } from '@/components/PageShell';
-import { AnimatedCounter } from '@/components/motion/AnimatedCounter';
 
 export function VideoPage() {
   const primaryVideoId = "cmk8S96EDQ0";
@@ -22,8 +20,9 @@ export function VideoPage() {
     <PageShell>
       <SEOHead
         title="Video Editing & Post-Production — Geddada Devicharan"
-        description="High-volume commercial post-production operating in DaVinci Resolve Studio on macOS. 700+ client video projects completed across commercial spots, short-form reels, color grading, motion graphics, and broadcast audio."
+        description="Commercial post-production operating in DaVinci Resolve Studio on macOS (DaVinci Resolve 20 Certified Colorist — 94% score): raw footage in to finished edit out."
         path="/video"
+        ogImage="https://geddadadevicharan.vercel.app/og/og-video.png"
         breadcrumbs={[
           { name: 'Home', url: 'https://geddadadevicharan.vercel.app' },
           { name: 'Works', url: 'https://geddadadevicharan.vercel.app/works' },
@@ -47,14 +46,13 @@ export function VideoPage() {
             ========================================================================= */}
         <header className="space-y-4 max-w-3xl">
           <div className="text-xs font-mono uppercase tracking-widest text-primary font-medium">
-            DISCIPLINE 02 · VIDEO & CREATIVE PRODUCTION
+            DISCIPLINE 02 · VIDEO &amp; CREATIVE PRODUCTION · RESOLVE 20 CERTIFIED (94%)
           </div>
-          <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-normal tracking-tight text-foreground leading-[1.05] flex flex-wrap items-baseline gap-2">
-            <span><AnimatedCounter value={700} suffix="+" /></span>
-            <span>Client Video Projects</span>
+          <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-normal tracking-tight text-foreground leading-[1.05]">
+            Raw Footage In, Finished Edit Out
           </h1>
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-            High-throughput commercial post-production operating in <strong className="text-foreground font-medium">DaVinci Resolve Studio</strong> on macOS. Video editing, colorist workflows, node-based color transforms, motion design, and Fairlight broadcast audio mastering.
+            Independent freelance post-production and motion design operating in <strong className="text-foreground font-medium">DaVinci Resolve Studio</strong> on macOS. Taking raw client footage from Visakhapatnam (Vizag), Visakhagram, and remote teams worldwide through story assembly, node-based color transforms, motion graphics, and Fairlight broadcast audio mastering.
           </p>
         </header>
 
@@ -67,7 +65,7 @@ export function VideoPage() {
               title="DaVinci Resolve Studio — Post-Production Reel"
               rightElement={
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+                  <span className="w-2 h-2 rounded-full bg-primary" />
                   <span className="text-xs font-mono text-primary font-medium">macOS Pipeline</span>
                 </div>
               }
@@ -126,7 +124,7 @@ export function VideoPage() {
                 </p>
               </div>
               <div className="text-[11px] font-mono text-primary pt-3 border-t border-border/40 font-medium">
-                250+ delivered
+                9:16 Vertical &amp; Retention Cuts
               </div>
             </div>
 
@@ -138,7 +136,7 @@ export function VideoPage() {
                 </p>
               </div>
               <div className="text-[11px] font-mono text-primary pt-3 border-t border-border/40 font-medium">
-                120+ delivered
+                Ad Spots &amp; Product Launches
               </div>
             </div>
 
@@ -150,7 +148,7 @@ export function VideoPage() {
                 </p>
               </div>
               <div className="text-[11px] font-mono text-primary pt-3 border-t border-border/40 font-medium">
-                80+ delivered
+                Beat-Synced Narrative Grading
               </div>
             </div>
 
@@ -162,8 +160,45 @@ export function VideoPage() {
                 </p>
               </div>
               <div className="text-[11px] font-mono text-primary pt-3 border-t border-border/40 font-medium">
-                250+ delivered
+                Multi-Cam &amp; Clean Dialogue
               </div>
+            </div>
+          </div>
+
+          {/* Dedicated 7-Service Deliverables Matrix */}
+          <div className="p-6 sm:p-8 rounded-2xl border border-border/50 bg-card/30 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border/40 pb-4">
+              <div>
+                <h3 className="text-base font-semibold text-foreground">
+                  Commissionable Post-Production Services
+                </h3>
+                <p className="text-xs text-muted-foreground">
+                  Dedicated editing disciplines for Visakhapatnam (Vizag), Visakhagram &amp; remote creator teams worldwide.
+                </p>
+              </div>
+              <Link
+                to="/works/video-editing-post-production"
+                className="text-xs font-mono text-primary hover:underline inline-flex items-center gap-1 shrink-0"
+              >
+                <span>Open Full Case Study</span>
+                <ArrowRight size={12} />
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+              {[
+                { title: 'Professional Video Editing', spec: 'Assembly, L-cuts/J-cuts, narrative pacing' },
+                { title: 'Commercial & Promotional Videos', spec: 'Brand spots, product launches, ad variations' },
+                { title: 'Motion Graphics & Animation', spec: 'Fusion callouts, titles, lower-thirds' },
+                { title: 'Cinematic Colour Grading', spec: 'Log CST matching, skin tones, film emulation' },
+                { title: 'Social Media Reels & Shorts', spec: '9:16 retention edits, kinetic captions' },
+                { title: 'Corporate & Educational Videos', spec: 'Training modules, clean voice isolation' },
+                { title: 'YouTube & Content Editing', spec: 'Long-form story arcs, B-roll, -14 LUFS audio' },
+              ].map((service) => (
+                <div key={service.title} className="p-3.5 rounded-xl bg-background/50 border border-border/40 space-y-1">
+                  <div className="font-medium text-foreground">{service.title}</div>
+                  <div className="text-[11px] font-mono text-muted-foreground">{service.spec}</div>
+                </div>
+              ))}
             </div>
           </div>
         </section>
@@ -268,13 +303,13 @@ export function VideoPage() {
                 Perfect Pack for DaVinci Resolve Studio
               </h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                Derived directly from 700+ finished projects: a drag-and-drop toolkit containing custom motion graphics, kinetic text treatments, film textures, and sound design elements.
+                Crafted directly from active Resolve post-production workflows: a drag-and-drop toolkit containing custom motion graphics, kinetic text treatments, film textures, and sound design elements.
               </p>
             </div>
 
             <Link 
-              to="/perfect-pack"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-medium bg-primary text-primary-foreground hover:bg-primary/95 depth-interactive shrink-0 shadow-sm"
+              to="/works/perfect-pack"
+              className="inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-xl text-xs font-medium bg-primary text-primary-foreground hover:bg-primary/95 depth-interactive shrink-0 shadow-sm"
             >
               <span>Explore Perfect Pack ($10)</span>
               <ArrowRight size={13} />

@@ -18,8 +18,8 @@ export function WindowChrome({
   rightElement
 }: WindowChromeProps) {
   return (
-    <div className={`h-10 px-4 flex items-center justify-between border-b border-border/40 bg-muted/30 select-none ${className}`}>
-      {/* Traffic Lights - Precise macOS 12px dots with 8px gap */}
+    <div className={`h-10 px-3 sm:px-4 flex items-center justify-between gap-2 border-b border-border/40 bg-muted/30 select-none ${className}`}>
+      {/* Traffic Lights - Precise macOS dots */}
       <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
         {onClose ? (
           <button
@@ -55,14 +55,14 @@ export function WindowChrome({
 
       {/* Center Title */}
       {title && (
-        <div className="text-xs font-mono text-muted-foreground truncate px-3 text-center pointer-events-none">
+        <div className="min-w-0 flex-1 text-[11px] sm:text-xs font-mono text-muted-foreground truncate px-2 text-center pointer-events-none">
           {title}
         </div>
       )}
 
       {/* Right Element or Spacer for symmetry */}
       <div className="flex items-center gap-2 shrink-0">
-        {rightElement || <div className="w-14" />}
+        {rightElement || <div className="w-6 sm:w-12" aria-hidden="true" />}
       </div>
     </div>
   );

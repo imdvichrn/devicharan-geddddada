@@ -143,7 +143,7 @@ export const VERIFIED_ACTIONS_REGISTRY: Record<string, VerifiedAction> = {
     url: 'https://examflowos.in',
     intent: 'external_product',
     category: 'project',
-    description: '100% free CBT entrance exam practice platform (10K+ users)',
+    description: '100% free CBT entrance exam practice platform for AP & TG students',
     isExternal: true,
     aliases: [
       'examflow', 'examflowos', 'exam flow', 'cbt demo', 'exam platform',
@@ -173,7 +173,7 @@ export const VERIFIED_ACTIONS_REGISTRY: Record<string, VerifiedAction> = {
     url: '/video',
     intent: 'navigate',
     category: 'portfolio',
-    description: '700+ deliverables, color grading & DaVinci Resolve case studies',
+    description: 'Certified DaVinci Resolve 20 color grading & post-production showcase',
     isExternal: false,
     aliases: [
       'video', 'videos', 'video editing', 'video portfolio', 'davinci',
@@ -183,7 +183,7 @@ export const VERIFIED_ACTIONS_REGISTRY: Record<string, VerifiedAction> = {
   perfect_pack: {
     id: 'perfect_pack',
     label: 'Perfect Pack',
-    url: '/perfect-pack',
+    url: '/works/perfect-pack',
     intent: 'navigate',
     category: 'project',
     description: 'DaVinci Resolve power grades, assets, and cinematic transitions',
@@ -199,7 +199,7 @@ export const VERIFIED_ACTIONS_REGISTRY: Record<string, VerifiedAction> = {
     url: '/web',
     intent: 'navigate',
     category: 'portfolio',
-    description: '8+ managed business websites, high-contrast layouts and SEO',
+    description: 'Managed client & NGO web ecosystems with clean typography and SEO',
     isExternal: false,
     aliases: [
       'web', 'websites', 'web design', 'web development', 'managed sites',
@@ -222,7 +222,7 @@ export const VERIFIED_ACTIONS_REGISTRY: Record<string, VerifiedAction> = {
   annapurna: {
     id: 'annapurna',
     label: 'Annapurna Foundation Case Study',
-    url: '/project/annapurna-foundation',
+    url: '/works/annapurna-foundation',
     intent: 'navigate',
     category: 'project',
     description: 'Pro bono digital presence and public web ecosystem case study',

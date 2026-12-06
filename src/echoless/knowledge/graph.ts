@@ -92,7 +92,7 @@ export class KnowledgeGraph {
           'exam software', 'cbt software', 'entrance exam app', 'exam', 'exams',
           'ecet', 'polycet', 'icet', 'exams app'
         ],
-        description: '100% Free CBT Practice & Study Operating System for AP & TS Entrance Exams (10K+ Users, ~700 Active)',
+        description: '100% Free CBT Practice & Study Operating System for AP & TG Entrance Exams (Google Drive Sync)',
         actionId: 'examflowos',
         verified: true,
       },
@@ -117,9 +117,9 @@ export class KnowledgeGraph {
         aliases: [
           'video', 'videos', 'video editing', 'color grading', 'post production',
           'editing', 'davinci resolve', 'davinci', 'fusion', 'fairlight', 'grades',
-          'video work', 'deliverables', '700 videos', 'showreel'
+          'video work', 'deliverables', 'showreel'
         ],
-        description: '700+ commercial, narrative, wedding, corporate, and creative video deliverables in DaVinci Resolve Studio',
+        description: 'Certified DaVinci Resolve 20 (94%) commercial post-production, color grading, motion graphics & Fairlight audio finishing',
         actionId: 'video',
         verified: true,
       },
@@ -129,9 +129,9 @@ export class KnowledgeGraph {
         type: 'domain',
         aliases: [
           'web', 'websites', 'web dev', 'web development', 'frontend', 'managed websites',
-          'react', 'typescript', 'nextjs', 'tailwind', '8 websites', 'web design'
+          'react', 'typescript', 'nextjs', 'tailwind', 'web design'
         ],
-        description: 'Full-stack web architectures, clean typography, sub-second performance, and 8+ actively managed business websites',
+        description: 'Full-stack web architectures, clean typography, technical SEO, and managed client & NGO web ecosystems',
         actionId: 'web',
         verified: true,
       },
@@ -208,8 +208,16 @@ export class KnowledgeGraph {
         id: 'education_diploma',
         name: 'Diploma in Electrical and Electronics Engineering',
         type: 'education',
-        aliases: ['diploma', 'polytechnic', 'mragr polytechnic', 'diploma eee'],
-        description: 'Diploma in EEE from M.R.A.G.R. Government Polytechnic, Vizianagaram',
+        aliases: ['diploma', 'polytechnic', 'mragr polytechnic', 'diploma eee', '10th', 'pdl'],
+        description: 'Diploma in EEE from M.R.A.G.R. Government Polytechnic, Vizianagaram (PIN: 2103800057), following 10th (PDL)',
+        verified: true,
+      },
+      {
+        id: 'cert_nptel_cloud',
+        name: 'NPTEL Cloud Computing (Elite · 77%)',
+        type: 'education',
+        aliases: ['nptel', 'cloud computing', 'swayam', 'iit kharagpur', 'nptel26cs150s673402488'],
+        description: '12-week NPTEL Cloud Computing course (Jul–Oct 2026) — Elite 77% (24.38/25 Assignments, 52.5/75 Proctored Exam), Roll No NPTEL26CS150S673402488, Cert NOC-7GK9-C3JC-Y66TV',
         verified: true,
       },
       {
@@ -226,6 +234,14 @@ export class KnowledgeGraph {
         type: 'training',
         aliases: ['hmies', 'apsche', 'matlab internship', 'computational modeling'],
         description: 'Industrial internship on MATLAB simulation, algorithm modeling, and control systems',
+        verified: true,
+      },
+      {
+        id: 'training_alathala',
+        name: 'Renewable Energy Solar & Wind Workshop (ALATHALA Industries)',
+        type: 'training',
+        aliases: ['alathala', 'solar workshop', 'wind workshop', 'renewable energy workshop'],
+        description: 'Workshop Certificate in Renewable Energy Solar and Wind organized by ALATHALA Industries Pvt Limited, Visakhapatnam at M.R.A.G.R Government Polytechnic, Vizianagaram (PIN 2103800057)',
         verified: true,
       },
 
@@ -313,8 +329,8 @@ export class KnowledgeGraph {
     this.edges = [
       // Creator Relationships
       { fromId: 'devicharan', toId: 'examflowos', relation: 'built', context: 'Engineered complete CBT architecture, recall engines, and Google Drive cloud sync', verified: true },
-      { fromId: 'devicharan', toId: 'video', relation: 'works_in', context: '700+ deliverables in DaVinci Resolve Studio across commercial, narrative, and wedding genres', verified: true },
-      { fromId: 'devicharan', toId: 'web_ecosystems', relation: 'manages', context: 'Architects and maintains 8+ active business websites with modern frontend stack', verified: true },
+      { fromId: 'devicharan', toId: 'video', relation: 'works_in', context: 'Certified DaVinci Resolve 20 (94%) post-production across commercial, promotional, and short-form editing', verified: true },
+      { fromId: 'devicharan', toId: 'web_ecosystems', relation: 'manages', context: 'Architects and maintains commercial and community web ecosystems with modern frontend architecture', verified: true },
       { fromId: 'devicharan', toId: 'business_systems', relation: 'created', context: 'Designs n8n event-driven automation, webhook routing, and operational CRM pipelines', verified: true },
       { fromId: 'devicharan', toId: 'perfect_pack', relation: 'created', context: 'Crafted curated power grades and transition toolkit for DaVinci Resolve creators', verified: true },
       { fromId: 'devicharan', toId: 'annapurna_foundation', relation: 'worked_with', context: 'Architected and maintains public web presence, donation workflows, and video documentation pro bono', verified: true },
@@ -322,9 +338,11 @@ export class KnowledgeGraph {
 
       // Education & Training
       { fromId: 'devicharan', toId: 'education_btech', relation: 'studied_at', context: 'Final Year Electrical & Electronics Engineering at AU Affiliated College', verified: true },
-      { fromId: 'devicharan', toId: 'education_diploma', relation: 'studied_at', context: 'Diploma in Electrical & Electronics Engineering at MRAGR Govt Polytechnic', verified: true },
+      { fromId: 'devicharan', toId: 'education_diploma', relation: 'studied_at', context: 'Diploma in EEE at MRAGR Govt Polytechnic, Vizianagaram (PIN 2103800057) following 10th (PDL)', verified: true },
+      { fromId: 'devicharan', toId: 'cert_nptel_cloud', relation: 'studied_at', context: 'NPTEL Cloud Computing Elite 77% (Jul–Oct 2026)', verified: true },
       { fromId: 'devicharan', toId: 'training_bhel', relation: 'trained_at', context: 'Heavy electrical industrial equipment & manufacturing protocols', verified: true },
       { fromId: 'devicharan', toId: 'training_hmies', relation: 'trained_at', context: 'MATLAB computational modeling & simulation internship', verified: true },
+      { fromId: 'devicharan', toId: 'training_alathala', relation: 'trained_at', context: 'Renewable Energy Solar & Wind workshop organized by ALATHALA Industries Pvt Limited, Visakhapatnam', verified: true },
 
       // Channels
       { fromId: 'devicharan', toId: 'social_instagram', relation: 'has_social', context: '@imdvichrn', verified: true },

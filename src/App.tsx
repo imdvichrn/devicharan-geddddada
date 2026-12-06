@@ -1,10 +1,11 @@
+import { Suspense, lazy } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from "react-router-dom";
 import { HelmetProvider, Helmet } from "react-helmet-async";
-import { AnimatePresence } from "framer-motion";
+import { AnimatePresence } from "motion/react";
 import { ThemeProvider } from "@/hooks/useTheme";
 import { PageTransition } from "@/components/PageTransition";
 import { Navigation } from "@/components/Navigation";
@@ -17,32 +18,40 @@ import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { Portfolio } from "./pages/Portfolio";
 import NotFound from "./pages/NotFound";
 
-import VideoEditingPostProduction from "./pages/projects/VideoEditingPostProduction";
-import AnnapurnaFoundationPage from "./pages/projects/AnnapurnaFoundationPage";
-import ExamFlowOSPage from "./pages/projects/ExamFlowOSPage";
-import ProjectPage from "./pages/ProjectPage";
-import PerfectPackPage from "./pages/PerfectPackPage";
-import WorkPage from "./pages/WorkPage";
-import SoftwarePage from "./pages/SoftwarePage";
-import VideoPage from "./pages/VideoPage";
-import WebPage from "./pages/WebPage";
-import SystemsPage from "./pages/SystemsPage";
-import WritingPage from "./pages/WritingPage";
-import ExperimentsPage from "./pages/ExperimentsPage";
-import ExperimentDetailPage from "./pages/ExperimentDetailPage";
-import AboutPage from "./pages/AboutPage";
-import ContactPage from "./pages/ContactPage";
-import SkillsPage from "./pages/SkillsPage";
-import ExamFlowOSJourney from "./pages/blog/ExamFlowOSJourney";
-import ExamFlowOSGuide from "./pages/blog/ExamFlowOSGuide";
-import ExamFlowOSRegistrations from "./pages/blog/ExamFlowOSRegistrations";
-import ZeroCostArchitecture from "./pages/blog/ZeroCostArchitecture";
-import TenYearStudioMonetization from "./pages/blog/TenYearStudioMonetization";
-import LessonsFrom700Users from "./pages/blog/LessonsFrom700Users";
-import CleanWebArchitecture from "./pages/blog/CleanWebArchitecture";
-import CognitiveLoadAndLearning from "./pages/blog/CognitiveLoadAndLearning";
+const VideoEditingPostProduction = lazy(() => import("./pages/projects/VideoEditingPostProduction"));
+const AnnapurnaFoundationPage = lazy(() => import("./pages/projects/AnnapurnaFoundationPage"));
+const ExamFlowOSPage = lazy(() => import("./pages/projects/ExamFlowOSPage"));
+const ProjectPage = lazy(() => import("./pages/ProjectPage"));
+const PerfectPackPage = lazy(() => import("./pages/PerfectPackPage"));
+const WorkPage = lazy(() => import("./pages/WorkPage"));
+const SoftwarePage = lazy(() => import("./pages/SoftwarePage"));
+const VideoPage = lazy(() => import("./pages/VideoPage"));
+const WebPage = lazy(() => import("./pages/WebPage"));
+const SystemsPage = lazy(() => import("./pages/SystemsPage"));
+const WritingPage = lazy(() => import("./pages/WritingPage"));
+const ExperimentsPage = lazy(() => import("./pages/ExperimentsPage"));
+const ExperimentDetailPage = lazy(() => import("./pages/ExperimentDetailPage"));
+const AboutPage = lazy(() => import("./pages/AboutPage"));
+const ContactPage = lazy(() => import("./pages/ContactPage"));
+const SkillsPage = lazy(() => import("./pages/SkillsPage"));
+const ExamFlowOSJourney = lazy(() => import("./pages/blog/ExamFlowOSJourney"));
+const ExamFlowOSGuide = lazy(() => import("./pages/blog/ExamFlowOSGuide"));
+const ExamFlowOSRegistrations = lazy(() => import("./pages/blog/ExamFlowOSRegistrations"));
+const ZeroCostArchitecture = lazy(() => import("./pages/blog/ZeroCostArchitecture"));
+const TenYearStudioMonetization = lazy(() => import("./pages/blog/TenYearStudioMonetization"));
+const LessonsFrom700Users = lazy(() => import("./pages/blog/LessonsFrom700Users"));
+const CleanWebArchitecture = lazy(() => import("./pages/blog/CleanWebArchitecture"));
+const CognitiveLoadAndLearning = lazy(() => import("./pages/blog/CognitiveLoadAndLearning"));
 
 const queryClient = new QueryClient();
+
+function RouteFallback() {
+  return (
+    <div className="min-h-[60vh] flex items-center justify-center text-xs font-mono text-muted-foreground">
+      Loading view…
+    </div>
+  );
+}
 
 function AnimatedRoutes() {
   const location = useLocation();
@@ -50,8 +59,9 @@ function AnimatedRoutes() {
   return (
     <>
       <ScrollToTop />
-      <AnimatePresence mode="wait">
-        <Routes location={location} key={location.pathname}>
+      <Suspense fallback={<RouteFallback />}>
+        <AnimatePresence mode="wait">
+          <Routes location={location} key={location.pathname}>
           {/* Canonical Homepage */}
           <Route path="/" element={<PageTransition><PageContainer maxWidth="wide"><Portfolio /></PageContainer></PageTransition>} />
           
@@ -144,13 +154,14 @@ function AnimatedRoutes() {
           <Route path="*" element={<PageTransition><PageContainer maxWidth="narrow"><NotFound /></PageContainer></PageTransition>} />
         </Routes>
       </AnimatePresence>
+      </Suspense>
     </>
   );
 }
 
 const App = () => (
   <HelmetProvider>
-    <Helmet defaultTitle="Geddada Devicharan — Digital Product Builder · Video Editor · Digital Systems" />
+    <Helmet defaultTitle="Geddada Devicharan — Digital Product Builder, Video Editor & Creator" />
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
         <TooltipProvider>

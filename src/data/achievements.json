@@ -1,21 +1,21 @@
 [
   {
-    "id": "video-deliverables",
-    "headline": "700+ Video Deliverables Finished",
+    "id": "davinci-resolve-certification",
+    "headline": "DaVinci Resolve 20 Certified Colorist (94%)",
     "category": "video",
-    "details": "Completed over 700 client deliverables in DaVinci Resolve Studio on macOS across short-form reels, commercial ads, and creative song shoots."
+    "details": "Blackmagic Design Certified End User (DaVinci Resolve 20, 94% assessment score) executing raw-footage-to-final-edit post-production on macOS across commercials, reels, and motion graphics."
   },
   {
     "id": "examflowos-adoption",
-    "headline": "10,000+ Students on ExamFlowOS",
+    "headline": "ExamFlowOS — Free CBT Platform for AP & TS",
     "category": "software",
-    "details": "Solo architected and coded ExamFlowOS, reaching over 10K registered students with ~700 active learners preparing for AP & TG ECET, ICET, and POLYCET."
+    "details": "Solo architected and coded ExamFlowOS, providing free computer-based mock tests and previous-year question practice for students preparing for AP & TG ECET, ICET, and POLYCET."
   },
   {
     "id": "managed-websites",
-    "headline": "8+ Live Client Websites Maintained",
+    "headline": "Managed Web & Studio Digital Operations",
     "category": "web",
-    "details": "Engineers and manages the ongoing infrastructure, SEO, and uptime for 8+ commercial client web properties with 99.9% uptime."
+    "details": "Engineers and maintains web infrastructure, technical SEO, and operational workflows for Sri Lahari Studios, Annapurna Foundation, and commercial clients."
   },
   {
     "id": "zero-cost-architecture",
@@ -25,8 +25,8 @@
   },
   {
     "id": "perfect-pack-created",
-    "headline": "Creator of Perfect Pack",
+    "headline": "Creator of Perfect Pack (In Development)",
     "category": "creative-tools",
-    "details": "Authored the Perfect Pack post-production toolkit for DaVinci Resolve Studio editors, bundling presets, transitions, and sound effects."
+    "details": "Developing the Perfect Pack post-production toolkit for DaVinci Resolve Studio editors, bundling DRFX presets, transitions, motion titles, and sound effects."
   }
 ]

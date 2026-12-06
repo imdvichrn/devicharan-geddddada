@@ -113,7 +113,7 @@ export const VERIFIED_ACTIONS: Record<VerifiedActionId, ActionMetadata> = {
   work: {
     id: 'work',
     label: 'Selected Works',
-    url: '/work',
+    url: '/works',
     isInternal: true,
     styleTheme: 'neutral',
   },
@@ -196,7 +196,7 @@ export class NaturalConversationEngine {
     if (lower.includes('cbt') || lower.includes('polycet') || lower.includes('ecet') || lower.includes('icet')) {
       factsIncluded.push('examflow_cbt_exams');
     }
-    if (lower.includes('700+') || lower.includes('davinci resolve studio') || lower.includes('6+ years')) {
+    if (lower.includes('davinci resolve') || lower.includes('colorist')) {
       factsIncluded.push('video_metrics');
     }
     if (lower.includes('annapurna') || lower.includes('rural education')) {
@@ -393,7 +393,7 @@ export class NaturalConversationEngine {
         }
 
         // DaVinci / Video intro pattern
-        const videoIntroPattern = /^[^\n.]*(?:Devicharan has worked on 700\+|worked on over 700|video post-production specialist|Devicharan is a video editor)[^.\n]*\.\s*/i;
+        const videoIntroPattern = /^[^\n.]*(?:video post-production specialist|Devicharan is a video editor|DaVinci Resolve 20 Certified)[^.\n]*\.\s*/i;
         if (videoIntroPattern.test(cleaned)) {
           cleaned = cleaned.replace(videoIntroPattern, '').trim();
           wasRestructured = true;

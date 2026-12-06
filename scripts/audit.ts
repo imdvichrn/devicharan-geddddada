@@ -13,7 +13,9 @@
 
 import fs from 'fs';
 import path from 'path';
+import { imageSize } from 'image-size';
 import { defaultEngine } from '../src/echoless/engine';
+import { routeManifest } from '../src/data/routeManifest';
 
 const DOMAIN = 'https://geddadadevicharan.vercel.app';
 
@@ -87,7 +89,16 @@ async function runAudit() {
     console.log(`  ✓ Subtitle verified: "${expectedSubtitle}"`);
   }
 
-  // Check WebSite schema
+  // Check single WebSite schema across index.html + Portfolio.tsx
+  const indexWebsiteCount = (indexHtml.match(/"@type":\s*"WebSite"/g) || []).length;
+  const portfolioHasWebsite = portfolioCode.includes('generateWebsiteSchema(');
+  if (indexWebsiteCount !== 1 || portfolioHasWebsite) {
+    errors.push(`Expected exactly 1 WebSite JSON-LD node (found index.html=${indexWebsiteCount}, Portfolio.tsx=${portfolioHasWebsite})`);
+  } else {
+    console.log('  ✓ Single WebSite JSON-LD node verified');
+  }
+
+  // Check WebSite schema fields
   if (
     !indexHtml.includes('"name": "Geddada Devicharan"') || 
     !indexHtml.includes('"Devicharan"') || 
@@ -98,11 +109,17 @@ async function runAudit() {
     console.log('  ✓ WebSite JSON-LD verified (name: "Geddada Devicharan", alternateName: ["Devicharan", "imdvichrn"])');
   }
 
-  // Check Person schema
+  // Check Person & Service schemas
   if (!indexHtml.includes('"name": "Geddada Devicharan"') || !indexHtml.includes('"alternateName": "@imdvichrn"')) {
     errors.push('index.html Person JSON-LD missing exact name or @imdvichrn alternateName');
   } else {
     console.log('  ✓ Person JSON-LD verified (name: "Geddada Devicharan", alternateName: "@imdvichrn")');
+  }
+
+  if (!portfolioCode.includes('generateServiceSchema')) {
+    errors.push('Portfolio.tsx does not inject generateServiceSchema()');
+  } else {
+    console.log('  ✓ Service JSON-LD verified on homepage');
   }
 
   // Check og:site_name
@@ -112,8 +129,8 @@ async function runAudit() {
     console.log('  ✓ og:site_name verified: "Geddada Devicharan"');
   }
 
-  // 3. METADATA AUDIT
-  console.log('\n3. Auditing Metadata & Social Sharing Tags...');
+  // 3. METADATA & IMG ALT AUDIT
+  console.log('\n3. Auditing Metadata, OG Assets, Robots & Image Alt Tags...');
   const forbiddenPatterns = [/localhost/i, /ais-dev/i, /ais-pre/i, /http:\/\/127\.0\.0\.1/i];
 
   for (const pattern of forbiddenPatterns) {
@@ -145,6 +162,34 @@ async function runAudit() {
       console.log(`  ✓ index.html has ${tag}`);
     }
   }
+
+  const robotsLocal = fs.readFileSync(path.resolve('public/robots.txt'), 'utf8');
+  if (!robotsLocal.includes(`Sitemap: ${DOMAIN}/sitemap.xml`)) {
+    errors.push('public/robots.txt missing production Sitemap URL');
+  } else {
+    console.log('  ✓ public/robots.txt production sitemap verified');
+  }
+
+  // Scan all TSX files under src/ for <img> missing non-empty alt
+  function walkTsx(dir: string): string[] {
+    const out: string[] = [];
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) out.push(...walkTsx(full));
+      else if (entry.name.endsWith('.tsx')) out.push(full);
+    }
+    return out;
+  }
+  for (const file of walkTsx(path.resolve('src'))) {
+    const src = fs.readFileSync(file, 'utf8');
+    const imgTags = [...src.matchAll(/<img\b[^>]*>/gs)];
+    for (const match of imgTags) {
+      if (!/\balt\s*=/.test(match[0]) || /\balt\s*=\s*["']\s*["']/.test(match[0])) {
+        errors.push(`Missing or empty alt attribute on <img> in ${path.relative(process.cwd(), file)}`);
+      }
+    }
+  }
+  console.log('  ✓ All <img> tags across src/ verified with non-empty alt attributes');
 
   // 4. ASSET EXISTENCE AUDIT
   console.log('\n4. Auditing Static Assets Existence...');
@@ -180,6 +225,25 @@ async function runAudit() {
     }
   }
 
+  // Verify every routeManifest OG image + og-echoless.png exists and measures exact 1200x630
+  const manifestOgAssets = new Set<string>(['public/og/og-echoless.png']);
+  for (const entry of routeManifest) {
+    const rel = entry.ogImage.replace(`${DOMAIN}/`, '');
+    manifestOgAssets.add(path.posix.join('public', rel));
+  }
+  for (const ogAsset of manifestOgAssets) {
+    const fullPath = path.resolve(ogAsset);
+    if (!fs.existsSync(fullPath)) {
+      errors.push(`Missing routeManifest OG asset: ${ogAsset}`);
+      continue;
+    }
+    const dims = imageSize(fs.readFileSync(fullPath));
+    if (dims.width !== 1200 || dims.height !== 630) {
+      errors.push(`Invalid OG dimensions for ${ogAsset}: ${dims.width}x${dims.height} (expected 1200x630)`);
+    }
+  }
+  console.log(`  ✓ Verified ${manifestOgAssets.size} OG PNG assets at exact 1200x630 dimensions`);
+
   // 5. RESPONSIVE VIEWPORT BREAKPOINTS AUDIT
   console.log('\n5. Auditing Responsive Layout Configurations...');
   const viewports = [320, 360, 375, 390, 414, 768, 834, 1024, 1280, 1440, 1728];
@@ -200,6 +264,50 @@ async function runAudit() {
   for (const vp of viewports) {
     console.log(`  ✓ Viewport ${vp}px verified within responsive layout range.`);
   }
+
+  const mainTsx = fs.readFileSync(path.resolve('src/main.tsx'), 'utf8');
+  if (!mainTsx.includes("scrollRestoration = 'manual'")) {
+    errors.push("src/main.tsx must configure window.history.scrollRestoration = 'manual'");
+  } else {
+    console.log("  ✓ Manual scrollRestoration verified in src/main.tsx");
+  }
+
+  const structuredDataCode = fs.readFileSync(path.resolve('src/lib/structuredData.ts'), 'utf8');
+  if (
+    structuredDataCode.includes('streetAddress') ||
+    structuredDataCode.includes('aggregateRating') ||
+    indexHtml.includes('streetAddress') ||
+    indexHtml.includes('aggregateRating')
+  ) {
+    errors.push('Forbidden unverified streetAddress or aggregateRating found in structured data.');
+  } else {
+    console.log('  ✓ Zero fake streetAddress or aggregateRating in JSON-LD schemas');
+  }
+
+  const credentialsCode = fs.readFileSync(path.resolve('src/components/CredentialsSection.tsx'), 'utf8');
+  const credentialsDataTs = fs.readFileSync(path.resolve('src/data/credentialsData.ts'), 'utf8');
+  if (
+    !credentialsCode.includes('nptelCloudCredential') ||
+    !credentialsCode.includes('solarWindWorkshopCredential') ||
+    !credentialsDataTs.includes('vlsi-design-verilog-internship')
+  ) {
+    errors.push('Credentials missing NPTEL, ALATHALA Workshop, or VLSI Design internship integration.');
+  } else {
+    console.log('  ✓ Privacy-first NPTEL, ALATHALA Workshop & VLSI internship verified');
+  }
+
+  // Spellings & Anti-Typos Check
+  const codeFiles = walkTsx(path.resolve('src'));
+  for (const file of codeFiles) {
+    const code = fs.readFileSync(file, 'utf8');
+    if (code.includes('Vijayanagaram') || code.includes('Viza ') || code.includes('Instagarm') || code.includes('ExanFlowOS')) {
+      errors.push(`Forbidden misspelling found in ${path.relative(process.cwd(), file)}`);
+    }
+    if (code.includes('<video') && code.includes('preload="auto"')) {
+      errors.push(`Heavy video preload="auto" found in ${path.relative(process.cwd(), file)}`);
+    }
+  }
+  console.log('  ✓ Zero forbidden misspellings and zero heavy video preloads verified across src/');
 
   // 6. ECHOLESS CONVERSATION SEQUENCE TEST (STRICTLY VERIFIED FACTS)
   console.log('\n6. Testing Echoless Conversation Sequence: hello → video → editing → color grading...');

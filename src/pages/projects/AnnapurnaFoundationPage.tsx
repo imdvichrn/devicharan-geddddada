@@ -4,19 +4,11 @@ import {
   ArrowLeft, 
   ArrowUpRight, 
   ChevronRight, 
-  Heart, 
   Globe, 
   Film, 
   Server, 
   Layers, 
-  Sparkles, 
-  Eye, 
-  Camera, 
-  Users, 
-  BookOpen, 
-  Smile, 
-  CheckCircle2,
-  FileText
+  Eye
 } from 'lucide-react';
 import { WindowChrome } from '@/components/WindowChrome';
 import { PageShell } from '@/components/PageShell';
@@ -27,8 +19,8 @@ export function AnnapurnaFoundationPage() {
   const logoUrl = 'https://annapurna-foundation.com/assets/logo/logo-master-transparent-1024x1024.png';
   const websiteUrl = 'https://annapurna-foundation.com';
 
-  const title = 'Annapurna Foundation — Digital Work & Case Study | Geddada Devicharan';
-  const description = 'How I contribute to Annapurna Foundation through video editing, website development, management, deployment, and digital presence.';
+  const title = 'Annapurna Foundation — NGO Web & Media Operating System | Geddada Devicharan';
+  const description = 'Building and managing the digital presence, video media, and web platform for Annapurna Foundation non-profit.';
 
   const breadcrumbs = [
     { name: 'Home', url: 'https://geddadadevicharan.vercel.app' },
@@ -62,7 +54,7 @@ export function AnnapurnaFoundationPage() {
         description={description}
         path="/works/annapurna-foundation"
         ogType="article"
-        ogImage="https://geddadadevicharan.vercel.app/og/og-home.png"
+        ogImage="https://geddadadevicharan.vercel.app/og/og-annapurna.png"
         breadcrumbs={breadcrumbs}
         structuredData={generateCreativeWorkSchema(creativeWorkData)}
       />
@@ -100,6 +92,7 @@ export function AnnapurnaFoundationPage() {
                   alt="Annapurna Foundation Logo" 
                   className="w-full h-full object-contain"
                   loading="eager"
+                  decoding="async"
                 />
               </div>
               <div className="space-y-0.5">
@@ -605,7 +598,7 @@ export function AnnapurnaFoundationPage() {
             </h2>
           </div>
 
-          <div className="p-8 sm:p-12 rounded-3xl border border-border/60 bg-card/30 backdrop-blur-xs space-y-6 max-w-3xl">
+          <div className="p-6 sm:p-8 rounded-3xl border border-border/60 bg-card/30 backdrop-blur-xs space-y-6 max-w-3xl">
             <p className="text-lg sm:text-xl font-display text-foreground leading-relaxed italic">
               &ldquo;I don't see this simply as building a website for an NGO. I see it as helping build the digital layer through which an organisation I care about can present its work.&rdquo;
             </p>

@@ -1,5 +1,6 @@
 import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'motion/react';
+import { springPresets } from '@/lib/motion';
 
 export interface TextRevealProps {
   text: string;
@@ -29,7 +30,7 @@ export function TextReveal({
 
   const container = {
     hidden: { opacity: 0 },
-    visible: (i = 1) => ({
+    visible: () => ({
       opacity: 1,
       transition: {
         staggerChildren: 0.04,
@@ -42,20 +43,12 @@ export function TextReveal({
     visible: {
       opacity: 1,
       y: 0,
-      transition: {
-        type: 'spring' as const,
-        damping: 24,
-        stiffness: 280,
-      },
+      transition: springPresets.smooth,
     },
     hidden: {
       opacity: 0,
       y: 8,
-      transition: {
-        type: 'spring' as const,
-        damping: 24,
-        stiffness: 280,
-      },
+      transition: springPresets.smooth,
     },
   };
 

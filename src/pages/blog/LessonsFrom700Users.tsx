@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { SEOHead } from '@/components/SEOHead';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'motion/react';
 import { WindowChrome } from '@/components/WindowChrome';
 import { PageShell } from '@/components/PageShell';
 import {
@@ -9,13 +9,13 @@ import {
 import { TableOfContents } from '@/components/TableOfContents';
 
 const CANONICAL = 'https://geddadadevicharan.vercel.app/writing/lessons-from-700-active-users';
-const TITLE = 'Lessons from 700+ Monthly Active Users: Reality of Solo Product Growth | Devicharan Geddada';
-const DESCRIPTION = 'A practical case study on what real-world students reveal that local testing cannot, analyzing retention metrics, cache issues, and prioritizing stability for ExamFlowOS.';
+const TITLE = 'Reality of Solo Product Growth: Lessons from Student Usage | Devicharan Geddada';
+const DESCRIPTION = 'A practical case study on what real-world students reveal that local testing cannot—low-bandwidth reliability, mistake logs, and prioritizing stability for ExamFlowOS.';
 
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
-  headline: 'Lessons from 700+ Monthly Active Users: Reality of Solo Product Growth',
+  headline: 'Reality of Solo Product Growth: Lessons from Student Usage',
   description: DESCRIPTION,
   datePublished: '2026-10-08',
   dateModified: '2026-10-08',
@@ -43,32 +43,9 @@ const articleSchema = {
   ],
 };
 
-const breadcrumbSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    {
-      '@type': 'ListItem',
-      position: 1,
-      name: 'Home',
-      item: 'https://geddadadevicharan.vercel.app/',
-    },
-    {
-      '@type': 'ListItem',
-      position: 2,
-      name: 'Writing',
-      item: 'https://geddadadevicharan.vercel.app/writing',
-    },
-    {
-      '@type': 'ListItem',
-      position: 3,
-      name: 'Lessons from 700+ Active Users',
-      item: CANONICAL,
-    },
-  ],
-};
-
 export default function LessonsFrom700Users() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <PageShell maxWidth="default">
       <SEOHead
@@ -76,13 +53,13 @@ export default function LessonsFrom700Users() {
         description={DESCRIPTION}
         path="/writing/lessons-from-700-active-users"
         ogType="article"
-        ogImage="https://geddadadevicharan.vercel.app/og/og-home.png"
+        ogImage="https://geddadadevicharan.vercel.app/og/og-writing-solo-growth.png"
         breadcrumbs={[
           { name: 'Home', url: 'https://geddadadevicharan.vercel.app/' },
           { name: 'Writing', url: 'https://geddadadevicharan.vercel.app/writing' },
-          { name: 'Lessons from 700+ Active Users', url: CANONICAL }
+          { name: 'Reality of Solo Product Growth', url: CANONICAL }
         ]}
-        structuredData={[articleSchema, breadcrumbSchema]}
+        structuredData={articleSchema}
       />
 
       <div className="w-full">
@@ -98,7 +75,7 @@ export default function LessonsFrom700Users() {
             </li>
             <li aria-hidden>/</li>
             <li className="text-foreground truncate max-w-[200px] sm:max-w-none">
-              700+ Active Users
+              Solo Product Growth
             </li>
           </ol>
         </nav>
@@ -116,20 +93,14 @@ export default function LessonsFrom700Users() {
         <div className="relative flex justify-center 2xl:justify-between items-start gap-10">
           {/* Article Container */}
           <motion.article
-            initial={{ opacity: 0, y: 16 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.4 }}
             className="glass-panel border border-glass-border rounded-2xl overflow-hidden flex-1 max-w-full 2xl:max-w-[880px]"
           >
-          <div className="flex items-center justify-between px-4 py-3 border-b border-glass-border bg-background/40">
-            <WindowChrome />
-            <span className="text-xs text-muted-foreground font-mono">
-              lessons-from-active-users.md
-            </span>
-            <div className="w-12" />
-          </div>
+          <WindowChrome title="lessons-from-active-users.md" />
 
-          <div className="p-6 sm:p-10 md:p-12 space-y-10">
+          <div className="p-5 sm:p-10 md:p-12 space-y-10">
             
             {/* Header */}
             <header className="border-b border-border/40 pb-8 space-y-6">
@@ -146,7 +117,7 @@ export default function LessonsFrom700Users() {
                   Product Analytics
                 </span>
                 <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-tight text-foreground font-sans">
-                  Lessons from 700+ Monthly Active Users: What Real Students Teach a Solo Developer
+                  Reality of Solo Product Growth: What Real Students Teach a Solo Developer
                 </h1>
                 <p className="text-sm sm:text-base text-muted-foreground font-sans">
                   Moving past vanity metrics to study actual user retention, friction, and behavioral patterns in educational platforms.
@@ -155,18 +126,18 @@ export default function LessonsFrom700Users() {
             </header>
 
             {/* Editorial Body */}
-            <div className="font-editorial text-[17px] sm:text-[19px] leading-[1.75] text-foreground/90 space-y-8 tracking-[0.01em] max-w-prose">
+            <div className="font-editorial text-[15.5px] sm:text-[18px] leading-[1.7] sm:leading-[1.75] text-foreground/90 space-y-7 sm:space-y-8 tracking-[0.01em] max-w-prose">
               
-              <p className="text-lg sm:text-xl text-foreground leading-relaxed italic border-l-2 border-primary/60 pl-4 py-1">
-                In the tech industry, registration numbers are celebrated. Crossing 10,000 accounts is a milestone that looks great on a slide deck. But to a software developer, registration is merely an expression of initial curiosity. Active usage is where the truth lies.
+              <p className="text-base sm:text-xl text-foreground leading-relaxed italic border-l-2 border-primary/60 pl-4 py-1">
+                In the tech industry, inflated signup counters are celebrated. Big totals look great on a slide deck. But to a software developer, initial curiosity is only the surface—everyday student utility is where the truth lies.
               </p>
 
               <p>
-                When ExamFlowOS quietly crossed **700+ monthly active users**, my perspective shifted. These aren't passive rows in a database; they are real students, often preparing under high stress for competitive exams (such as ECET, POLYCET, and ICET) across Andhra Pradesh and Telangana. 
+                Once real learners start relying on <strong className="text-foreground">ExamFlowOS</strong> in the wild, an indie builder&apos;s perspective shifts fast. These aren&apos;t passive rows in a database; they are students preparing under time pressure for competitive exams (such as ECET, POLYCET, and ICET) across Andhra Pradesh and Telangana.
               </p>
 
               <p>
-                Reaching 700+ active users is a small milestone in the grand scheme of the web, but for a solo developer, it is a magnificent diagnostic lab. Real users will immediately break your assumptions, discover your hidden edge cases, and show you exactly what matters in your software.
+                Observing live study sessions turns an application into an honest diagnostic lab. Real students immediately break local assumptions, uncover hidden edge cases, and show you what actually helps them prepare.
               </p>
 
               <h2 className="text-xl sm:text-2xl font-bold font-sans text-foreground tracking-tight pt-4">
@@ -182,11 +153,11 @@ export default function LessonsFrom700Users() {
               </p>
 
               <p>
-                When hundreds of students began using the Computer-Based Testing (CBT) interface on ExamFlowOS, they brought a chaotic variety of environments. Many accessed the platform using entry-level smartphones over spotty mobile networks in rural areas. 
+                When students began using the Computer-Based Testing (CBT) interface on ExamFlowOS, they brought a wide variety of real-world environments. Many accessed the platform using entry-level smartphones over uneven mobile networks outside major cities.
               </p>
 
               <p>
-                This immediately revealed critical friction. In early testing, local database queries and large JSON syllabus loads worked flawlessly on my desktop. On a budget phone with a 3G or weak 4G connection, however, loading an un-cached 2MB syllabus file caused the browser to stutter or freeze. 
+                This immediately revealed critical friction. In early testing, local queries and large JSON syllabus loads worked flawlessly on my desktop. On a budget phone with a 3G or weak 4G connection, however, loading an un-cached 2MB syllabus file caused the browser to stutter or freeze. 
               </p>
 
               <p>
@@ -198,11 +169,11 @@ export default function LessonsFrom700Users() {
               </h2>
 
               <p>
-                It is easy to get caught up in the excitement of new registrations. But registration is a transactional event, whereas retention is a continuous relationship. 
+                It is easy to get caught up in the excitement of initial signups. But a signup is a one-time event, whereas retention is a continuous relationship. 
               </p>
 
               <p>
-                Analyzing the behavior of our 700+ monthly active users revealed an interesting split. While thousands registered, those who returned weekly did so for very specific utilities. They didn't care about a "modern dashboard layout." Instead, they spent their time in three specific areas:
+                Observing how returning learners actually spend their sessions revealed a clear pattern. Students didn&apos;t care about a &ldquo;flashy dashboard layout.&rdquo; Instead, they spent their time in three focused areas:
               </p>
 
               <ul className="space-y-4 list-disc pl-5 text-sm sm:text-base font-sans text-muted-foreground">
@@ -226,7 +197,7 @@ export default function LessonsFrom700Users() {
               </h2>
 
               <p>
-                When you have zero active users, you can deploy breaking changes five times a day with no consequence. When you have 700+ active users depending on your app for their study schedules, a broken build is a real problem.
+                When nobody is using an app yet, you can deploy breaking changes five times a day with no consequence. When real students depend on your app for their study schedules, a broken build is a real problem.
               </p>
 
               <p>
@@ -242,7 +213,7 @@ export default function LessonsFrom700Users() {
               </h2>
 
               <p>
-                Reaching 700+ monthly active users teaches you humility. It reminds you that software is only valuable in relation to the people who use it. 
+                Building for live student usage teaches you humility. It reminds you that software is only valuable in relation to the people who use it.
               </p>
 
               <p>

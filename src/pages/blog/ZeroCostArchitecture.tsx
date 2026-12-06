@@ -1,19 +1,14 @@
 import { Link } from 'react-router-dom';
 import { SEOHead } from '@/components/SEOHead';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'motion/react';
 import { WindowChrome } from '@/components/WindowChrome';
 import { PageShell } from '@/components/PageShell';
-import { Button } from '@/components/ui/button';
-import {
-  ArrowLeft,
-  ArrowRight,
-  ExternalLink,
-} from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { TableOfContents } from '@/components/TableOfContents';
 
 const CANONICAL = 'https://geddadadevicharan.vercel.app/writing/architecture-of-zero-cost';
 const TITLE = 'The Architecture of Zero Cost: Scaling Software with Zero Infrastructure Bills | Devicharan Geddada';
-const DESCRIPTION = 'How to design, scale, and maintain public-good software to 10,000+ users without accumulating recurring database and server costs. Insights from building ExamFlowOS.';
+const DESCRIPTION = 'How to design, build, and maintain public-good software without accumulating recurring database and server bills. Insights from building ExamFlowOS.';
 
 const articleSchema = {
   '@context': 'https://schema.org',
@@ -47,32 +42,9 @@ const articleSchema = {
   ],
 };
 
-const breadcrumbSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    {
-      '@type': 'ListItem',
-      position: 1,
-      name: 'Home',
-      item: 'https://geddadadevicharan.vercel.app/',
-    },
-    {
-      '@type': 'ListItem',
-      position: 2,
-      name: 'Writing',
-      item: 'https://geddadadevicharan.vercel.app/writing',
-    },
-    {
-      '@type': 'ListItem',
-      position: 3,
-      name: 'The Architecture of Zero Cost',
-      item: CANONICAL,
-    },
-  ],
-};
-
 export default function ZeroCostArchitecture() {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <PageShell maxWidth="default">
       <SEOHead
@@ -80,13 +52,13 @@ export default function ZeroCostArchitecture() {
         description={DESCRIPTION}
         path="/writing/architecture-of-zero-cost"
         ogType="article"
-        ogImage="https://geddadadevicharan.vercel.app/og/og-software.png"
+        ogImage="https://geddadadevicharan.vercel.app/og/og-writing-zero-cost.png"
         breadcrumbs={[
           { name: 'Home', url: 'https://geddadadevicharan.vercel.app/' },
           { name: 'Writing', url: 'https://geddadadevicharan.vercel.app/writing' },
           { name: 'The Architecture of Zero Cost', url: CANONICAL }
         ]}
-        structuredData={[articleSchema, breadcrumbSchema]}
+        structuredData={articleSchema}
       />
 
       <div className="w-full">
@@ -120,20 +92,14 @@ export default function ZeroCostArchitecture() {
         <div className="relative flex justify-center 2xl:justify-between items-start gap-10">
           {/* Article Container */}
           <motion.article
-            initial={{ opacity: 0, y: 16 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.5 }}
             className="glass-panel border border-glass-border rounded-2xl overflow-hidden flex-1 max-w-full 2xl:max-w-[880px]"
           >
-          <div className="flex items-center justify-between px-4 py-3 border-b border-glass-border bg-background/40">
-            <WindowChrome />
-            <span className="text-xs text-muted-foreground font-mono">
-              architecture-of-zero-cost.md
-            </span>
-            <div className="w-12" />
-          </div>
+          <WindowChrome title="architecture-of-zero-cost.md" className="px-4 py-3 border-b border-glass-border bg-background/40" />
 
-          <div className="p-6 sm:p-10 md:p-12 space-y-10">
+          <div className="p-5 sm:p-10 md:p-12 space-y-10">
             
             {/* Header */}
             <header className="border-b border-border/40 pb-8 space-y-6">
@@ -159,9 +125,9 @@ export default function ZeroCostArchitecture() {
             </header>
 
             {/* Editorial Body */}
-            <div className="font-editorial text-[17px] sm:text-[19px] leading-[1.75] text-foreground/90 space-y-8 tracking-[0.01em] max-w-prose">
+            <div className="font-editorial text-[15.5px] sm:text-[18px] leading-[1.7] sm:leading-[1.75] text-foreground/90 space-y-7 sm:space-y-8 tracking-[0.01em] max-w-prose">
               
-              <p className="text-lg sm:text-xl text-foreground leading-relaxed italic border-l-2 border-primary/60 pl-4 py-1">
+              <p className="text-base sm:text-xl text-foreground leading-relaxed italic border-l-2 border-primary/60 pl-4 py-1">
                 For an independent developer, an infrastructure bill is not just an operating expense. It is a ticking clock, a silent pressure that forces compromises on licensing, pricing, and longevity long before a product finds its stride.
               </p>
 
@@ -182,7 +148,7 @@ export default function ZeroCostArchitecture() {
               </p>
 
               <p>
-                But when your project is educational or a public utility, scaling this stack to 10,000+ registered users creates a structural mismatch. Relational databases charge for active connections, read/write throughput, or storage rows. At this point, you face a frustrating choice: shut down the project, clutter the experience with aggressive advertising, or cover the server costs out of your own pocket.
+                But when your project is educational or a public utility, growing student usage creates a structural mismatch on metered backends. Relational databases charge for active connections, read/write throughput, or storage rows. At that point, you face a frustrating choice: shut down the project, clutter the experience with aggressive advertising, or cover the server costs out of your own pocket.
               </p>
 
               <p>
@@ -248,7 +214,7 @@ export async function fetchSearchIndex(examId: string) {
               </p>
 
               <p>
-                My solution was to implement user-owned storage. Instead of storing 10,000 student accounts in an expensive centralized Firebase or SQL database, ExamFlowOS integrates directly with <strong className="text-foreground">Google Drive APIs</strong>. Since almost every student in India already has a Google account, we utilize their personal, free cloud storage.
+                My solution was to implement user-owned storage. Instead of storing student accounts in a centralized database that grows costlier every month, ExamFlowOS integrates directly with <strong className="text-foreground">Google Drive APIs</strong>. Since students preparing on the web already have a Google account, we utilize their personal, free cloud storage.
               </p>
 
               <p>
@@ -256,7 +222,7 @@ export async function fetchSearchIndex(examId: string) {
               </p>
 
               <p>
-                This architecture provides two incredible advantages. First, my infrastructure costs remain exactly <strong className="text-foreground">$0.00</strong>, regardless of whether 100 or 100,000 students register. Second, data privacy is absolute. I do not store student information on my own servers, removing the risk of data breaches and keeping the platform's footprint completely transparent and clean.
+                This architecture provides two incredible advantages. First, infrastructure costs remain exactly <strong className="text-foreground">$0.00</strong> as usage expands. Second, data privacy is absolute—student progress stays in their own account rather than a third-party server, keeping the footprint transparent and clean.
               </p>
 
               <h2 className="text-xl sm:text-2xl font-bold font-sans text-foreground tracking-tight pt-4">
@@ -280,7 +246,7 @@ export async function fetchSearchIndex(examId: string) {
                 <div className="space-y-1 text-left">
                   <span className="text-xs font-mono text-muted-foreground">Next Article</span>
                   <Link to="/writing/lessons-from-700-active-users" className="block text-sm font-semibold text-primary hover:underline">
-                    Lessons from 700+ Monthly Active Users →
+                    Reality of Solo Product Growth →
                   </Link>
                 </div>
                 <div className="space-y-1 text-right">

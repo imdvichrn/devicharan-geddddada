@@ -428,7 +428,7 @@ export function WorkflowsGrid() {
       tools: ['DaVinci Resolve Studio', 'Fusion VFX', 'Fairlight Audio'],
       specs: ['4K Workflow', 'RAW Processing', 'Node-based Grading', 'HDR Mastering'],
       modalContent: <VideoEditingDetails />,
-      projectLink: '/projects/video-editing-post-production',
+      projectLink: '/works/video-editing-post-production',
       size: 'large' as const,
     },
     {
@@ -444,7 +444,7 @@ export function WorkflowsGrid() {
       tools: ['Analytics', 'Content Strategy', 'SEO'],
       specs: ['Market Analysis', 'KPI Tracking'],
       modalContent: <GrowthStrategyDetails />,
-      projectLink: '/project/growth-strategy',
+      projectLink: '/works/business-systems-automation',
       size: 'normal' as const,
     },
     {
@@ -466,7 +466,7 @@ export function WorkflowsGrid() {
       tools: ['Photoshop', 'Canva', 'Figma'],
       specs: ['Brand Identity', 'Print & Digital'],
       modalContent: <VisualDesignDetails />,
-      projectLink: '/project/visual-design',
+      projectLink: '/works/perfect-pack',
       size: 'normal' as const,
     },
     {
@@ -486,7 +486,7 @@ export function WorkflowsGrid() {
       ),
       tools: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Framer Motion'],
       specs: ['SM2 Recall Engine', 'Mastery Logic', 'Focus Engine', 'Analytics'],
-      projectLink: '/project/examflow-os',
+      projectLink: '/works/examflow-os',
       size: 'normal' as const,
     },
     {

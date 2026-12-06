@@ -69,7 +69,7 @@ async function auditChatbot() {
   }
 }
 
-auditChatbot().then(() => {
+auditChatbot().then(async () => {
   console.log('\n=== 3. AUDITING SITEMAP CANONICAL URLS ===');
   const sitemapContent = fs.readFileSync(path.join(process.cwd(), 'public/sitemap.xml'), 'utf8');
   
@@ -78,7 +78,8 @@ auditChatbot().then(() => {
     errors.push({ type: 'SITEMAP_URL', location: 'sitemap.xml', message: 'Contains invalid domain preview/localhost' });
   }
 
-  // Verify core canonical URLs present
+  // Verify core canonical URLs and every canonical routeManifest entry present
+  const { routeManifest } = await import('../src/data/routeManifest');
   const requiredUrls = [
     `${DOMAIN}/`,
     `${DOMAIN}/works`,
@@ -101,7 +102,18 @@ auditChatbot().then(() => {
       errors.push({ type: 'SITEMAP_MISSING', location: 'sitemap.xml', message: `Missing canonical URL: ${url}` });
     }
   }
-  console.log(`✓ All ${requiredUrls.length} required canonical hierarchy URLs present in sitemap.xml`);
+
+  for (const entry of routeManifest.filter((r) => r.isCanonical)) {
+    if (!sitemapContent.includes(`<loc>${entry.canonicalUrl}</loc>`)) {
+      errors.push({ type: 'MANIFEST_SITEMAP_DRIFT', location: entry.path, message: `Canonical route missing from sitemap.xml: ${entry.canonicalUrl}` });
+    }
+    const ogRel = entry.ogImage.replace(`${DOMAIN}/`, '');
+    if (!fs.existsSync(path.join(process.cwd(), 'public', ogRel))) {
+      errors.push({ type: 'OG_MISSING', location: entry.path, message: `Missing OG asset in public/: ${ogRel}` });
+    }
+  }
+
+  console.log(`✓ All ${requiredUrls.length} required URLs and ${routeManifest.filter((r) => r.isCanonical).length} canonical manifest routes verified in sitemap.xml + public/og/`);
 
   console.log('\n=== AUDIT SUMMARY ===');
   if (errors.length === 0) {

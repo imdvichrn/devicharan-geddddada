@@ -17,8 +17,9 @@ export function SystemsPage() {
     <PageShell>
       <SEOHead
         title="Business Systems & Automation — Geddada Devicharan"
-        description="Engineering practical digital systems and automations for businesses. Workflow improvement, client intake routing, n8n integrations, and systems engineering grounded in B.Tech EEE."
+        description="Practical digital operations, event-driven webhooks, n8n automations, and inquiry routing pipelines for businesses."
         path="/systems"
+        ogImage="https://geddadadevicharan.vercel.app/og/og-systems.png"
         breadcrumbs={[
           { name: 'Home', url: 'https://geddadadevicharan.vercel.app' },
           { name: 'Works', url: 'https://geddadadevicharan.vercel.app/works' },
@@ -60,7 +61,7 @@ export function SystemsPage() {
             title="n8n & Webhook Matrix — Event-Driven Digital Pipelines"
             rightElement={
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-emerald-500" />
                 <span className="text-xs font-mono text-emerald-500 font-medium">Reliable Operations</span>
               </div>
             }
@@ -134,7 +135,7 @@ export function SystemsPage() {
           </div>
 
           <Link 
-            to="/project/sri-lahari-studios"
+            to="/works/sri-lahari-studios"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-medium bg-primary text-primary-foreground hover:bg-primary/95 depth-interactive transition-colors shrink-0 shadow-sm"
           >
             <span>Read Case Study</span>

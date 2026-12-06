@@ -29,9 +29,10 @@ export function ExperimentsPage() {
   return (
     <PageShell maxWidth="default">
       <SEOHead
-        title="Experiments & Explorations — Geddada Devicharan"
-        description="Research notes, software prototypes, cognitive recall experiments, and clean energy studies by Geddada Devicharan."
+        title="Product Lab & Research Experiments — Geddada Devicharan"
+        description="Cognitive psychology models, CLI automation, clean energy studies, and disciplined personal research experiments."
         path="/experiments"
+        ogImage="https://geddadadevicharan.vercel.app/og/og-experiments.png"
         breadcrumbs={[
           { name: 'Home', url: 'https://geddadadevicharan.vercel.app' },
           { name: 'Experiments', url: 'https://geddadadevicharan.vercel.app/experiments' }
@@ -83,8 +84,10 @@ export function ExperimentsPage() {
             ].map(f => (
               <button
                 key={f.id}
+                type="button"
+                aria-pressed={activeCategory === f.id}
                 onClick={() => setActiveCategory(f.id)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary ${
+                className={`px-3.5 py-2 min-h-[44px] text-xs font-medium rounded-md transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary ${
                   activeCategory === f.id
                     ? 'bg-foreground text-background shadow-xs'
                     : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'

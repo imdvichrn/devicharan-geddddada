@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { AlignLeft, ChevronUp, Hash, ListFilter, X, BookOpen } from 'lucide-react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { springPresets } from '@/lib/motion';
+import { AlignLeft, ChevronUp, Hash, ListFilter, X } from 'lucide-react';
 
 export interface TocItem {
   id: string;
@@ -34,6 +35,16 @@ export function TableOfContents({
   const [activeId, setActiveId] = useState<string>('');
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [readProgress, setReadProgress] = useState(0);
+  const prefersReducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (!isMobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isMobileOpen]);
 
   // Refs to prevent scroll-locking race conditions during click-navigation
   const isClickScrolling = useRef(false);
@@ -294,7 +305,7 @@ export function TableOfContents({
                     <motion.div
                       layoutId="toc-active-indicator"
                       className="absolute left-0 top-1 bottom-1 w-0.5 bg-primary rounded-full"
-                      transition={{ type: 'spring', stiffness: 350, damping: 30 }}
+                      transition={prefersReducedMotion ? { duration: 0.01 } : springPresets.snappy}
                     />
                   )}
 
@@ -330,12 +341,16 @@ export function TableOfContents({
           2. MOBILE & TABLET FLOATING TOC MENU (Below 2xl)
          ───────────────────────────────────────────────────────────── */}
       <div className="2xl:hidden">
-        {/* Floating trigger button positioned above the fold */}
-        <div className="fixed bottom-6 left-6 z-40">
+        {/* Floating trigger button with safe-area offset and 44px minimum target */}
+        <div
+          className="fixed left-4 sm:left-6 z-40"
+          style={{ bottom: 'max(1.25rem, calc(env(safe-area-inset-bottom) + 0.5rem))' }}
+        >
           <motion.button
-            whileTap={{ scale: 0.94 }}
+            type="button"
+            whileTap={prefersReducedMotion ? undefined : { scale: 0.94 }}
             onClick={() => setIsMobileOpen((prev) => !prev)}
-            className="flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-background/90 text-foreground text-xs font-medium border border-border shadow-lg backdrop-blur-md hover:bg-card hover:border-primary/50 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="min-h-[44px] flex items-center gap-2 px-3.5 py-2 rounded-full bg-background/90 text-foreground text-xs font-medium border border-border shadow-lg backdrop-blur-md hover:bg-card hover:border-primary/50 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             aria-label="Table of contents"
             aria-expanded={isMobileOpen}
           >
@@ -356,28 +371,33 @@ export function TableOfContents({
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
+                transition={{ duration: prefersReducedMotion ? 0.05 : 0.2 }}
                 onClick={() => setIsMobileOpen(false)}
                 className="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 2xl:hidden"
               />
 
               {/* Drawer Container */}
               <motion.div
-                initial={{ opacity: 0, y: 30, scale: 0.98 }}
+                role="dialog"
+                aria-modal="true"
+                aria-label="Table of Contents"
+                initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 20, scale: 0.98 }}
-                transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.98 }}
+                transition={prefersReducedMotion ? { duration: 0.08 } : springPresets.smooth}
                 className="fixed bottom-20 left-4 right-4 sm:left-6 sm:right-auto sm:w-80 max-h-[70dvh] z-50 glass-panel border border-glass-border rounded-2xl shadow-2xl bg-card/95 backdrop-blur-xl flex flex-col overflow-hidden"
               >
                 {/* Header */}
-                <div className="flex items-center justify-between px-4 py-3 border-b border-border/40 bg-background/40">
+                <div className="flex items-center justify-between px-4 py-2.5 border-b border-border/40 bg-background/40">
                   <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
                     <AlignLeft className="w-4 h-4 text-primary" />
                     <span>Table of Contents</span>
                   </div>
                   <button
+                    type="button"
                     onClick={() => setIsMobileOpen(false)}
-                    className="p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted/50"
-                    aria-label="Close menu"
+                    className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                    aria-label="Close table of contents"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -397,10 +417,11 @@ export function TableOfContents({
                     const isActive = activeId === item.id;
                     return (
                       <button
+                        type="button"
                         key={item.id}
                         onClick={() => scrollToHeading(item.id)}
                         aria-current={isActive ? 'location' : undefined}
-                        className={`w-full text-left py-2 px-3 rounded-lg transition-colors flex items-start gap-2.5 ${
+                        className={`w-full min-h-[44px] text-left py-2 px-3 rounded-lg transition-colors flex items-center gap-2.5 ${
                           item.level === 3 ? 'pl-6 text-[11px]' : 'text-xs font-medium'
                         } ${
                           isActive
@@ -409,7 +430,7 @@ export function TableOfContents({
                         }`}
                       >
                         <Hash
-                          className={`w-3.5 h-3.5 mt-0.5 shrink-0 ${
+                          className={`w-3.5 h-3.5 shrink-0 ${
                             isActive ? 'text-primary' : 'text-muted-foreground/50'
                           }`}
                         />

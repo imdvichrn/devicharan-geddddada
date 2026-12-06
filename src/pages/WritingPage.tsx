@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { SEOHead } from '@/components/SEOHead';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { 
   ArrowRight, 
   Clock 
@@ -22,12 +22,12 @@ interface Article {
 const articles: Article[] = [
   {
     id: 'examflowos-10000-registrations',
-    title: '10,000 Registrations: The Story Behind ExamFlowOS and a Promise to Keep',
+    title: 'The Story Behind ExamFlowOS and a Promise to Keep',
     category: 'Building / Product / Writing',
     categorySlug: 'software',
     date: '2026',
     readTime: '5 min read',
-    summary: 'The personal, honest engineering and product story of how ExamFlowOS crossed 10,000 registrations while maintaining 700+ active users with zero recurring infrastructure bills.'
+    summary: 'The personal, honest engineering and product story of how ExamFlowOS grew organically across AP & Telangana with zero recurring infrastructure bills.'
   },
   {
     id: 'architecture-of-zero-cost',
@@ -36,25 +36,25 @@ const articles: Article[] = [
     categorySlug: 'software',
     date: '2026',
     readTime: '6 min read',
-    summary: 'How to design, scale, and maintain public-good software to 10,000+ users without accumulating recurring database and server costs. Insights from building ExamFlowOS.'
+    summary: 'How to design, scale, and maintain public-good software without accumulating recurring database and server costs. Insights from building ExamFlowOS.'
   },
   {
     id: 'monetization-of-10-year-studio',
-    title: 'Monetization of a 10-Year Studio: Chasing Longevity Over Short-Term Gains',
+    title: 'Sustainable Indie Software: Chasing Longevity Over Short-Term Gains',
     category: 'Business / Sustainable Growth / Philosophy',
     categorySlug: 'automation',
     date: '2026',
     readTime: '5 min read',
-    summary: 'A thoughtful reflection on sustainable solo software development, avoiding intrusive advertising, and the discipline required to build products that remain useful for a decade.'
+    summary: 'A thoughtful reflection on sustainable solo software development, avoiding intrusive advertising, and the discipline required to build products that remain useful for years.'
   },
   {
     id: 'lessons-from-700-active-users',
-    title: 'Lessons from 700+ Monthly Active Users: Reality of Solo Product Growth',
-    category: 'Product Management / User Metrics',
+    title: 'Reality of Solo Product Growth: Lessons from Student Usage',
+    category: 'Product Management / Learning Systems',
     categorySlug: 'research',
     date: '2026',
     readTime: '6 min read',
-    summary: 'A practical case study on what real-world students reveal that local testing cannot, analyzing retention metrics, cache issues, and prioritizing stability for ExamFlowOS.'
+    summary: 'A practical case study on what real-world students reveal that local testing cannot, analyzing low-bandwidth reliability, mistake logs, and prioritizing stability for ExamFlowOS.'
   },
   {
     id: 'the-clean-web-architecture',
@@ -77,7 +77,6 @@ const articles: Article[] = [
 ];
 
 export function WritingPage() {
-  const navigate = useNavigate();
   const [activeFilter, setActiveFilter] = useState<string>('all');
 
   const filteredArticles = activeFilter === 'all'
@@ -88,8 +87,9 @@ export function WritingPage() {
     <PageShell maxWidth="default">
       <SEOHead
         title="Writing & Build Logs — Geddada Devicharan"
-        description="Technical build logs, engineering case studies, software architecture, video post-production insights, and cognitive psychology essays by Geddada Devicharan."
+        description="Engineering notes, software architecture case studies, spaced repetition research, and post-production essays by Geddada Devicharan."
         path="/writing"
+        ogImage="https://geddadadevicharan.vercel.app/og/og-writing.png"
         breadcrumbs={[
           { name: 'Home', url: 'https://geddadadevicharan.vercel.app' },
           { name: 'Writing', url: 'https://geddadadevicharan.vercel.app/writing' }
@@ -100,8 +100,9 @@ export function WritingPage() {
         
         {/* Header Window */}
         <ScrollReveal distance={16}>
-          <div className="depth-widget p-6 sm:p-8 space-y-4">
-            <WindowChrome className="mb-2" />
+          <div className="depth-widget overflow-hidden">
+            <WindowChrome title="Writing & Build Logs" />
+            <div className="p-6 sm:p-8 space-y-4">
             <div className="space-y-2">
               <div className="text-xs font-mono text-muted-foreground uppercase tracking-wider">
                 Technical Logs · Case Studies · Notes
@@ -125,9 +126,10 @@ export function WritingPage() {
                 { id: 'research', label: 'Cognitive Science' },
               ].map(f => (
                 <button
+                  type="button"
                   key={f.id}
                   onClick={() => setActiveFilter(f.id)}
-                  className={`px-3 py-1.5 text-xs font-medium rounded-xl depth-interactive transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary ${
+                  className={`px-3.5 py-2 min-h-[44px] text-xs font-medium rounded-xl depth-interactive transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary ${
                     activeFilter === f.id
                       ? 'bg-primary text-primary-foreground shadow-xs'
                       : 'text-muted-foreground hover:text-foreground hover:bg-muted/60'
@@ -137,6 +139,7 @@ export function WritingPage() {
                 </button>
               ))}
             </div>
+            </div>
           </div>
         </ScrollReveal>
 
@@ -144,42 +147,42 @@ export function WritingPage() {
         <div className="space-y-6">
           {filteredArticles.map((article, idx) => (
             <ScrollReveal key={article.id} staggerIndex={idx} distance={16}>
-              <article 
-                className="depth-widget depth-interactive p-6 sm:p-7 space-y-4 cursor-pointer group"
-                onClick={() => {
-                  navigate(`/writing/${article.id}`);
-                }}
-              >
-                <div className="space-y-2">
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                    <span className="text-primary font-medium">{article.category}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{article.date}</span>
-                    <span aria-hidden="true">·</span>
-                    <span className="flex items-center gap-1">
-                      <Clock size={12} />
-                      {article.readTime}
-                    </span>
+              <article className="depth-widget depth-interactive group">
+                <Link
+                  to={`/writing/${article.id}`}
+                  className="block p-6 sm:p-7 space-y-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-2xl"
+                >
+                  <div className="space-y-2">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                      <span className="text-primary font-medium">{article.category}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{article.date}</span>
+                      <span aria-hidden="true">·</span>
+                      <span className="flex items-center gap-1">
+                        <Clock size={12} />
+                        {article.readTime}
+                      </span>
+                    </div>
+
+                    <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground group-hover:text-primary transition-colors">
+                      {article.title}
+                    </h2>
                   </div>
 
-                  <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground group-hover:text-primary transition-colors">
-                    {article.title}
-                  </h2>
-                </div>
+                  <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                    {article.summary}
+                  </p>
 
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                  {article.summary}
-                </p>
-
-                <div className="flex items-center justify-between pt-2 border-t border-border/40 text-xs">
-                  <span className="font-medium text-primary inline-flex items-center gap-1.5 group-hover:translate-x-0.5 transition-transform">
-                    <span>Read Full Case Study</span>
-                    <ArrowRight size={13} />
-                  </span>
-                  <span className="text-muted-foreground/80 font-mono text-[11px]">
-                    Structured Post-Mortem
-                  </span>
-                </div>
+                  <div className="flex items-center justify-between pt-2 border-t border-border/40 text-xs">
+                    <span className="font-medium text-primary inline-flex items-center gap-1.5 group-hover:translate-x-0.5 transition-transform">
+                      <span>Read Full Case Study</span>
+                      <ArrowRight size={13} />
+                    </span>
+                    <span className="text-muted-foreground/80 font-mono text-[11px]">
+                      Structured Post-Mortem
+                    </span>
+                  </div>
+                </Link>
               </article>
             </ScrollReveal>
           ))}

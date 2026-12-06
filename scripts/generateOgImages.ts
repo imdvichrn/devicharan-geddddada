@@ -1,154 +1,659 @@
 import fs from 'fs';
 import path from 'path';
-import sharp from 'sharp';
+import satori from 'satori';
+import { Resvg } from '@resvg/resvg-js';
 
 interface OgCard {
   filename: string;
-  category: string;
+  eyebrow: string;
   title: string;
   subtitle: string;
-  badge?: string;
-  accentColor: string;
+  tag: string;
+  accent: 'aubergine' | 'lime';
 }
+
+const PALETTE = {
+  bg: '#151419',
+  surface: '#211F25',
+  surfaceElevated: '#28252E',
+  border: '#38343E',
+  textPrimary: '#F4F0E8',
+  textSecondary: '#B8B1BE',
+  textMuted: '#8B8494',
+  aubergine: '#B59AD4',
+  aubergineBg: 'rgba(181, 154, 212, 0.14)',
+  aubergineBorder: 'rgba(181, 154, 212, 0.36)',
+  lime: '#D6F36A',
+  limeBg: 'rgba(214, 243, 106, 0.12)',
+  limeBorder: 'rgba(214, 243, 106, 0.35)',
+};
 
 const cards: OgCard[] = [
   {
     filename: 'og-home.png',
-    category: 'Geddada Devicharan',
-    title: 'Digital Product Builder · Video Editor · Digital Systems',
-    subtitle: 'Official Portfolio & Product Ecosystem · Visakhapatnam & Vizianagaram, AP, India',
-    badge: '@imdvichrn',
-    accentColor: '#3b82f6',
+    eyebrow: 'GEDDADA DEVICHARAN · @IMDVICHRN',
+    title: 'Freelance Video Editor, Motion Designer & Product Builder',
+    subtitle: 'DaVinci Resolve Studio post-production & digital systems · Visakhapatnam (Vizag) · Visakhagram · Remote',
+    tag: 'Official Portfolio',
+    accent: 'aubergine',
   },
   {
     filename: 'og-works.png',
-    category: 'Works & Case Studies',
-    title: 'Software, Post-Production, Managed Web & Systems',
-    subtitle: 'ExamFlowOS · Perfect Pack · 700+ Video Deliverables · 8+ Active Web Properties',
-    badge: 'Portfolio Hub',
-    accentColor: '#3b82f6',
+    eyebrow: 'WORKS & CASE STUDIES',
+    title: 'Selected Products, Post-Production & Web Architecture',
+    subtitle: 'ExamFlowOS, DaVinci Resolve workflows, managed websites & automation systems',
+    tag: 'Portfolio Index',
+    accent: 'aubergine',
   },
   {
     filename: 'og-software.png',
-    category: 'Software & Products',
-    title: 'ExamFlowOS & Creative Asset Toolkits',
-    subtitle: 'Free CBT testing platform for 10K+ students with Google Drive cloud backup',
-    badge: 'Software Hub',
-    accentColor: '#3b82f6',
+    eyebrow: 'SOFTWARE & PRODUCTS',
+    title: 'ExamFlowOS & Offline-First Student Web Systems',
+    subtitle: 'Free CBT exam preparation platform with user-owned Google Drive cloud backup',
+    tag: 'Product Engineering',
+    accent: 'lime',
   },
   {
     filename: 'og-video.png',
-    category: 'Video & Post-Production',
-    title: '700+ Client Video Projects in DaVinci Resolve Studio',
-    subtitle: 'Node-based color grading, Fusion VFX, Fairlight audio mastering (-14 LUFS)',
-    badge: '700+ Finished Cuts',
-    accentColor: '#3b82f6',
+    eyebrow: 'VIDEO & MOTION DESIGN',
+    title: 'Freelance Video Editing & Color Grading in DaVinci Resolve',
+    subtitle: 'Raw footage to finished delivery · Motion graphics, Fusion VFX, color grading & Fairlight audio',
+    tag: 'DaVinci Resolve Studio',
+    accent: 'lime',
   },
   {
     filename: 'og-web.png',
-    category: 'Websites & Digital Presence',
-    title: 'Full-Stack Web Engineering & Technical SEO',
-    subtitle: 'Managing 8+ commercial web properties including Sri Lahari Studios & Annapurna Foundation',
-    badge: '8+ Active Sites',
-    accentColor: '#10b981',
+    eyebrow: 'WEBSITES & TECHNICAL SEO',
+    title: 'Fast, Accessible Web Architecture & Local SEO Systems',
+    subtitle: 'Clean frontend engineering, structured metadata & search-ready digital presence',
+    tag: 'Web Engineering',
+    accent: 'aubergine',
   },
   {
     filename: 'og-systems.png',
-    category: 'Business Systems & Automation',
-    title: 'Digital Operations & Event-Driven Webhook Pipelines',
-    subtitle: 'n8n workflows, client intake triage, and automated delivery pipelines',
-    badge: 'Automation Engineering',
-    accentColor: '#3b82f6',
+    eyebrow: 'BUSINESS SYSTEMS & AUTOMATION',
+    title: 'Workflow Automation & Event-Driven Webhook Pipelines',
+    subtitle: 'Streamlined client intake, n8n workflows & low-overhead digital operations',
+    tag: 'Digital Operations',
+    accent: 'aubergine',
   },
   {
     filename: 'og-writing.png',
-    category: 'Writing & Engineering Notes',
-    title: 'Technical Build Logs, Architecture & Cognitive Notes',
-    subtitle: 'ExamFlowOS cloud drive architecture, spaced repetition, and technical SEO',
-    badge: 'Build Logs',
-    accentColor: '#f59e0b',
+    eyebrow: 'WRITING & ENGINEERING NOTES',
+    title: 'Build Logs, Architecture Essays & Cognitive Notes',
+    subtitle: 'Zero-cost web architecture, spaced repetition systems & creative workflow notes',
+    tag: 'Editorial Notes',
+    accent: 'aubergine',
   },
   {
     filename: 'og-skills.png',
-    category: 'Capabilities & Index',
-    title: 'Technical & Creative Disciplines Map',
-    subtitle: 'Software development, video editing, technical SEO, and B.Tech EEE systems',
-    badge: 'Capabilities Index',
-    accentColor: '#3b82f6',
+    eyebrow: 'CAPABILITIES & TOOLS',
+    title: 'Post-Production, Motion Graphics & Software Stack',
+    subtitle: 'DaVinci Resolve 20 Certified Colorist (94%) · React, TypeScript & B.Tech EEE',
+    tag: 'Capabilities Map',
+    accent: 'lime',
   },
   {
     filename: 'og-experiments.png',
-    category: 'Product Lab & Research',
-    title: 'Software Prototypes & Cognitive Psychology Experiments',
-    subtitle: 'SM-2 spaced repetition in CBT prep, DaVinci CLI automation, and focus architectures',
-    badge: 'Experiments Lab',
-    accentColor: '#a855f7',
+    eyebrow: 'PRODUCT LAB & RESEARCH',
+    title: 'Prototypes, CLI Automation & Cognitive Experiments',
+    subtitle: 'SM-2 spaced repetition models, DaVinci Resolve scripting & focus architecture',
+    tag: 'Research Lab',
+    accent: 'aubergine',
   },
   {
     filename: 'og-about.png',
-    category: 'About Geddada Devicharan',
-    title: 'Digital Product Builder · Video Editor · Digital Systems',
-    subtitle: 'Background, B.Tech EEE education, systems engineering, and creative history',
-    badge: 'Geddada Devicharan',
-    accentColor: '#3b82f6',
+    eyebrow: 'ABOUT CHARAN · DEVICHARAN',
+    title: 'Independent Video Editor & Digital Systems Builder',
+    subtitle: 'Based in Visakhapatnam (Vizag) & Visakhagram, Andhra Pradesh · Working with clients worldwide',
+    tag: 'Profile & Credentials',
+    accent: 'aubergine',
   },
   {
     filename: 'og-contact.png',
-    category: 'Direct Communication',
-    title: 'Contact Geddada Devicharan (@imdvichrn)',
-    subtitle: 'Available for software product engineering, video post-production, and digital systems',
-    badge: 'Contact',
-    accentColor: '#10b981',
+    eyebrow: 'DIRECT ENQUIRY',
+    title: 'Start a Video Edit, Motion Piece or Web Project',
+    subtitle: 'Send raw footage or project briefs · Direct email & WhatsApp response from Visakhapatnam',
+    tag: 'Freelance Enquiries',
+    accent: 'lime',
   },
   {
     filename: 'og-examflowos.png',
-    category: 'ExamFlowOS Case Study',
-    title: 'Free Competitive Exam Prep & CBT Platform',
-    subtitle: 'Serving 10,000+ AP & TG entrance exam students with zero-cost cloud sync',
-    badge: '10K+ Students',
-    accentColor: '#3b82f6',
+    eyebrow: 'EXAMFLOWOS CASE STUDY',
+    title: 'Free Competitive Exam Prep & CBT Simulation Platform',
+    subtitle: 'Built for AP & TG entrance exams with local-first speed and Google Drive sync',
+    tag: 'EdTech Product',
+    accent: 'lime',
   },
   {
     filename: 'og-perfectpack.png',
-    category: 'Perfect Pack for DaVinci Resolve',
-    title: 'Post-Production Asset & Editing Toolkit',
-    subtitle: 'Cinematic presets, sound design, motion titles, and DRFX macros',
-    badge: 'DaVinci Resolve',
-    accentColor: '#3b82f6',
+    eyebrow: 'PERFECT PACK · DAVINCI RESOLVE',
+    title: 'Post-Production Asset & Motion Graphics Toolkit',
+    subtitle: 'Custom Fusion macros, transitions, sound design & color workflow presets',
+    tag: 'Creator Toolkit',
+    accent: 'aubergine',
   },
   {
     filename: 'og-annapurna.png',
-    category: 'Annapurna Foundation',
-    title: 'NGO Digital Presence & Video Operating System',
-    subtitle: 'Web architecture, media documentation, and digital infrastructure in AP',
-    badge: 'Non-Profit Media',
-    accentColor: '#10b981',
+    eyebrow: 'ANNAPURNA FOUNDATION',
+    title: 'Non-Profit Web Platform & Media Documentation',
+    subtitle: 'Accessible digital presence and visual storytelling in Andhra Pradesh',
+    tag: 'Community Web',
+    accent: 'aubergine',
+  },
+  {
+    filename: 'og-video-postproduction.png',
+    eyebrow: 'POST-PRODUCTION CASE STUDY',
+    title: 'Raw Footage In. Finished Edit Out.',
+    subtitle: 'Node-based color transforms, Fusion motion design & Fairlight -14 LUFS audio mastering',
+    tag: 'Resolve 20 · 94%',
+    accent: 'lime',
   },
   {
     filename: 'og-sri-lahari.png',
-    category: 'Sri Lahari Studios',
-    title: 'Digital Business OS for 10-Year Studio',
-    subtitle: 'Responsive web platform, regional local SEO, and automated client intake',
-    badge: 'Commercial Studio OS',
-    accentColor: '#f59e0b',
+    eyebrow: 'SRI LAHARI STUDIOS',
+    title: 'Digital Operating System & Local SEO for Photography Studio',
+    subtitle: 'Mobile-first showcase, regional search visibility & streamlined client intake',
+    tag: 'Studio Web OS',
+    accent: 'aubergine',
+  },
+  {
+    filename: 'og-managed-websites.png',
+    eyebrow: 'MANAGED WEB ARCHITECTURE',
+    title: 'Production Websites & Technical SEO Stewardship',
+    subtitle: 'Clean React builds, Schema.org graphs, sitemap pipelines & reliable ongoing operations',
+    tag: 'Web Engineering',
+    accent: 'aubergine',
+  },
+  {
+    filename: 'og-business-systems.png',
+    eyebrow: 'AUTOMATION CASE STUDY',
+    title: 'Business Systems & Webhook Intake Pipelines',
+    subtitle: 'Structured n8n routing and automated delivery tracking built to remove operational drag',
+    tag: 'Workflow Automation',
+    accent: 'aubergine',
   },
   {
     filename: 'og-echoless.png',
-    category: 'Echoless System',
-    title: 'Grounded AI Intelligence & Navigation Engine',
-    subtitle: 'Structured portfolio query handling and route navigation assistant',
-    badge: 'Echoless AI',
-    accentColor: '#3b82f6',
+    eyebrow: 'ECHOLESS ASSISTANT',
+    title: 'Grounded Portfolio Intelligence & Navigation Engine',
+    subtitle: 'Structured intent routing and fast local-first portfolio Q&A for @imdvichrn',
+    tag: 'AI System',
+    accent: 'aubergine',
+  },
+  {
+    filename: 'og-blog-examflowos-journey.png',
+    eyebrow: 'ENGINEERING JOURNAL',
+    title: 'Building ExamFlowOS: PYQs & CBT Architecture',
+    subtitle: 'Designing a structured archive and interactive CBT simulator for AP & Telangana entrance exams',
+    tag: 'Case Note',
+    accent: 'lime',
+  },
+  {
+    filename: 'og-blog-examflowos-guide.png',
+    eyebrow: 'PRODUCT DOCUMENTATION',
+    title: 'ExamFlowOS Complete Guide: AP & TG Prep',
+    subtitle: 'How PYQs, CBT sessions, active-recall flashcards & offline PWA mode work together',
+    tag: 'Documentation',
+    accent: 'lime',
+  },
+  {
+    filename: 'og-exp-sm2-recall.png',
+    eyebrow: 'LAB EXPERIMENT · 01',
+    title: 'Adaptive SM-2 Spaced Repetition in CBT Prep',
+    subtitle: 'Forgiving review intervals and mistake-driven active recall for competitive entrance syllabi',
+    tag: 'Cognitive Recall',
+    accent: 'aubergine',
+  },
+  {
+    filename: 'og-exp-davinci-cli.png',
+    eyebrow: 'LAB EXPERIMENT · 02',
+    title: 'DaVinci Resolve macOS Timeline Automation',
+    subtitle: 'Python and Lua terminal utilities automating folder trees, bin setup & render presets',
+    tag: 'Resolve Scripting',
+    accent: 'lime',
+  },
+  {
+    filename: 'og-exp-mppt-solar.png',
+    eyebrow: 'LAB EXPERIMENT · 03',
+    title: 'MPPT & Photovoltaic Inverter Efficiency Study',
+    subtitle: 'Electrical engineering analysis of perturb-and-observe tracking and microgrid stability',
+    tag: 'B.Tech EEE Research',
+    accent: 'aubergine',
+  },
+  {
+    filename: 'og-exp-circadian.png',
+    eyebrow: 'LAB EXPERIMENT · 04',
+    title: 'Circadian Phase Tracking & Deep Focus Stamina',
+    subtitle: 'Self-directed protocol notes on morning light timing and sustained creative work blocks',
+    tag: 'Self-Directed Note',
+    accent: 'aubergine',
+  },
+  {
+    filename: 'og-exp-longevity.png',
+    eyebrow: 'LAB EXPERIMENT · 05',
+    title: 'Cellular Senescence & Metabolic Signaling Notes',
+    subtitle: 'Structured literature synthesis on healthspan, autophagy & metabolic signaling pathways',
+    tag: 'Literature Review',
+    accent: 'aubergine',
+  },
+  {
+    filename: 'og-writing-examflowos-story.png',
+    eyebrow: 'PRODUCT STORY',
+    title: 'The Story Behind ExamFlowOS & Long-Term Trust',
+    subtitle: 'From a late-2025 notebook outline to a free, reliable CBT workspace for AP & TG students',
+    tag: 'Product Essay',
+    accent: 'lime',
+  },
+  {
+    filename: 'og-writing-zero-cost.png',
+    eyebrow: 'ARCHITECTURE ESSAY',
+    title: 'The Architecture of Zero Cost for Public Software',
+    subtitle: 'Static edge delivery, client-side indexing & user-owned Google Drive storage without backend bills',
+    tag: 'Systems Essay',
+    accent: 'aubergine',
+  },
+  {
+    filename: 'og-writing-ten-year-studio.png',
+    eyebrow: 'PHILOSOPHY & CRAFT',
+    title: 'Sustainable Indie Software & Long-Term Thinking',
+    subtitle: 'Prioritizing durability, honest licensing & low maintenance over short-term extraction',
+    tag: 'Studio Essay',
+    accent: 'aubergine',
+  },
+  {
+    filename: 'og-writing-solo-growth.png',
+    eyebrow: 'PRODUCT ENGINEERING',
+    title: 'Reality of Solo Product Growth & Student Trust',
+    subtitle: 'Why mobile network resilience, mistake logs & boring stability beat flashy features',
+    tag: 'Field Notes',
+    accent: 'lime',
+  },
+  {
+    filename: 'og-writing-clean-web.png',
+    eyebrow: 'WEB ENGINEERING',
+    title: 'Clean Web Architecture & Low Cognitive Friction',
+    subtitle: 'Semantic HTML, restrained dependencies & static prerendering for fast, maintainable sites',
+    tag: 'Frontend Essay',
+    accent: 'aubergine',
+  },
+  {
+    filename: 'og-writing-cognitive-load.png',
+    eyebrow: 'LEARNING DESIGN',
+    title: 'Cognitive Load, Spaced Repetition & Calm UI',
+    subtitle: 'Designing calm exam interfaces that protect working memory and reinforce retrieval practice',
+    tag: 'Cognitive Design',
+    accent: 'aubergine',
   },
 ];
 
-function escapeXml(str: string): string {
-  return str
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&apos;');
+interface SymbolPath {
+  d: string;
+  fill: string;
+}
+
+function loadBrandSymbolPaths(): SymbolPath[] {
+  try {
+    const svgPath = path.resolve(process.cwd(), 'public/favicon.svg');
+    const raw = fs.readFileSync(svgPath, 'utf-8');
+    const paths: SymbolPath[] = [];
+    const regex = /<path[^>]*d="([^"]+)"[^>]*fill="([^"]+)"/g;
+    let match: RegExpExecArray | null;
+    while ((match = regex.exec(raw)) !== null) {
+      paths.push({
+        d: match[1],
+        fill: match[2].toUpperCase() === '#F6F4F3' ? PALETTE.textPrimary : match[2],
+      });
+    }
+    return paths;
+  } catch {
+    return [];
+  }
+}
+
+const fontsDir = path.resolve(process.cwd(), 'scripts/fonts');
+const serifRegular = fs.readFileSync(path.join(fontsDir, 'LiberationSerif-Regular.ttf'));
+const serifBold = fs.readFileSync(path.join(fontsDir, 'LiberationSerif-Bold.ttf'));
+const sansRegular = fs.readFileSync(path.join(fontsDir, 'LiberationSans-Regular.ttf'));
+const sansBold = fs.readFileSync(path.join(fontsDir, 'LiberationSans-Bold.ttf'));
+const monoRegular = fs.readFileSync(path.join(fontsDir, 'JetBrainsMono-Regular.ttf'));
+const monoSemiBold = fs.readFileSync(path.join(fontsDir, 'JetBrainsMono-SemiBold.ttf'));
+
+const satoriFonts = [
+  { name: 'EditorialSerif', data: serifRegular, weight: 400 as const, style: 'normal' as const },
+  { name: 'EditorialSerif', data: serifBold, weight: 700 as const, style: 'normal' as const },
+  { name: 'EditorialSans', data: sansRegular, weight: 400 as const, style: 'normal' as const },
+  { name: 'EditorialSans', data: sansBold, weight: 700 as const, style: 'normal' as const },
+  { name: 'EditorialMono', data: monoRegular, weight: 400 as const, style: 'normal' as const },
+  { name: 'EditorialMono', data: monoSemiBold, weight: 600 as const, style: 'normal' as const },
+];
+
+function buildCardElement(card: OgCard, symbolPaths: SymbolPath[]) {
+  const isLime = card.accent === 'lime';
+  const accentColor = isLime ? PALETTE.lime : PALETTE.aubergine;
+  const accentBg = isLime ? PALETTE.limeBg : PALETTE.aubergineBg;
+  const accentBorder = isLime ? PALETTE.limeBorder : PALETTE.aubergineBorder;
+  const titleFontSize = card.title.length > 54 ? 44 : card.title.length > 42 ? 48 : 52;
+
+  return {
+    type: 'div',
+    props: {
+      style: {
+        width: '1200px',
+        height: '630px',
+        display: 'flex',
+        flexDirection: 'column',
+        boxSizing: 'border-box',
+        padding: '44px',
+        backgroundColor: PALETTE.bg,
+        backgroundImage: `radial-gradient(circle at 88% 12%, ${accentColor}28 0%, rgba(21,20,25,0) 56%), radial-gradient(circle at 12% 92%, rgba(181,154,212,0.16) 0%, rgba(21,20,25,0) 48%)`,
+        fontFamily: 'EditorialSans',
+        color: PALETTE.textPrimary,
+      },
+      children: [
+        {
+          type: 'div',
+          props: {
+            style: {
+              position: 'relative',
+              width: '100%',
+              height: '100%',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              boxSizing: 'border-box',
+              padding: '44px 48px 36px 48px',
+              borderRadius: '28px',
+              backgroundColor: PALETTE.surface,
+              border: `1.5px solid ${PALETTE.border}`,
+              overflow: 'hidden',
+            },
+            children: [
+              // Left vertical accent indicator
+              {
+                type: 'div',
+                props: {
+                  style: {
+                    position: 'absolute',
+                    left: '0px',
+                    top: '64px',
+                    width: '4px',
+                    height: '96px',
+                    borderRadius: '2px',
+                    backgroundColor: accentColor,
+                    display: 'flex',
+                  },
+                },
+              },
+
+              // Top Row: Eyebrow badge + Tag badge + Corner Brand Monogram Mark
+              {
+                type: 'div',
+                props: {
+                  style: {
+                    display: 'flex',
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    boxSizing: 'border-box',
+                    width: '100%',
+                    gap: '16px',
+                  },
+                  children: [
+                    {
+                      type: 'div',
+                      props: {
+                        style: {
+                          display: 'flex',
+                          flexDirection: 'row',
+                          alignItems: 'center',
+                          flexWrap: 'wrap',
+                          boxSizing: 'border-box',
+                          gap: '12px',
+                        },
+                        children: [
+                          {
+                            type: 'div',
+                            props: {
+                              style: {
+                                display: 'flex',
+                                alignItems: 'center',
+                                boxSizing: 'border-box',
+                                padding: '9px 18px',
+                                borderRadius: '9999px',
+                                backgroundColor: accentBg,
+                                border: `1px solid ${accentBorder}`,
+                                fontFamily: 'EditorialMono',
+                                fontSize: '13px',
+                                fontWeight: 600,
+                                letterSpacing: '0.09em',
+                                color: accentColor,
+                              },
+                              children: card.eyebrow,
+                            },
+                          },
+                          {
+                            type: 'div',
+                            props: {
+                              style: {
+                                display: 'flex',
+                                alignItems: 'center',
+                                boxSizing: 'border-box',
+                                padding: '9px 18px',
+                                borderRadius: '9999px',
+                                backgroundColor: PALETTE.surfaceElevated,
+                                border: `1px solid ${PALETTE.border}`,
+                                fontFamily: 'EditorialSans',
+                                fontSize: '13px',
+                                fontWeight: 400,
+                                color: PALETTE.textSecondary,
+                              },
+                              children: card.tag,
+                            },
+                          },
+                        ],
+                      },
+                    },
+                    {
+                      type: 'div',
+                      props: {
+                        style: {
+                          width: '54px',
+                          height: '54px',
+                          borderRadius: '16px',
+                          backgroundColor: PALETTE.surfaceElevated,
+                          border: `1px solid ${PALETTE.border}`,
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          flexShrink: 0,
+                        },
+                        children:
+                          symbolPaths.length > 0
+                            ? {
+                                type: 'svg',
+                                props: {
+                                  width: 36,
+                                  height: 36,
+                                  viewBox: '0 0 550 550',
+                                  children: symbolPaths.map((p) => ({
+                                    type: 'path',
+                                    props: {
+                                      d: p.d,
+                                      fill: p.fill,
+                                    },
+                                  })),
+                                },
+                              }
+                            : {
+                                type: 'div',
+                                props: {
+                                  style: {
+                                    fontFamily: 'EditorialSerif',
+                                    fontSize: '24px',
+                                    color: PALETTE.textPrimary,
+                                    display: 'flex',
+                                  },
+                                  children: 'D',
+                                },
+                              },
+                      },
+                    },
+                  ],
+                },
+              },
+
+              // Middle Block: Editorial Serif Display Title + Graphite Subtitle
+              {
+                type: 'div',
+                props: {
+                  style: {
+                    display: 'flex',
+                    flexDirection: 'column',
+                    boxSizing: 'border-box',
+                    gap: '16px',
+                    maxWidth: '980px',
+                    paddingRight: '20px',
+                  },
+                  children: [
+                    {
+                      type: 'div',
+                      props: {
+                        style: {
+                          fontFamily: 'EditorialSerif',
+                          fontSize: `${titleFontSize}px`,
+                          fontWeight: 400,
+                          lineHeight: 1.14,
+                          letterSpacing: '-0.02em',
+                          color: PALETTE.textPrimary,
+                          display: 'flex',
+                        },
+                        children: card.title,
+                      },
+                    },
+                    {
+                      type: 'div',
+                      props: {
+                        style: {
+                          fontFamily: 'EditorialSans',
+                          fontSize: '22px',
+                          fontWeight: 400,
+                          lineHeight: 1.42,
+                          color: PALETTE.textSecondary,
+                          display: 'flex',
+                        },
+                        children: card.subtitle,
+                      },
+                    },
+                  ],
+                },
+              },
+
+              // Bottom Identity & Location Bar
+              {
+                type: 'div',
+                props: {
+                  style: {
+                    display: 'flex',
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    boxSizing: 'border-box',
+                    width: '100%',
+                    paddingTop: '22px',
+                    borderTop: `1px solid ${PALETTE.border}`,
+                    gap: '16px',
+                  },
+                  children: [
+                    {
+                      type: 'div',
+                      props: {
+                        style: {
+                          display: 'flex',
+                          flexDirection: 'row',
+                          alignItems: 'center',
+                          boxSizing: 'border-box',
+                          gap: '10px',
+                        },
+                        children: [
+                          {
+                            type: 'div',
+                            props: {
+                              style: {
+                                width: '10px',
+                                height: '10px',
+                                borderRadius: '9999px',
+                                backgroundColor: PALETTE.lime,
+                                display: 'flex',
+                                flexShrink: 0,
+                              },
+                            },
+                          },
+                          {
+                            type: 'div',
+                            props: {
+                              style: {
+                                fontFamily: 'EditorialSans',
+                                fontSize: '18px',
+                                fontWeight: 700,
+                                color: PALETTE.textPrimary,
+                                display: 'flex',
+                              },
+                              children: 'Geddada Devicharan',
+                            },
+                          },
+                          {
+                            type: 'div',
+                            props: {
+                              style: {
+                                fontFamily: 'EditorialMono',
+                                fontSize: '14px',
+                                fontWeight: 400,
+                                color: PALETTE.aubergine,
+                                display: 'flex',
+                              },
+                              children: '@imdvichrn',
+                            },
+                          },
+                          {
+                            type: 'div',
+                            props: {
+                              style: {
+                                fontFamily: 'EditorialSans',
+                                fontSize: '14px',
+                                fontWeight: 400,
+                                color: PALETTE.textSecondary,
+                                display: 'flex',
+                              },
+                              children: '· Visakhapatnam (Vizag) · Visakhagram · Remote',
+                            },
+                          },
+                        ],
+                      },
+                    },
+                    {
+                      type: 'div',
+                      props: {
+                        style: {
+                          fontFamily: 'EditorialMono',
+                          fontSize: '14px',
+                          fontWeight: 400,
+                          color: PALETTE.textMuted,
+                          display: 'flex',
+                          flexShrink: 0,
+                        },
+                        children: 'geddadadevicharan.vercel.app',
+                      },
+                    },
+                  ],
+                },
+              },
+            ],
+          },
+        },
+      ],
+    },
+  };
 }
 
 async function generateOgImages() {
@@ -157,100 +662,28 @@ async function generateOgImages() {
     fs.mkdirSync(ogDir, { recursive: true });
   }
 
+  const symbolPaths = loadBrandSymbolPaths();
+
   for (const card of cards) {
-    const svg = `
-<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
-  <rect width="1200" height="630" fill="#090d16" />
-  
-  <!-- Subtle Grid Pattern -->
-  <defs>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255, 255, 255, 0.03)" stroke-width="1" />
-    </pattern>
-    <radialGradient id="glow" cx="80%" cy="20%" r="60%">
-      <stop offset="0%" stop-color="${card.accentColor}" stop-opacity="0.18" />
-      <stop offset="100%" stop-color="#090d16" stop-opacity="0" />
-    </radialGradient>
-    <radialGradient id="cardGlow" cx="20%" cy="80%" r="50%">
-      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.5" />
-      <stop offset="100%" stop-color="#090d16" stop-opacity="0" />
-    </radialGradient>
-  </defs>
+    const svg = await satori(buildCardElement(card, symbolPaths) as any, {
+      width: 1200,
+      height: 630,
+      fonts: satoriFonts,
+    });
 
-  <rect width="1200" height="630" fill="url(#grid)" />
-  <rect width="1200" height="630" fill="url(#glow)" />
-  <rect width="1200" height="630" fill="url(#cardGlow)" />
+    const resvg = new Resvg(svg, {
+      font: { loadSystemFonts: false },
+      fitTo: { mode: 'width', value: 1200 },
+    });
 
-  <!-- Outer Frame / Border -->
-  <rect x="40" y="40" width="1120" height="550" rx="24" fill="rgba(15, 23, 42, 0.6)" stroke="rgba(255, 255, 255, 0.1)" stroke-width="1.5" />
-
-  <!-- Content Container -->
-  <g transform="translate(90, 90)">
-    
-    <!-- Header Badge & Category -->
-    <g transform="translate(0, 0)">
-      <rect x="0" y="0" width="${Math.max(140, card.category.length * 11 + 32)}" height="36" rx="18" fill="rgba(59, 130, 246, 0.12)" stroke="${card.accentColor}" stroke-opacity="0.3" stroke-width="1" />
-      <text x="18" y="23" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600" fill="${card.accentColor}" letter-spacing="1">
-        ${escapeXml(card.category.toUpperCase())}
-      </text>
-    </g>
-
-    ${card.badge ? `
-    <g transform="translate(${Math.max(160, card.category.length * 11 + 50)}, 0)">
-      <rect x="0" y="0" width="${card.badge.length * 10 + 28}" height="36" rx="18" fill="rgba(255, 255, 255, 0.06)" stroke="rgba(255, 255, 255, 0.15)" stroke-width="1" />
-      <text x="14" y="23" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500" fill="rgba(255, 255, 255, 0.8)">
-        ${escapeXml(card.badge)}
-      </text>
-    </g>
-    ` : ''}
-
-    <!-- Main Title -->
-    <text x="0" y="140" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="400" fill="#ffffff" width="940">
-      ${escapeXml(card.title)}
-    </text>
-
-    <!-- Subtitle -->
-    <text x="0" y="220" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="400" fill="rgba(255, 255, 255, 0.65)">
-      ${escapeXml(card.subtitle)}
-    </text>
-
-    <!-- Divider Line -->
-    <line x1="0" y1="310" x2="940" y2="310" stroke="rgba(255, 255, 255, 0.1)" stroke-width="1" />
-
-    <!-- Footer Author Identity -->
-    <g transform="translate(0, 360)">
-      <!-- Avatar Dot / Accent -->
-      <circle cx="20" cy="20" r="20" fill="rgba(59, 130, 246, 0.2)" stroke="${card.accentColor}" stroke-width="1.5" />
-      <text x="20" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">
-        D
-      </text>
-
-      <text x="56" y="17" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="600" fill="#ffffff">
-        Geddada Devicharan
-      </text>
-      <text x="56" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="400" fill="rgba(255, 255, 255, 0.5)">
-        Digital Product Builder · Video Editor · Digital Systems
-      </text>
-
-      <text x="940" y="26" font-family="monospace" font-size="14" font-weight="500" fill="rgba(255, 255, 255, 0.4)" text-anchor="end">
-        geddadadevicharan.vercel.app
-      </text>
-    </g>
-
-  </g>
-</svg>
-    `;
-
+    const pngBuffer = resvg.render().asPng();
     const outputPath = path.join(ogDir, card.filename);
-    await sharp(Buffer.from(svg))
-      .png()
-      .toFile(outputPath);
-
-    console.log(`Generated OG Image: ${card.filename}`);
+    fs.writeFileSync(outputPath, pngBuffer);
+    console.log(`Generated OG Image: ${card.filename} (${(pngBuffer.length / 1024).toFixed(1)} KB)`);
   }
 }
 
-generateOgImages().catch(err => {
+generateOgImages().catch((err) => {
   console.error('Error generating OG images:', err);
   process.exit(1);
 });

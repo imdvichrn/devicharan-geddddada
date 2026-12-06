@@ -53,6 +53,14 @@ export function ExperimentDetailPage() {
     }
   };
 
+  const expOgMap: Record<string, string> = {
+    'sm2-cbt-recall': 'https://geddadadevicharan.vercel.app/og/og-exp-sm2-recall.png',
+    'local-cli-davinci-automation': 'https://geddadadevicharan.vercel.app/og/og-exp-davinci-cli.png',
+    'mppt-solar-microgrid': 'https://geddadadevicharan.vercel.app/og/og-exp-mppt-solar.png',
+    'circadian-focus-stamina': 'https://geddadadevicharan.vercel.app/og/og-exp-circadian.png',
+    'cellular-longevity-senescence': 'https://geddadadevicharan.vercel.app/og/og-exp-longevity.png',
+  };
+
   return (
     <PageShell maxWidth="default">
       <SEOHead
@@ -60,6 +68,7 @@ export function ExperimentDetailPage() {
         description={experiment.description}
         path={`/experiments/${experiment.id}`}
         ogType="article"
+        ogImage={expOgMap[experiment.id] || 'https://geddadadevicharan.vercel.app/og/og-experiments.png'}
         breadcrumbs={[
           { name: 'Home', url: 'https://geddadadevicharan.vercel.app' },
           { name: 'Experiments', url: 'https://geddadadevicharan.vercel.app/experiments' },
@@ -80,14 +89,17 @@ export function ExperimentDetailPage() {
         </nav>
 
         {/* Experiment Hero Header */}
-        <header className="border border-border/60 rounded-2xl bg-card/60 backdrop-blur-sm p-6 sm:p-8 space-y-5">
-          <div className="flex items-center justify-between">
-            <WindowChrome />
-            <div className="flex items-center gap-2 text-xs font-mono text-primary">
-              <FlaskConical size={14} />
-              <span>Experiment Log</span>
-            </div>
-          </div>
+        <header className="border border-border/60 rounded-2xl bg-card/60 backdrop-blur-sm overflow-hidden">
+          <WindowChrome
+            title="Experiment Log"
+            rightElement={
+              <div className="flex items-center gap-2 text-xs font-mono text-primary">
+                <FlaskConical size={14} />
+                <span>Log</span>
+              </div>
+            }
+          />
+          <div className="p-6 sm:p-8 space-y-5">
 
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
@@ -127,6 +139,7 @@ export function ExperimentDetailPage() {
               </p>
             </div>
           )}
+          </div>
         </header>
 
         {/* Methodology & Approach */}

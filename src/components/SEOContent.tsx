@@ -18,7 +18,7 @@ export function HiddenIdentityBlock({ page = 'home', projectTitle, projectId, pr
     <div className="sr-only" aria-hidden="false">
       <h2>Official Portfolio of Geddada Devicharan (Devicharan)</h2>
       <p>
-        Geddada Devicharan (also known as Devicharan, @imdvichrn) — Digital Product Builder · Video Editor · Digital Systems based in Visakhapatnam & Vizianagaram, Andhra Pradesh, India.
+        Geddada Devicharan (also known as Devicharan, @imdvichrn) — Independent Freelance Video Editor, Motion Designer &amp; Digital Product Builder based in Visakhapatnam (Vizag), Visakhagram &amp; serving remote clients worldwide.
       </p>
       <p>
         This digital space is the official Geddada Devicharan Portfolio — featuring ExamFlowOS, Perfect Pack for DaVinci Resolve, commercial video deliverables, managed web infrastructure, and engineering research experiments.

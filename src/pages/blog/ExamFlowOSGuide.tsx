@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { SEOHead } from '@/components/SEOHead';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'motion/react';
 import { WindowChrome } from '@/components/WindowChrome';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -76,16 +76,6 @@ const articleSchema = {
   },
   about: { '@type': 'Thing', name: 'ExamFlowOS' },
   keywords: KEYWORDS,
-};
-
-const breadcrumbSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://geddadadevicharan.vercel.app/' },
-    { '@type': 'ListItem', position: 2, name: 'ExamFlowOS', item: 'https://geddadadevicharan.vercel.app/works/examflow-os' },
-    { '@type': 'ListItem', position: 3, name: 'ExamFlowOS Review & Guide', item: CANONICAL },
-  ],
 };
 
 const faqSchema = {
@@ -186,6 +176,8 @@ const TOC = [
 ];
 
 export default function ExamFlowOSGuide() {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <PageShell maxWidth="default">
       <SEOHead
@@ -193,14 +185,14 @@ export default function ExamFlowOSGuide() {
         description={DESCRIPTION}
         path="/works/examflow-os/blog/examflowos-all-in-one-exam-prep-app-ap-tg-ecet-icet-polycet"
         ogType="article"
-        ogImage="https://geddadadevicharan.vercel.app/og/og-examflowos.png"
+        ogImage="https://geddadadevicharan.vercel.app/og/og-blog-examflowos-guide.png"
         breadcrumbs={[
           { name: 'Home', url: 'https://geddadadevicharan.vercel.app/' },
           { name: 'Works', url: 'https://geddadadevicharan.vercel.app/works' },
           { name: 'ExamFlowOS', url: 'https://geddadadevicharan.vercel.app/works/examflow-os' },
           { name: 'ExamFlowOS Review & Guide', url: CANONICAL }
         ]}
-        structuredData={[articleSchema, breadcrumbSchema, faqSchema, howToSchema]}
+        structuredData={[articleSchema, faqSchema, howToSchema]}
       />
 
       <div>
@@ -230,18 +222,14 @@ export default function ExamFlowOSGuide() {
           {/* Article Layout with Table of Contents */}
           <div className="relative flex justify-center 2xl:justify-between items-start gap-10">
             <motion.article
-              initial={{ opacity: 0, y: 16 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: prefersReducedMotion ? 0 : 0.5 }}
               className="glass-panel border border-glass-border rounded-2xl overflow-hidden flex-1 max-w-full 2xl:max-w-[880px]"
             >
-            <div className="flex items-center justify-between px-4 py-3 border-b border-glass-border bg-background/40">
-              <WindowChrome />
-              <span className="text-xs text-muted-foreground font-mono">examflowos-guide.md</span>
-              <div className="w-12" />
-            </div>
+            <WindowChrome title="examflowos-guide.md" className="px-4 py-3 border-b border-glass-border bg-background/40" />
 
-            <div className="p-6 sm:p-10">
+            <div className="p-5 sm:p-10">
               <header className="mb-10">
                 <div className="flex flex-wrap items-center gap-2 mb-4">
                   <Badge variant="secondary" className="gap-1">
@@ -288,7 +276,7 @@ export default function ExamFlowOSGuide() {
                 </CardContent>
               </Card>
 
-              <div className="prose prose-invert max-w-none prose-headings:tracking-tight prose-headings:font-semibold prose-headings:scroll-mt-24 prose-p:text-foreground/90 prose-p:leading-relaxed prose-strong:text-foreground prose-li:text-foreground/90">
+              <div className="prose prose-slate dark:prose-invert prose-headings:text-foreground prose-a:text-primary text-[15.5px] sm:text-base max-w-none prose-headings:tracking-tight prose-headings:font-semibold prose-headings:scroll-mt-24 prose-p:text-foreground/90 prose-p:leading-relaxed prose-strong:text-foreground prose-li:text-foreground/90">
                 <h2 id="introduction">Introduction</h2>
                 <p>
                   Picture a typical week of competitive exam preparation. Previous year papers live in one browser tab downloaded as scattered PDFs. Flashcards are scribbled across three different notebooks. A countdown to exam day exists only in the back of your mind. And revision happens whenever you remember to reopen last month's notes — which, if you're honest, isn't often enough.
@@ -370,7 +358,7 @@ export default function ExamFlowOSGuide() {
                 </table>
               </div>
 
-              <div className="prose prose-invert max-w-none prose-headings:tracking-tight prose-headings:font-semibold prose-headings:scroll-mt-24 prose-p:text-foreground/90 prose-p:leading-relaxed prose-strong:text-foreground prose-li:text-foreground/90">
+              <div className="prose prose-slate dark:prose-invert prose-headings:text-foreground prose-a:text-primary text-[15.5px] sm:text-base max-w-none prose-headings:tracking-tight prose-headings:font-semibold prose-headings:scroll-mt-24 prose-p:text-foreground/90 prose-p:leading-relaxed prose-strong:text-foreground prose-li:text-foreground/90">
                 <h2 id="features">Key Features of ExamFlowOS</h2>
 
                 <h3>1. Previous Year Question (PYQ) Bank</h3>
@@ -477,7 +465,7 @@ export default function ExamFlowOSGuide() {
                 ))}
               </div>
 
-              <div className="prose prose-invert max-w-none prose-headings:tracking-tight prose-headings:font-semibold prose-headings:scroll-mt-24 prose-p:text-foreground/90 prose-p:leading-relaxed prose-strong:text-foreground prose-li:text-foreground/90">
+              <div className="prose prose-slate dark:prose-invert prose-headings:text-foreground prose-a:text-primary text-[15.5px] sm:text-base max-w-none prose-headings:tracking-tight prose-headings:font-semibold prose-headings:scroll-mt-24 prose-p:text-foreground/90 prose-p:leading-relaxed prose-strong:text-foreground prose-li:text-foreground/90">
                 <h2 id="mistakes">Common Mistakes to Avoid</h2>
               </div>
 
@@ -498,7 +486,7 @@ export default function ExamFlowOSGuide() {
                 ))}
               </div>
 
-              <div className="prose prose-invert max-w-none prose-headings:tracking-tight prose-headings:font-semibold prose-headings:scroll-mt-24 prose-p:text-foreground/90 prose-p:leading-relaxed prose-strong:text-foreground prose-li:text-foreground/90">
+              <div className="prose prose-slate dark:prose-invert prose-headings:text-foreground prose-a:text-primary text-[15.5px] sm:text-base max-w-none prose-headings:tracking-tight prose-headings:font-semibold prose-headings:scroll-mt-24 prose-p:text-foreground/90 prose-p:leading-relaxed prose-strong:text-foreground prose-li:text-foreground/90">
                 <h2 id="how-to-download">How to Find and Download a Previous Year Paper on ExamFlowOS (Step-by-Step)</h2>
                 <p>If you've never used ExamFlowOS before, finding a specific previous year paper takes less than a minute once you know the path.</p>
 
@@ -529,7 +517,7 @@ export default function ExamFlowOSGuide() {
                 </table>
               </div>
 
-              <div className="prose prose-invert max-w-none prose-headings:tracking-tight prose-headings:font-semibold prose-headings:scroll-mt-24 prose-p:text-foreground/90 prose-p:leading-relaxed prose-strong:text-foreground prose-li:text-foreground/90">
+              <div className="prose prose-slate dark:prose-invert prose-headings:text-foreground prose-a:text-primary text-[15.5px] sm:text-base max-w-none prose-headings:tracking-tight prose-headings:font-semibold prose-headings:scroll-mt-24 prose-p:text-foreground/90 prose-p:leading-relaxed prose-strong:text-foreground prose-li:text-foreground/90">
                 <h3>Step-by-Step Walkthrough</h3>
                 <ol>
                   <li>
@@ -569,7 +557,7 @@ export default function ExamFlowOSGuide() {
                 ))}
               </div>
 
-              <div className="prose prose-invert max-w-none prose-headings:tracking-tight prose-headings:font-semibold prose-headings:scroll-mt-24 prose-p:text-foreground/90 prose-p:leading-relaxed prose-strong:text-foreground prose-li:text-foreground/90">
+              <div className="prose prose-slate dark:prose-invert prose-headings:text-foreground prose-a:text-primary text-[15.5px] sm:text-base max-w-none prose-headings:tracking-tight prose-headings:font-semibold prose-headings:scroll-mt-24 prose-p:text-foreground/90 prose-p:leading-relaxed prose-strong:text-foreground prose-li:text-foreground/90">
                 <h3>Alternative Path: Browse by Branch</h3>
                 <p>If you'd rather compare how one branch's paper has changed across multiple years, most exam pages offer a Browse by Branch option:</p>
               </div>
@@ -582,7 +570,7 @@ export default function ExamFlowOSGuide() {
                 </CardContent>
               </Card>
 
-              <div className="prose prose-invert max-w-none prose-headings:tracking-tight prose-headings:font-semibold prose-headings:scroll-mt-24 prose-p:text-foreground/90 prose-p:leading-relaxed prose-strong:text-foreground prose-li:text-foreground/90">
+              <div className="prose prose-slate dark:prose-invert prose-headings:text-foreground prose-a:text-primary text-[15.5px] sm:text-base max-w-none prose-headings:tracking-tight prose-headings:font-semibold prose-headings:scroll-mt-24 prose-p:text-foreground/90 prose-p:leading-relaxed prose-strong:text-foreground prose-li:text-foreground/90">
                 <h2 id="before-you-start">A Few Things to Know Before You Start</h2>
                 <ul>
                   <li><strong>You don't need an account just to browse and download.</strong> Sign-in unlocks saved progress, flashcards, and statistics — but viewing and downloading papers works without one.</li>
@@ -609,7 +597,7 @@ export default function ExamFlowOSGuide() {
                 </CardContent>
               </Card>
 
-              <div className="prose prose-invert max-w-none prose-headings:tracking-tight prose-headings:font-semibold prose-headings:scroll-mt-24 prose-p:text-foreground/90 prose-p:leading-relaxed prose-strong:text-foreground prose-li:text-foreground/90">
+              <div className="prose prose-slate dark:prose-invert prose-headings:text-foreground prose-a:text-primary text-[15.5px] sm:text-base max-w-none prose-headings:tracking-tight prose-headings:font-semibold prose-headings:scroll-mt-24 prose-p:text-foreground/90 prose-p:leading-relaxed prose-strong:text-foreground prose-li:text-foreground/90">
                 <h2 id="faq">Frequently Asked Questions</h2>
 
                 <h3>Is ExamFlowOS free to use?</h3>
@@ -662,7 +650,7 @@ export default function ExamFlowOSGuide() {
                 ))}
               </div>
 
-              <div className="prose prose-invert max-w-none prose-p:text-foreground/90">
+              <div className="prose prose-slate dark:prose-invert prose-headings:text-foreground prose-a:text-primary text-[15.5px] sm:text-base max-w-none prose-p:text-foreground/90">
                 <p>
                   This documentation is written and maintained by <strong>Geddada Devicharan (@imdvichrn)</strong>, creator of ExamFlowOS.
                 </p>

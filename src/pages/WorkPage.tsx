@@ -21,8 +21,9 @@ export function WorkPage() {
     <PageShell>
       <SEOHead
         title="Works & Case Studies — Geddada Devicharan"
-        description="Explore digital products, software applications, DaVinci Resolve post-production deliverables, and managed client web systems by Geddada Devicharan."
+        description="Documented case studies and digital product architecture across ExamFlowOS, DaVinci Resolve post-production, managed client websites, and business systems."
         path="/works"
+        ogImage="https://geddadadevicharan.vercel.app/og/og-works.png"
         breadcrumbs={[
           { name: 'Home', url: 'https://geddadadevicharan.vercel.app' },
           { name: 'Works', url: 'https://geddadadevicharan.vercel.app/works' }
@@ -104,8 +105,8 @@ export function WorkPage() {
                     </div>
                   </div>
                   <div className="text-[11px] font-mono text-emerald-500 flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                    <span>10K+ Students</span>
+                    <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                    <span>Free CBT App</span>
                   </div>
                 </div>
 
@@ -147,7 +148,7 @@ export function WorkPage() {
                 </div>
 
                 <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                  Production editing asset toolkit for DaVinci Resolve Studio featuring cinematic presets, sound design beds, motion titles, and timeline workflow accelerators grounded in 700+ deliverables.
+                  Production editing asset toolkit for DaVinci Resolve Studio featuring cinematic presets, sound design beds, motion titles, and timeline workflow accelerators.
                 </p>
               </div>
 
@@ -180,7 +181,7 @@ export function WorkPage() {
                 Video & Post-Production
               </h2>
               <div className="text-xs sm:text-sm font-mono text-muted-foreground">
-                700+ client video projects · DaVinci Resolve Studio
+                DaVinci Resolve Studio · Resolve 20 Certified (94%) · Raw-to-Final Delivery
               </div>
             </div>
 
@@ -220,7 +221,7 @@ export function WorkPage() {
               </div>
               <div className="flex items-center gap-2 text-xs font-mono">
                 <span className="px-2.5 py-1 rounded-md bg-muted/60 border border-border/40 text-foreground">
-                  700+ Finished Cuts
+                  Resolve 20 · 94%
                 </span>
                 <span className="px-2.5 py-1 rounded-md bg-muted/60 border border-border/40 text-foreground">
                   -14 LUFS Audio
@@ -259,7 +260,7 @@ export function WorkPage() {
                 Websites & Digital
               </h2>
               <div className="text-xs sm:text-sm font-mono text-muted-foreground">
-                8+ managed websites · SEO · Digital presence
+                Managed Websites · Technical SEO · Digital Presence
               </div>
             </div>
 
@@ -273,7 +274,7 @@ export function WorkPage() {
           </div>
 
           <p className="text-sm sm:text-base text-muted-foreground max-w-3xl leading-relaxed">
-            Website development · Website management · SEO · Digital presence. Providing ongoing technical stewardship, local map search optimization, high mobile performance, and domain infrastructure for 8+ commercial and community organizations.
+            Website development · Website management · SEO · Digital presence. Providing ongoing technical stewardship, local map search optimization, high mobile performance, and domain infrastructure for commercial and community organizations.
           </p>
 
           {/* Visual Preview: Managed Sites Roster */}
@@ -285,7 +286,7 @@ export function WorkPage() {
                 <div className="flex items-center justify-between text-xs font-mono">
                   <span className="text-primary font-semibold uppercase">Commercial Studio OS</span>
                   <span className="text-emerald-500 flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                     Live & Managed
                   </span>
                 </div>
@@ -312,7 +313,7 @@ export function WorkPage() {
                 <div className="flex items-center justify-between text-xs font-mono">
                   <span className="text-primary font-semibold uppercase">Website · Digital Presence · Video</span>
                   <span className="text-emerald-500 flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                     Live & Managed
                   </span>
                 </div>

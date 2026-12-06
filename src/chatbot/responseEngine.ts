@@ -46,7 +46,7 @@ export function generateResponse(
   // 1. GREETING
   if (intentResult.intent === 'GREETING') {
     return {
-      text: "Hello. I'm Echoless — Devicharan's digital companion and creative partner. I keep an observant eye across his software products, his 700+ video editing deliverables, and his engineering systems (and I know his craft inside out). What would you like to explore together?",
+      text: "Hello. I'm Echoless — Devicharan's digital companion and creative partner. I keep an observant eye across his software products, his certified DaVinci Resolve 20 post-production workflow, and his engineering systems (and I know his craft inside out). What would you like to explore together?",
       intent: 'GREETING',
       confidence: 0.98,
       suggestedActions: [
@@ -84,7 +84,7 @@ export function generateResponse(
       }
       if (referentType === 'metrics') {
         return {
-          text: `ExamFlowOS has reached ${proj.metrics.totalUsers} registered students with ~${proj.metrics.activeUsers} active learners, completely free of charge.`,
+          text: `ExamFlowOS runs 100% free for AP & TG entrance exam students (ECET, POLYCET, ICET) with zero paywalls, IndexedDB local resilience, and personal Google Drive backup synchronization.`,
           intent: 'PROJECT_QUERY',
           confidence: 0.95,
           entityId: 'examflow-os',
@@ -137,7 +137,7 @@ export function generateResponse(
       }
       if (referentType === 'metrics' || cleaned.includes('many') || cleaned.includes('number')) {
         return {
-          text: "Devicharan has completed 700+ deliverables across commercial brand commercials, short-form retention reels, product advertisements, and song shoots.",
+          text: "Devicharan is a Blackmagic Design Certified DaVinci Resolve 20 Colorist (94% practical score) delivering commercials, short-form retention reels, brand films, educational modules, and YouTube edits end-to-end.",
           intent: 'VIDEO_QUERY',
           confidence: 0.94,
           entityId: 'video',
@@ -149,7 +149,7 @@ export function generateResponse(
       }
       // Default video elaboration
       return {
-        text: "For video editing and timeline finishing, Devicharan works end-to-end in DaVinci Resolve Studio on macOS. He handles pacing, audio cleanup in Fairlight, and motion graphics in Fusion across 700+ completed deliverables. Everything is cut with meticulous attention to rhythm, clarity, and client retention.",
+        text: "For video editing and timeline finishing, Devicharan works end-to-end in DaVinci Resolve Studio on macOS — raw footage in to finished edit out. He handles story pacing, dialogue cleanup in Fairlight (-14 LUFS), and motion graphics in Fusion with crisp attention to rhythm and clarity.",
         intent: 'VIDEO_QUERY',
         confidence: 0.94,
         entityId: 'video',
@@ -233,7 +233,7 @@ export function generateResponse(
 
     if (cleaned.includes('editing') || cleaned.includes('cut') || cleaned.includes('pacing')) {
       return {
-        text: "For video editing and timeline finishing, Devicharan works end-to-end in DaVinci Resolve Studio on macOS. He handles pacing, audio cleanup in Fairlight, and motion graphics in Fusion across 700+ completed deliverables. Everything is cut with meticulous attention to rhythm, clarity, and client retention.",
+        text: "For video editing and timeline finishing, Devicharan works end-to-end in DaVinci Resolve Studio on macOS — raw footage in to finished edit out. He handles story pacing, Fairlight audio mastering (-14 LUFS), and Fusion motion graphics across commercial, promotional, YouTube, and short-form cuts.",
         intent: 'VIDEO_QUERY',
         confidence: 0.96,
         entityId: 'video',
@@ -252,7 +252,7 @@ export function generateResponse(
     }
 
     return {
-      text: "Devicharan specializes in node-based color grading and video editing in DaVinci Resolve Studio on macOS, with a track record of 700+ deliverables across short-form reels, product ads, and song shoots. His workflows emphasize color consistency, audio normalization in Fairlight, and motion titles in Fusion.",
+      text: "Devicharan specializes in node-based color grading and video editing in DaVinci Resolve Studio on macOS (Certified Resolve 20 User · 94% practical score), handling commercial promos, short-form reels, educational videos, and YouTube cuts from raw camera originals to mastered final exports.",
       intent: 'VIDEO_QUERY',
       confidence: 0.96,
       entityId: 'video',
@@ -280,7 +280,7 @@ export function generateResponse(
   ) {
     const proj = projectsData.find((p) => p.id === 'examflow-os')!;
     return {
-      text: "ExamFlowOS is a free competitive exam preparation and CBT platform built for students preparing for AP & TG ECET, ICET, and POLYCET. Built solo by Devicharan, it serves 10,000+ students (~700 active) with a user-owned Google Drive cloud backup architecture that keeps the platform 100% free forever.",
+      text: "ExamFlowOS is a free competitive exam preparation and CBT platform built for students preparing for AP & TG ECET, ICET, and POLYCET. Built solo by Devicharan, it combines previous-year papers, timed CBT simulation, and personal Google Drive cloud sync so the platform stays 100% free with zero database bills.",
       intent: 'PROJECT_QUERY',
       confidence: 0.96,
       entityId: 'examflow-os',
@@ -306,7 +306,7 @@ export function generateResponse(
     (query.expandedTerms.includes('perfect') && query.expandedTerms.includes('pack'))
   ) {
     return {
-      text: "Perfect Pack is a comprehensive post-production asset toolkit developed for DaVinci Resolve Studio editors. Grounded in 700+ completed deliverables, it provides cinematic presets, seamless transitions, motion titles, and sound effects for editors on macOS and Windows.",
+      text: "Perfect Pack is a post-production asset toolkit currently in development for DaVinci Resolve Studio editors. Crafted from practical Resolve timelines, it packages cinematic presets, seamless transitions, Fusion motion titles, and Fairlight sound effects.",
       intent: 'PROJECT_QUERY',
       confidence: 0.96,
       entityId: 'perfect-pack',
@@ -353,7 +353,7 @@ export function generateResponse(
   // 9. SOFTWARE DOMAIN
   if (intentResult.intent === 'SOFTWARE_QUERY') {
     return {
-      text: "In software engineering, Devicharan builds offline-first, client-driven web applications using React, TypeScript, Vite, and Tailwind CSS. His primary product is ExamFlowOS (10,000+ students), engineered with zero recurring database overhead.",
+      text: "In software engineering, Devicharan builds offline-first, client-driven web applications using React, TypeScript, Vite, and Tailwind CSS. His primary live product is ExamFlowOS, engineered with Google Drive sync and zero recurring database overhead.",
       intent: 'SOFTWARE_QUERY',
       confidence: 0.92,
       entityId: 'software',
@@ -370,7 +370,7 @@ export function generateResponse(
   // 10. WEB DOMAIN
   if (intentResult.intent === 'WEB_QUERY') {
     return {
-      text: "Devicharan actively engineers and maintains 8+ live commercial websites with 99.9% uptime, implementing technical SEO, XML sitemaps, structured schema.org data, and high-performance React frontends.",
+      text: "Devicharan actively engineers and maintains client and non-profit websites including Sri Lahari Studios OS and Annapurna Foundation, implementing technical SEO, XML sitemaps, structured schema.org data, and high-performance React frontends.",
       intent: 'WEB_QUERY',
       confidence: 0.92,
       entityId: 'web',
@@ -449,7 +449,7 @@ export function generateResponse(
 
   // 15. SAFE FALLBACK (No hallucination!)
   return {
-    text: "To be fair, Devicharan hasn't briefed me on that specific topic just yet — and I have far too much self-respect to invent an answer. But if you're curious about his software products, his 700+ video edits, or his creative systems, I have all the verified details right here.",
+    text: "To be fair, Devicharan hasn't briefed me on that specific topic just yet — and I have far too much self-respect to invent an answer. But if you're curious about his software products, his certified DaVinci Resolve 20 video work, or his digital systems, I have all the verified details right here.",
     intent: 'UNKNOWN',
     confidence: 0.3,
     projectLink: '/works',

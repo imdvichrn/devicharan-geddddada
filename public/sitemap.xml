@@ -133,13 +133,19 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://geddadadevicharan.vercel.app/experiments/circadian-focus-architecture</loc>
+    <loc>https://geddadadevicharan.vercel.app/experiments/mppt-solar-microgrid</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://geddadadevicharan.vercel.app/experiments/bess-microgrid-efficiency</loc>
+    <loc>https://geddadadevicharan.vercel.app/experiments/circadian-focus-stamina</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://geddadadevicharan.vercel.app/experiments/cellular-longevity-senescence</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -176,7 +182,7 @@
   </url>
   <url>
     <loc>https://geddadadevicharan.vercel.app/writing/cognitive-load-spaced-repetition-learning</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-10-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

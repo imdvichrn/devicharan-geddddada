@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { SEOHead } from '@/components/SEOHead';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'motion/react';
 import { WindowChrome } from '@/components/WindowChrome';
 import { PageShell } from '@/components/PageShell';
 import {
@@ -43,32 +43,9 @@ const articleSchema = {
   ],
 };
 
-const breadcrumbSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    {
-      '@type': 'ListItem',
-      position: 1,
-      name: 'Home',
-      item: 'https://geddadadevicharan.vercel.app/',
-    },
-    {
-      '@type': 'ListItem',
-      position: 2,
-      name: 'Writing',
-      item: 'https://geddadadevicharan.vercel.app/writing',
-    },
-    {
-      '@type': 'ListItem',
-      position: 3,
-      name: 'The Clean Web Architecture',
-      item: CANONICAL,
-    },
-  ],
-};
-
 export default function CleanWebArchitecture() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <PageShell maxWidth="default">
       <SEOHead
@@ -76,13 +53,13 @@ export default function CleanWebArchitecture() {
         description={DESCRIPTION}
         path="/writing/the-clean-web-architecture"
         ogType="article"
-        ogImage="https://geddadadevicharan.vercel.app/og/og-web.png"
+        ogImage="https://geddadadevicharan.vercel.app/og/og-writing-clean-web.png"
         breadcrumbs={[
           { name: 'Home', url: 'https://geddadadevicharan.vercel.app/' },
           { name: 'Writing', url: 'https://geddadadevicharan.vercel.app/writing' },
           { name: 'The Clean Web Architecture', url: CANONICAL }
         ]}
-        structuredData={[articleSchema, breadcrumbSchema]}
+        structuredData={articleSchema}
       />
 
       <div className="w-full">
@@ -116,20 +93,14 @@ export default function CleanWebArchitecture() {
         <div className="relative flex justify-center 2xl:justify-between items-start gap-10">
           {/* Article Container */}
           <motion.article
-            initial={{ opacity: 0, y: 16 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.4 }}
             className="glass-panel border border-glass-border rounded-2xl overflow-hidden flex-1 max-w-full 2xl:max-w-[880px]"
           >
-          <div className="flex items-center justify-between px-4 py-3 border-b border-glass-border bg-background/40">
-            <WindowChrome />
-            <span className="text-xs text-muted-foreground font-mono">
-              clean-web-architecture.md
-            </span>
-            <div className="w-12" />
-          </div>
+          <WindowChrome title="clean-web-architecture.md" />
 
-          <div className="p-6 sm:p-10 md:p-12 space-y-10">
+          <div className="p-5 sm:p-10 md:p-12 space-y-10">
             
             {/* Header */}
             <header className="border-b border-border/40 pb-8 space-y-6">
@@ -155,9 +126,9 @@ export default function CleanWebArchitecture() {
             </header>
 
             {/* Editorial Body */}
-            <div className="font-editorial text-[17px] sm:text-[19px] leading-[1.75] text-foreground/90 space-y-8 tracking-[0.01em] max-w-prose">
+            <div className="font-editorial text-[15.5px] sm:text-[18px] leading-[1.7] sm:leading-[1.75] text-foreground/90 space-y-7 sm:space-y-8 tracking-[0.01em] max-w-prose">
               
-              <p className="text-lg sm:text-xl text-foreground leading-relaxed italic border-l-2 border-primary/60 pl-4 py-1">
+              <p className="text-base sm:text-xl text-foreground leading-relaxed italic border-l-2 border-primary/60 pl-4 py-1">
                 The most expensive part of software engineering is not writing code. It is reading, understanding, and modifying it six months later. In web development, where frameworks and paradigms change annually, building a maintainable codebase is a deliberate exercise in restraint.
               </p>
 
@@ -179,13 +150,13 @@ export default function CleanWebArchitecture() {
 
               <ul className="space-y-4 list-disc pl-5 text-sm sm:text-base font-sans text-muted-foreground">
                 <li className="pl-1">
-                  <strong className="text-foreground">Semantic UI Layers:</strong> Keep your layout and markup clean. Use standard HTML tags (`&lt;main&gt;`, `&lt;article&gt;`, `&lt;header&gt;`, `&lt;footer&gt;`) instead of endless generic nested `&lt;div&gt;` blocks.
+                  <strong className="text-foreground">Semantic UI Layers:</strong> Keep your layout and markup clean. Use standard HTML tags (<code className="text-primary bg-muted/60 px-1 py-0.5 rounded font-mono text-[0.85em]">&lt;main&gt;</code>, <code className="text-primary bg-muted/60 px-1 py-0.5 rounded font-mono text-[0.85em]">&lt;article&gt;</code>, <code className="text-primary bg-muted/60 px-1 py-0.5 rounded font-mono text-[0.85em]">&lt;header&gt;</code>, <code className="text-primary bg-muted/60 px-1 py-0.5 rounded font-mono text-[0.85em]">&lt;footer&gt;</code>) instead of endless generic nested <code className="text-primary bg-muted/60 px-1 py-0.5 rounded font-mono text-[0.85em]">&lt;div&gt;</code> blocks.
                 </li>
                 <li className="pl-1">
-                  <strong className="text-foreground">Explicit State Management:</strong> Use standard React hooks (`useState`, `useEffect`) and clear context parameters. Avoid wrapping simple pages in heavy, complex state-management boilerplates unless you have multi-entity relational variables.
+                  <strong className="text-foreground">Explicit State Management:</strong> Use standard React hooks (<code className="text-primary bg-muted/60 px-1 py-0.5 rounded font-mono text-[0.85em]">useState</code>, <code className="text-primary bg-muted/60 px-1 py-0.5 rounded font-mono text-[0.85em]">useEffect</code>) and clear context parameters. Avoid wrapping simple pages in heavy, complex state-management boilerplates unless you have multi-entity relational variables.
                 </li>
                 <li className="pl-1">
-                  <strong className="text-foreground">Decoupled Configuration:</strong> Environment details, static routes, and sitemaps should live in flat, indexable configuration files (like `routeManifest.ts`) that can be imported both by client components and static prerendering build scripts.
+                  <strong className="text-foreground">Decoupled Configuration:</strong> Environment details, static routes, and sitemaps should live in flat, indexable configuration files (like <code className="text-primary bg-muted/60 px-1 py-0.5 rounded font-mono text-[0.85em]">routeManifest.ts</code>) that can be imported both by client components and static prerendering build scripts.
                 </li>
               </ul>
 
@@ -194,7 +165,7 @@ export default function CleanWebArchitecture() {
               </h2>
 
               <p>
-                The ease of `npm install` has led to a culture of dependency accumulation. It is common to see simple portfolios or websites that import hundreds of megabytes of third-party packages to implement basic carousels, modals, or page transitions.
+                The ease of <code className="text-primary bg-muted/60 px-1 py-0.5 rounded font-mono text-[0.85em]">npm install</code> has led to a culture of dependency accumulation. It is common to see simple portfolios or websites that import hundreds of megabytes of third-party packages to implement basic carousels, modals, or page transitions.
               </p>
 
               <p>
@@ -214,7 +185,7 @@ export default function CleanWebArchitecture() {
               </p>
 
               <p>
-                To solve this cleanly, we implement a static build-time prerender pipeline. By declaring our routes and their canonical metadata in a single configuration file (`routeManifest.ts`), we can run a node script during `npm run build` that generates pre-rendered `.html` documents for every individual route (such as `/writing`, `/works`, or individual articles).
+                To solve this cleanly, we implement a static build-time prerender pipeline. By declaring our routes and their canonical metadata in a single configuration file (<code className="text-primary bg-muted/60 px-1 py-0.5 rounded font-mono text-[0.85em]">routeManifest.ts</code>), we can run a node script during <code className="text-primary bg-muted/60 px-1 py-0.5 rounded font-mono text-[0.85em]">npm run build</code> that generates pre-rendered <code className="text-primary bg-muted/60 px-1 py-0.5 rounded font-mono text-[0.85em]">.html</code> documents for every individual route (such as <code className="text-primary bg-muted/60 px-1 py-0.5 rounded font-mono text-[0.85em]">/writing</code>, <code className="text-primary bg-muted/60 px-1 py-0.5 rounded font-mono text-[0.85em]">/works</code>, or individual articles).
               </p>
 
               <p>
@@ -238,7 +209,7 @@ export default function CleanWebArchitecture() {
                 <div className="space-y-1 text-left">
                   <span className="text-xs font-mono text-muted-foreground">Next Article</span>
                   <Link to="/writing/monetization-of-10-year-studio" className="block text-sm font-semibold text-primary hover:underline">
-                    Monetization of a 10-Year Studio →
+                    Sustainable Indie Software →
                   </Link>
                 </div>
                 <div className="space-y-1 text-right">

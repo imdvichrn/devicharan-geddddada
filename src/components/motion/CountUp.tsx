@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { useInView, useSpring, useTransform, useReducedMotion, motion } from 'framer-motion';
+import { useInView, useSpring, useTransform, useReducedMotion } from 'motion/react';
 
 export interface CountUpProps {
   /** Target numeric value to count up to */

@@ -108,8 +108,8 @@ export function SectionHeader({
 // 3. BACK LINK
 // ---------------------------------------------------------------------------
 export function BackLink({
-  to = '/work',
-  label = 'Back to Work',
+  to = '/works',
+  label = 'Back to Works',
   className = '',
 }: {
   to?: string;

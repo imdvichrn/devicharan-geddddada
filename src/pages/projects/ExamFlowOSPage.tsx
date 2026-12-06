@@ -5,35 +5,23 @@ import {
   ArrowUpRight, 
   ChevronRight, 
   Cpu, 
-  Cloud, 
-  BookOpen, 
   Search, 
-  Layers, 
   CheckCircle2, 
-  RefreshCw, 
   Database, 
   FileText, 
   ExternalLink,
-  ShieldCheck,
-  Terminal,
-  Activity,
-  Lightbulb,
-  Compass,
-  Layout,
-  BarChart2,
-  ListOrdered
+  Terminal
 } from 'lucide-react';
 import { WindowChrome } from '@/components/WindowChrome';
 import { PageShell } from '@/components/PageShell';
-import { generateBreadcrumbSchema, generateSoftwareApplicationSchema } from '@/lib/structuredData';
+import { generateSoftwareApplicationSchema } from '@/lib/structuredData';
 
 export function ExamFlowOSPage() {
   const canonicalUrl = 'https://geddadadevicharan.vercel.app/works/examflow-os';
-  const logoUrl = 'https://geddadadevicharan.vercel.app/examflow-logo.jpg';
   const websiteUrl = 'https://examflowos.in';
 
-  const title = 'ExamFlowOS — Free Exam Preparation & CBT Platform | Geddada Devicharan';
-  const description = 'ExamFlowOS is a free exam-preparation and CBT platform I designed and developed for students, combining exam practice, a structured study workflow, and performance-focused tools.';
+  const title = 'ExamFlowOS Case Study — Free CBT Exam Platform | Geddada Devicharan';
+  const description = 'Full case study on ExamFlowOS: free competitive exam CBT platform for AP & TG entrance exam students with client-owned Google Drive cloud backup architecture.';
 
   const breadcrumbs = [
     { name: 'Home', url: 'https://geddadadevicharan.vercel.app' },
@@ -202,12 +190,12 @@ export function ExamFlowOSPage() {
               title="ExamFlowOS — Unified Exam Command Center (examflowos.in)"
               rightElement={
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <span className="w-2 h-2 rounded-full bg-emerald-500" />
                   <span className="text-xs font-mono text-emerald-500 font-medium">Live Platform</span>
                 </div>
               }
             />
-            <div className="relative aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden bg-muted/30">
+            <div className="relative aspect-video sm:aspect-[21/9] w-full overflow-hidden bg-muted/30">
               <img 
                 src="/og/og-examflowos.png" 
                 alt="ExamFlowOS interface and architecture preview" 
@@ -324,43 +312,43 @@ export function ExamFlowOSPage() {
         </section>
 
         {/* =========================================================================
-            03 — CURRENT SCALE (VERIFIED METRICS)
+            03 — ARCHITECTURE FACTS & ACCESSIBILITY
             ========================================================================= */}
-        <section className="p-8 sm:p-12 rounded-2xl border border-border/50 bg-card/30 space-y-6">
+        <section className="p-6 sm:p-8 rounded-2xl border border-border/50 bg-card/30 space-y-6">
           <div className="space-y-1">
             <div className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
-              03 · VERIFIED REACH
+              03 · VERIFIED ARCHITECTURE
             </div>
             <h3 className="font-display text-2xl sm:text-3xl font-normal text-foreground">
-              Current Scale & Usage
+              Open Student Access &amp; Reach
             </h3>
           </div>
 
           <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-2xl">
-            Over its operation, ExamFlowOS has grown organically through student recommendation and search discoverability.
+            Built to stay permanently free and fast over mobile networks for entrance exam aspirants across Andhra Pradesh and Telangana.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-4 border-t border-border/40">
             <div className="space-y-1">
-              <div className="font-display text-4xl sm:text-5xl font-normal text-foreground">
-                10K+
+              <div className="font-display text-3xl sm:text-4xl font-normal text-foreground">
+                AP &amp; TG
               </div>
               <div className="text-xs font-mono text-muted-foreground uppercase tracking-wider">
-                Total Users
+                ECET · POLYCET · ICET
               </div>
             </div>
 
             <div className="space-y-1">
-              <div className="font-display text-4xl sm:text-5xl font-normal text-foreground">
-                ~700
+              <div className="font-display text-3xl sm:text-4xl font-normal text-foreground">
+                Drive Sync
               </div>
               <div className="text-xs font-mono text-muted-foreground uppercase tracking-wider">
-                Active Users
+                User-Owned Cloud Backup
               </div>
             </div>
 
             <div className="space-y-1">
-              <div className="font-display text-4xl sm:text-5xl font-normal text-foreground">
+              <div className="font-display text-3xl sm:text-4xl font-normal text-foreground">
                 0 ₹
               </div>
               <div className="text-xs font-mono text-muted-foreground uppercase tracking-wider">
@@ -670,7 +658,7 @@ export function ExamFlowOSPage() {
 
           <div className="max-w-3xl space-y-6 text-base sm:text-lg text-muted-foreground leading-relaxed">
             <p className="text-foreground font-medium">
-              Building and maintaining ExamFlowOS for over 10,000 total users provided valuable real-world product insights:
+              Building and maintaining ExamFlowOS for competitive entrance aspirants provided valuable real-world product insights:
             </p>
             
             <ul className="space-y-4 text-sm sm:text-base">
@@ -697,11 +685,11 @@ export function ExamFlowOSPage() {
         {/* =========================================================================
             10 — CURRENT STATUS & ACTION LINK
             ========================================================================= */}
-        <section className="p-8 sm:p-12 rounded-2xl border border-border/60 bg-card/40 space-y-8">
+        <section className="p-6 sm:p-8 rounded-2xl border border-border/60 bg-card/40 space-y-8">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-border/40">
             <div className="space-y-2">
               <div className="flex items-center gap-2 text-xs font-mono text-emerald-500 font-medium">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-emerald-500" />
                 <span>Live Product & Active Maintenance</span>
               </div>
               <h3 className="font-display text-2xl sm:text-4xl font-normal text-foreground">
@@ -716,7 +704,7 @@ export function ExamFlowOSPage() {
               href={websiteUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl text-xs font-medium bg-foreground text-background hover:bg-foreground/90 transition-colors shrink-0 shadow-md"
+              className="inline-flex items-center justify-center gap-2.5 px-6 min-h-[44px] rounded-xl text-xs font-medium bg-foreground text-background hover:bg-foreground/90 transition-colors shrink-0 shadow-md"
             >
               <span>Visit ExamFlowOS</span>
               <ExternalLink size={14} />

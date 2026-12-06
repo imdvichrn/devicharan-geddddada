@@ -29,52 +29,46 @@ export function VideoWindow({ youtubeId, title, className = '' }: VideoWindowPro
 
   return (
     <div 
-      className={`glass-elevated border-glass-border rounded-xl overflow-hidden shadow-2xl transition-all hover:scale-[1.01] ${className}`}
+      className={`glass-elevated border-glass-border rounded-xl overflow-hidden shadow-2xl transition-transform duration-200 hover:scale-[1.01] motion-reduce:transition-none motion-reduce:hover:scale-100 ${className}`}
     >
       {/* macOS Window Header */}
-      <div className="bg-background/40 backdrop-blur-md px-4 py-2.5 border-b border-glass-border flex items-center relative">
-        <WindowChrome />
-        <div className="absolute left-0 right-0 text-center pointer-events-none">
-          <span className="text-[10px] md:text-xs text-muted-foreground font-medium truncate px-20 inline-block max-w-full">
-            {title} — Safari
-          </span>
-        </div>
-      </div>
+      <WindowChrome title={`${title} — Safari`} />
       
       {/* Video Player Area */}
       <div className="aspect-video bg-black relative">
         {!isLoaded ? (
           // Thumbnail Facade with Play Button
           <button
+            type="button"
             onClick={() => setIsLoaded(true)}
-            className="absolute inset-0 w-full h-full group cursor-pointer"
+            className="absolute inset-0 w-full h-full group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             aria-label={`Play ${title} — DaVinci Resolve Video Production`}
           >
             {/* YouTube Thumbnail */}
             <img
               src={thumbnailUrl}
-              alt={title}
+              alt={`${title} video thumbnail`}
               onError={handleThumbnailError}
               className="absolute inset-0 w-full h-full object-cover"
               loading="lazy"
               decoding="async"
-              {...({ importance: 'low', fetchPriority: 'low' } as React.ImgHTMLAttributes<HTMLImageElement>)}
+              {...({ fetchPriority: 'low' } as React.ImgHTMLAttributes<HTMLImageElement>)}
             />
             
             {/* Gradient overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent group-hover:from-black/70 transition-all duration-500" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/20 to-transparent group-hover:from-black/75 transition-all duration-300" />
             
             {/* Title bar at bottom */}
             <div className="absolute bottom-0 left-0 right-0 px-4 py-3 flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-              <span className="text-white/80 text-xs font-medium truncate">{title}</span>
+              <span className="text-white/85 text-xs font-medium truncate">{title}</span>
             </div>
             
-            {/* Play button with pulse ring */}
+            {/* Play button */}
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="relative">
-                <div className="absolute inset-0 w-16 h-16 md:w-20 md:h-20 rounded-full bg-primary/30 animate-ping" style={{ animationDuration: '2s' }} />
-                <div className="relative w-16 h-16 md:w-20 md:h-20 bg-primary/90 rounded-full flex items-center justify-center group-hover:scale-110 group-hover:bg-primary transition-all duration-300 shadow-[0_0_30px_rgba(var(--primary),0.4)] backdrop-blur-sm">
-                  <Play className="w-7 h-7 md:w-9 md:h-9 text-white fill-white ml-1" />
+                <div className="absolute inset-0 w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full bg-primary/30 animate-ping motion-reduce:animate-none" style={{ animationDuration: '2.2s' }} />
+                <div className="relative w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 bg-primary/90 rounded-full flex items-center justify-center group-hover:scale-110 group-hover:bg-primary transition-all duration-300 motion-reduce:transition-none motion-reduce:group-hover:scale-100 shadow-[0_0_30px_rgba(var(--primary),0.4)] backdrop-blur-sm">
+                  <Play className="w-6 h-6 sm:w-7 sm:h-7 md:w-9 md:h-9 text-white fill-white ml-0.5 sm:ml-1" />
                 </div>
               </div>
             </div>

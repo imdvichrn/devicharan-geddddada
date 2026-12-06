@@ -1,5 +1,6 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'motion/react';
 import { ReactNode } from 'react';
+import { springPresets } from '@/lib/motion';
 
 interface PageTransitionProps {
   children: ReactNode;
@@ -31,16 +32,10 @@ export function PageTransition({ children }: PageTransitionProps) {
 
   const pageTransition = shouldReduceMotion
     ? { duration: 0.08 }
-    : {
-        type: 'spring' as const,
-        stiffness: 300,
-        damping: 30,
-        mass: 0.8,
-      };
+    : springPresets.snappy;
 
   return (
     <motion.div
-      layout
       initial="initial"
       animate="animate"
       exit="exit"

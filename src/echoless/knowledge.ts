@@ -10,9 +10,9 @@ export const DEVICHARAN_IDENTITY = {
   fullName: "Geddada Devicharan",
   preferredName: "Devicharan",
   onlineHandle: "@imdvichrn",
-  currentRole: "Digital Product Builder · Video Editor · Digital Systems",
-  location: "Visakhapatnam & Vizianagaram, Andhra Pradesh, India",
-  summary: "A multidisciplinary builder blending software engineering, business automation, and high-end video post-production.",
+  currentRole: "Independent Freelance Video Editor · Motion Designer · Digital Product Builder",
+  location: "Visakhapatnam (Vizag) · Visakhagram, Andhra Pradesh, India · Remote Worldwide",
+  summary: "A multidisciplinary builder blending full-stack software engineering, business automation, and certified DaVinci Resolve 20 video post-production.",
 } as const;
 
 export const PROFESSIONAL_POSITIONING = {
@@ -31,12 +31,12 @@ export const EXAMFLOW_OS_FACTS = {
     "Active recall engines and topic-by-topic mastery tracking.",
     "Detailed score analytics, time-per-question metrics, and review dashboards.",
     "Google Drive Cloud Sync — students own and control their own study records.",
-    "10,000+ registered test attempts across Andhra Pradesh and Telangana.",
+    "IndexedDB local persistence for resilient offline practice across Andhra Pradesh and Telangana.",
   ],
 } as const;
 
 export const VIDEO_POST_PRODUCTION_FACTS = {
-  scope: "700+ client video deliverables across short-form, ads, song shoots, motion design, and color grading.",
+  scope: "DaVinci Resolve 20 Certified Colorist (94% practical score) delivering end-to-end commercial, promotional, corporate, YouTube, and short-form video post-production (raw footage in to finished edit out).",
   primaryTool: "DaVinci Resolve Studio (macOS)",
   competencies: [
     "Node-based Color Grading and Color Space Transforms.",
@@ -65,7 +65,7 @@ export const PERFECT_PACK_FACTS = {
   name: "Perfect Pack",
   description: "A professional asset, power grade, and transition toolkit crafted specifically for DaVinci Resolve Studio creators.",
   targetAudience: "Video editors, colorists, and motion designers seeking cinematic workflows without bloat.",
-  portfolioPath: "/perfect-pack",
+  portfolioPath: "/works/perfect-pack",
 } as const;
 
 export const WEBSITES_AND_DIGITAL_SYSTEMS_FACTS = {
@@ -110,9 +110,9 @@ export const EXPERIENCE_AND_TRAINING = [
     focus: "MATLAB computational modeling, algorithmic simulation, and control systems.",
   },
   {
-    institution: "Ahalya Industrial Workshop (2024)",
-    type: "Technical Workshop",
-    focus: "Renewable Energy Systems and power conversion.",
+    institution: "ALATHALA Industries Pvt Limited, Visakhapatnam (at M.R.A.G.R Government Polytechnic, Vizianagaram)",
+    type: "Workshop Certificate — Renewable Energy Solar and Wind",
+    focus: "Renewable energy solar photovoltaic and wind systems (Participant: Geddada Devicharan, PIN No: 2103800057, Dept. of EEE).",
   },
 ] as const;
 
@@ -120,12 +120,22 @@ export const EDUCATION_FACTS = [
   {
     degree: "B.Tech in Electrical and Electronics Engineering (Final Year)",
     institution: "Andhra University Affiliated Engineering College",
-    location: "Visakhapatnam, Andhra Pradesh",
+    location: "Visakhapatnam (Vizag), Andhra Pradesh",
   },
   {
-    degree: "Diploma in Electrical and Electronics Engineering",
+    degree: "Diploma in Electrical and Electronics Engineering (PIN: 2103800057)",
     institution: "M.R.A.G.R. Government Polytechnic",
     location: "Vizianagaram, Andhra Pradesh",
+  },
+  {
+    degree: "10th (PDL)",
+    institution: "Secondary Schooling",
+    location: "Andhra Pradesh, India",
+  },
+  {
+    degree: "NPTEL / SWAYAM Cloud Computing (Elite · 77%, Jul–Oct 2026)",
+    institution: "IIT Kharagpur (Roll No: NPTEL26CS150S673402488 · Certificate ID: NOC-7GK9-C3JC-Y66TV)",
+    location: "Online Assignments 24.38/25 · Proctored Exam 52.5/75",
   },
 ] as const;
 
@@ -145,17 +155,17 @@ export const CV_METADATA = {
   fileName: "Geddada_Devicharan_CV.pdf",
   publicUrl: "/Geddada_Devicharan_CV.pdf",
   fileSizeApprox: "3.52 MB",
-  description: "Official verified CV covering education, software products, 700+ post-production deliverables, and industrial training.",
+  description: "Official verified CV covering education, software products, certified DaVinci Resolve 20 post-production, and industrial training.",
 } as const;
 
 export const PORTFOLIO_PAGES = [
   { path: "/", label: "Home / Overview" },
-  { path: "/work", label: "Selected Works & Projects" },
+  { path: "/works", label: "Selected Works & Projects" },
   { path: "/software", label: "Software & Digital Products" },
   { path: "/video", label: "Video Post-Production & Color Grading" },
   { path: "/web", label: "Web Ecosystems" },
   { path: "/systems", label: "Business Systems & Automation" },
-  { path: "/perfect-pack", label: "Perfect Pack (DaVinci Resolve)" },
+  { path: "/works/perfect-pack", label: "Perfect Pack (DaVinci Resolve)" },
   { path: "/contact", label: "Contact & Inquiries" },
 ] as const;
 
@@ -188,7 +198,7 @@ export function getVerifiedKnowledgeBase(): string {
 - Website: ${EXAMFLOW_OS_FACTS.liveUrl}
 - Portfolio route: ${EXAMFLOW_OS_FACTS.portfolioPath}
 - Description: Free CBT (Computer-Based Test) practice platform for AP & TS ECET, ICET, and POLYCET entrance exams.
-- Metrics & Highlights: Over 10,000+ test attempts; active recall engines; topic mastery metrics; Google Drive cloud sync (users own their private study records).
+- Metrics & Highlights: Zero paywalls; AP & TG ECET/ICET/POLYCET support; active recall engines; topic mastery tracking; personal Google Drive cloud sync.
 
 ## 3. VIDEO EDITING & POST-PRODUCTION
 - Volume: ${VIDEO_POST_PRODUCTION_FACTS.scope}
@@ -210,9 +220,10 @@ export function getVerifiedKnowledgeBase(): string {
 - Post-Production: DaVinci Resolve Studio, Node-based Color Grading, Fusion, Fairlight, Sound Design.
 - Automation: n8n, Webhook Pipelines, REST APIs, Automation Scripts.
 
-## 7. EDUCATION & INDUSTRIAL TRAINING
-- Education: Final-year B.Tech in Electrical & Electronics Engineering (AU affiliated college). Prior Diploma in EEE from M.R.A.G.R. Government Polytechnic, Vizianagaram.
-- Industrial Training: BHEL Visakhapatnam (heavy electrical systems); HMIES Solutions with APSCHE (MATLAB modeling, 2025); Ahalya Industrial (Renewable energy workshop, 2024).
+## 7. EDUCATION, CERTIFICATIONS & INDUSTRIAL TRAINING
+- Education: Final-year B.Tech in Electrical & Electronics Engineering (AU affiliated college, Visakhapatnam); Diploma in EEE from M.R.A.G.R. Government Polytechnic, Vizianagaram (PIN: 2103800057); 10th (PDL).
+- NPTEL Cloud Computing (12-week course, Jul–Oct 2026): IIT Kharagpur / SWAYAM — Elite 77% (24.38/25 Online Assignments, 52.5/75 Proctored Exam), Roll No: NPTEL26CS150S673402488, Certificate ID: NOC-7GK9-C3JC-Y66TV (verified IDs & scores only; no image or link).
+- Industrial Training & Workshop: BHEL Visakhapatnam (heavy electrical systems); HMIES Solutions with APSCHE (MATLAB modeling, 2025); Renewable Energy Solar and Wind Workshop organized by ALATHALA Industries Pvt Limited, Visakhapatnam at M.R.A.G.R Government Polytechnic, Vizianagaram.
 
 ## 8. ONLINE VS OFFLINE SYSTEM BOUNDARY
 - Public Online Echoless (This AI): Embedded in this web portfolio. Discusses public portfolio work, provides links, guides visitors.

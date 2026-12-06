@@ -1,5 +1,6 @@
 import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'motion/react';
+import { easePresets } from '@/lib/motion';
 
 export interface SvgStrokeRevealProps {
   /** SVG elements, icon components, or paths to reveal */
@@ -14,9 +15,6 @@ export interface SvgStrokeRevealProps {
 
 /**
  * SvgStrokeReveal — Progressive Vector Line Drawing Component
- *
- * Uses Framer Motion's pathLength (animating stroke-dasharray and stroke-dashoffset under the hood)
- * to progressively draw SVG paths and technical iconography as they enter the viewport.
  */
 export function SvgStrokeReveal({
   children,
@@ -55,9 +53,9 @@ export function SvgStrokeReveal({
             opacity: 1,
             scale: 1,
             transition: {
-              pathLength: { duration, ease: [0.16, 1, 0.3, 1] },
+              pathLength: { duration, ease: easePresets.apple },
               opacity: { duration: 0.2 },
-              scale: { duration: 0.4, ease: [0.16, 1, 0.3, 1] },
+              scale: { duration: 0.4, ease: easePresets.apple },
             },
           },
         }}

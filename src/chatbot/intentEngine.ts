@@ -99,7 +99,8 @@ export function detectIntent(
 
   // 5. Experiments & Research Domain
   if (
-    expandedTerms.some((t) => ['experiment', 'experiments', 'research', 'lab', 'explorations', 'study', 'sm2', 'mppt', 'circadian', 'longevity', 'senescence', 'microgrid'].includes(t)) ||
+    expandedTerms.some((t) => ['experiment', 'experiments', 'research', 'lab', 'explorations', 'sm2', 'mppt', 'circadian', 'longevity', 'senescence', 'microgrid'].includes(t)) ||
+    (expandedTerms.includes('study') && !cleaned.includes('case study')) ||
     cleaned.includes('experiment') ||
     cleaned.includes('spaced repetition') ||
     cleaned.includes('ebbinghaus')
@@ -128,7 +129,6 @@ export function detectIntent(
   // 6. Video & Post-Production Domain
   if (
     expandedTerms.some((t) => ['video', 'editing', 'color', 'grading', 'davinci', 'resolve', 'fairlight', 'fusion', 'cut', 'post'].includes(t)) ||
-    cleaned.includes('700') ||
     cleaned.includes('reels') ||
     cleaned.includes('post production')
   ) {

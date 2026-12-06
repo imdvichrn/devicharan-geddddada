@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { SEOHead } from '@/components/SEOHead';
 import { Link } from 'react-router-dom';
 import { 
@@ -15,14 +16,28 @@ import {
 import { WindowChrome } from '@/components/WindowChrome';
 import { ContactForm } from '@/components/ContactForm';
 import { PageShell } from '@/components/PageShell';
+import { MorphIcon } from '@/components/motion/MorphIcon';
 
 export function ContactPage() {
+  const [copiedKey, setCopiedKey] = useState<'email' | 'phone' | null>(null);
+
+  const handleCopy = (key: 'email' | 'phone', value: string) => {
+    if (typeof navigator !== 'undefined' && navigator.clipboard) {
+      navigator.clipboard.writeText(value).catch(() => {});
+    }
+    setCopiedKey(key);
+    window.setTimeout(() => {
+      setCopiedKey((current) => (current === key ? null : current));
+    }, 2200);
+  };
+
   return (
     <PageShell maxWidth="wide">
       <SEOHead
-        title="Contact & Communication — Geddada Devicharan"
-        description="Get in touch with Geddada Devicharan (@imdvichrn). Direct communication for software products, business workflows, video post-production, or web ecosystems."
+        title="Contact & Direct Communication — Geddada Devicharan"
+        description="Get in touch with Geddada Devicharan in Visakhapatnam (Vizag) / Visakhagram or remotely worldwide for video editing, software products, or web systems."
         path="/contact"
+        ogImage="https://geddadadevicharan.vercel.app/og/og-contact.png"
         breadcrumbs={[
           { name: 'Home', url: 'https://geddadadevicharan.vercel.app' },
           { name: 'Contact', url: 'https://geddadadevicharan.vercel.app/contact' }
@@ -32,13 +47,16 @@ export function ContactPage() {
       <main className="space-y-8 sm:space-y-10 md:space-y-12">
         
         {/* Header Window */}
-        <div className="depth-widget p-6 sm:p-8 md:p-10 lg:p-12 space-y-4">
-          <div className="flex items-center justify-between mb-2">
-            <WindowChrome />
-            <span className="text-[11px] sm:text-xs font-mono text-primary uppercase tracking-wider font-medium">
-              Available for New Systems
-            </span>
-          </div>
+        <div className="depth-widget overflow-hidden">
+          <WindowChrome
+            title="Communication · Direct Channels"
+            rightElement={
+              <span className="text-[11px] sm:text-xs font-mono text-primary uppercase tracking-wider font-medium">
+                Available for New Systems
+              </span>
+            }
+          />
+          <div className="p-6 sm:p-8 md:p-10 lg:p-12 space-y-4">
           <div className="space-y-3">
             <div className="text-xs font-mono text-muted-foreground uppercase tracking-wider">
               Communication · Direct Channels
@@ -49,6 +67,7 @@ export function ContactPage() {
             <p className="text-sm sm:text-base md:text-lg text-muted-foreground max-w-3xl leading-relaxed">
               Whether you are looking to build a digital product, automate manual business workflows, manage web infrastructure, or commission video post-production, feel free to reach out directly.
             </p>
+          </div>
           </div>
         </div>
 
@@ -70,39 +89,83 @@ export function ContactPage() {
               </div>
 
               <div className="space-y-3 sm:space-y-3.5">
-                <a 
-                  href="https://wa.me/916303468707" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="p-3.5 sm:p-4 rounded-xl depth-surface depth-interactive hover:border-primary/50 flex items-center justify-between group transition-all"
-                >
-                  <div className="flex items-center gap-3.5">
+                <div className="p-3.5 sm:p-4 rounded-xl depth-surface depth-interactive hover:border-primary/50 flex items-center justify-between gap-2 group transition-all">
+                  <a 
+                    href="https://wa.me/916303468707" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3.5 min-w-0 flex-1"
+                  >
                     <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0">
                       <OfficialWhatsappIcon size={18} />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <div className="text-sm sm:text-base font-semibold text-foreground">WhatsApp Direct</div>
-                      <div className="text-xs sm:text-sm text-muted-foreground font-mono">+91 6303468707</div>
+                      <div className="text-xs sm:text-sm text-muted-foreground font-mono truncate">+91 6303468707</div>
                     </div>
+                  </a>
+                  <div className="flex items-center gap-1 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => handleCopy('phone', '+91 6303468707')}
+                      aria-label={copiedKey === 'phone' ? 'Phone number copied' : 'Copy WhatsApp phone number'}
+                      title={copiedKey === 'phone' ? 'Copied' : 'Copy number'}
+                      className={`min-h-[40px] min-w-[40px] rounded-lg flex items-center justify-center transition-colors cursor-pointer ${
+                        copiedKey === 'phone'
+                          ? 'text-emerald-500 bg-emerald-500/10'
+                          : 'text-muted-foreground hover:text-foreground hover:bg-muted/60'
+                      }`}
+                    >
+                      <MorphIcon variant="copy-check" active={copiedKey === 'phone'} size={15} />
+                    </button>
+                    <a
+                      href="https://wa.me/916303468707"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Open WhatsApp chat"
+                      className="min-h-[40px] min-w-[40px] rounded-lg flex items-center justify-center text-muted-foreground hover:text-emerald-500"
+                    >
+                      <ArrowUpRight size={16} />
+                    </a>
                   </div>
-                  <ArrowUpRight size={16} className="text-muted-foreground group-hover:text-emerald-500 transition-colors" />
-                </a>
+                </div>
 
-                <a 
-                  href="mailto:devicharangeddada@gmail.com" 
-                  className="p-3.5 sm:p-4 rounded-xl depth-surface depth-interactive hover:border-primary/50 flex items-center justify-between group transition-all"
-                >
-                  <div className="flex items-center gap-3.5">
+                <div className="p-3.5 sm:p-4 rounded-xl depth-surface depth-interactive hover:border-primary/50 flex items-center justify-between gap-2 group transition-all">
+                  <a 
+                    href="mailto:devicharangeddada@gmail.com" 
+                    className="flex items-center gap-3.5 min-w-0 flex-1"
+                  >
                     <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
                       <Mail size={18} />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <div className="text-sm sm:text-base font-semibold text-foreground">Email</div>
-                      <div className="text-xs sm:text-sm text-muted-foreground font-mono">devicharangeddada@gmail.com</div>
+                      <div className="text-xs sm:text-sm text-muted-foreground font-mono truncate">devicharangeddada@gmail.com</div>
                     </div>
+                  </a>
+                  <div className="flex items-center gap-1 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => handleCopy('email', 'devicharangeddada@gmail.com')}
+                      aria-label={copiedKey === 'email' ? 'Email copied' : 'Copy email address'}
+                      title={copiedKey === 'email' ? 'Copied' : 'Copy email'}
+                      className={`min-h-[40px] min-w-[40px] rounded-lg flex items-center justify-center transition-colors cursor-pointer ${
+                        copiedKey === 'email'
+                          ? 'text-emerald-500 bg-emerald-500/10'
+                          : 'text-muted-foreground hover:text-foreground hover:bg-muted/60'
+                      }`}
+                    >
+                      <MorphIcon variant="copy-check" active={copiedKey === 'email'} size={15} />
+                    </button>
+                    <a
+                      href="mailto:devicharangeddada@gmail.com"
+                      aria-label="Send email"
+                      className="min-h-[40px] min-w-[40px] rounded-lg flex items-center justify-center text-muted-foreground hover:text-primary"
+                    >
+                      <ArrowUpRight size={16} />
+                    </a>
                   </div>
-                  <ArrowUpRight size={16} className="text-muted-foreground group-hover:text-primary transition-colors" />
-                </a>
+                </div>
               </div>
             </div>
 
@@ -170,7 +233,7 @@ export function ContactPage() {
             <div className="p-5 sm:p-6 rounded-2xl border border-border/50 bg-muted/30 space-y-2.5 text-xs sm:text-sm text-muted-foreground">
               <div className="flex items-center gap-2.5">
                 <MapPin size={15} className="text-primary shrink-0" />
-                <span>Based in Visakhapatnam & Vizianagaram, AP, India (IST / UTC+5:30)</span>
+                <span>Visakhapatnam (Vizag) · Visakhagram, AP — plus Remote Worldwide (IST / UTC+5:30)</span>
               </div>
               <div className="flex items-center gap-2.5">
                 <Clock size={15} className="text-primary shrink-0" />

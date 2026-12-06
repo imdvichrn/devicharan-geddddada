@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { SEOHead } from '@/components/SEOHead';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'motion/react';
 import { WindowChrome } from '@/components/WindowChrome';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -22,9 +22,9 @@ const CANONICAL =
   'https://geddadadevicharan.vercel.app/works/examflow-os/blog/examflowos-journey';
 const PUBLISHED = '2026-06-25';
 const TITLE =
-  'Building ExamFlowOS: A Better Way to Access Previous Year Question Papers';
+  'Building ExamFlowOS: PYQs & CBT Engine';
 const DESCRIPTION =
-  'How Geddada Devicharan (@imdvichrn) is building ExamFlowOS — a structured platform for AP & Telangana entrance exam previous year question papers, organized by exam, year and subject, with a CBT experience on the roadmap.';
+  'How Geddada Devicharan (@imdvichrn) built ExamFlowOS — a structured CBT platform for AP & TG entrance exams.';
 
 const articleSchema = {
   '@context': 'https://schema.org',
@@ -65,32 +65,9 @@ const articleSchema = {
   ],
 };
 
-const breadcrumbSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    {
-      '@type': 'ListItem',
-      position: 1,
-      name: 'Home',
-      item: 'https://geddadadevicharan.vercel.app/',
-    },
-    {
-      '@type': 'ListItem',
-      position: 2,
-      name: 'ExamFlowOS',
-      item: 'https://geddadadevicharan.vercel.app/works/examflow-os',
-    },
-    {
-      '@type': 'ListItem',
-      position: 3,
-      name: 'Building ExamFlowOS',
-      item: CANONICAL,
-    },
-  ],
-};
-
 export default function ExamFlowOSJourney() {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <PageShell maxWidth="default">
       <SEOHead
@@ -98,14 +75,14 @@ export default function ExamFlowOSJourney() {
         description={DESCRIPTION}
         path="/works/examflow-os/blog/examflowos-journey"
         ogType="article"
-        ogImage="https://geddadadevicharan.vercel.app/og/og-examflowos.png"
+        ogImage="https://geddadadevicharan.vercel.app/og/og-blog-examflowos-journey.png"
         breadcrumbs={[
           { name: 'Home', url: 'https://geddadadevicharan.vercel.app/' },
           { name: 'Works', url: 'https://geddadadevicharan.vercel.app/works' },
           { name: 'ExamFlowOS', url: 'https://geddadadevicharan.vercel.app/works/examflow-os' },
           { name: 'Building ExamFlowOS', url: CANONICAL }
         ]}
-        structuredData={[articleSchema, breadcrumbSchema]}
+        structuredData={articleSchema}
       />
 
       <div>
@@ -147,20 +124,14 @@ export default function ExamFlowOSJourney() {
           <div className="relative flex justify-center 2xl:justify-between items-start gap-10">
             {/* Article window */}
             <motion.article
-              initial={{ opacity: 0, y: 16 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: prefersReducedMotion ? 0 : 0.5 }}
               className="glass-panel border border-glass-border rounded-2xl overflow-hidden flex-1 max-w-full 2xl:max-w-[880px]"
             >
-            <div className="flex items-center justify-between px-4 py-3 border-b border-glass-border bg-background/40">
-              <WindowChrome />
-              <span className="text-xs text-muted-foreground font-mono">
-                examflowos-journey.md
-              </span>
-              <div className="w-12" />
-            </div>
+            <WindowChrome title="examflowos-journey.md" className="px-4 py-3 border-b border-glass-border bg-background/40" />
 
-            <div className="p-6 sm:p-10">
+            <div className="p-5 sm:p-10">
               <header className="mb-10">
                 <div className="flex flex-wrap items-center gap-2 mb-4">
                   <Badge variant="secondary" className="gap-1">
@@ -191,7 +162,7 @@ export default function ExamFlowOSJourney() {
                 </div>
               </header>
 
-              <div className="prose prose-invert max-w-none prose-headings:tracking-tight prose-headings:font-semibold prose-p:text-foreground/90 prose-p:leading-relaxed prose-strong:text-foreground">
+              <div className="prose prose-slate dark:prose-invert prose-headings:text-foreground prose-a:text-primary text-[15.5px] sm:text-base max-w-none prose-headings:tracking-tight prose-headings:font-semibold prose-p:text-foreground/90 prose-p:leading-relaxed prose-strong:text-foreground">
                 <p className="text-lg sm:text-xl text-foreground/90 leading-relaxed">
                   When I started building ExamFlowOS, the goal wasn't simply to
                   upload PDFs.
@@ -305,7 +276,7 @@ export default function ExamFlowOSJourney() {
                 ))}
               </div>
 
-              <div className="prose prose-invert max-w-none prose-p:text-foreground/90">
+              <div className="prose prose-slate dark:prose-invert prose-headings:text-foreground prose-a:text-primary text-[15.5px] sm:text-base max-w-none prose-p:text-foreground/90">
                 <p>
                   This project is designed, developed, and continuously
                   maintained by{' '}

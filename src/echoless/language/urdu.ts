@@ -29,13 +29,13 @@ export const URDU_COMPOSER = {
   contact: "Aap Devicharan se direct WhatsApp ya email ke zariye rabta kar sakte hain.",
 
   buildsSummary: [
-    "Devicharan bunyadi taur par software engineering, video post-production aur business automation mein kaam karte hain. Unke ahem projects: ExamFlowOS (10K+ users ke sath free CBT exam platform), DaVinci Resolve ke liye Perfect Pack, aur Annapurna Foundation digital web ecosystem.",
-    "Unhone ExamFlowOS entrance exam system, DaVinci Resolve Studio mein 700+ video deliverables, aur 8+ managed business websites banayi hain."
+    "Devicharan bunyadi taur par video post-production, software engineering aur business automation mein kaam karte hain. Unke ahem projects: ExamFlowOS (AP/TG students ke liye free CBT exam platform), DaVinci Resolve ke liye Perfect Pack, Sri Lahari Studios aur Annapurna Foundation digital web ecosystem.",
+    "Unhone ExamFlowOS entrance exam system, DaVinci Resolve Studio mein commercial video editing aur color grading, aur clients ke liye custom automation workflows banayi hain."
   ],
 
   examflowos: {
     explain: [
-      "ExamFlowOS ek 100% muft computer-based test (CBT) practice platform hai jo Devicharan ne banaya hai. Yeh AP aur Telangana entrance exams (ECET, POLYCET, ICET) ke liye 10K+ users aur ~700 active students ki madad kar raha hai.",
+      "ExamFlowOS ek 100% muft computer-based test (CBT) practice platform hai jo Devicharan ne banaya hai. Yeh AP aur Telangana entrance exams (ECET, POLYCET, ICET) ki tayyari ke liye zero paywalls ke sath offline-first kaam karta hai.",
       "Yeh state entrance exams ke liye tayyar kiya gaya muft study operating system hai jismein realistic CBT interface aur active recall engine shamil hain."
     ],
     expand: [
@@ -47,8 +47,8 @@ export const URDU_COMPOSER = {
 
   video: {
     explain: [
-      "Video post-production mein Devicharan ne DaVinci Resolve Studio mein commercial, narrative aur wedding projects ke 700+ deliverables mukammal kiye hain.",
-      "Woh DaVinci Resolve Studio mein color grading (ACES / DaVinci Wide Gamut), motion graphics aur audio restoration ke mahir hain."
+      "Video post-production mein Devicharan DaVinci Resolve 20 Certified Colorist (94% score) hain aur commercial ads, reels, YouTube channels aur motion graphics par kaam karte hain.",
+      "Woh DaVinci Resolve Studio mein color grading (ACES / DaVinci Wide Gamut), motion graphics aur Fairlight audio restoration ke mahir hain."
     ],
     expand: [
       "Unka work pipeline node-based color grading, color space transforms aur Fairlight audio post par mushtamil hai."
@@ -80,7 +80,7 @@ export const URDU_COMPOSER = {
 
   web: {
     explain: [
-      "Web development mein woh React, TypeScript, Next.js aur Tailwind CSS ke zariye 8+ business websites manage karte hain.",
+      "Web development mein woh React, TypeScript, Next.js aur Tailwind CSS ke zariye Sri Lahari Studios aur Annapurna Foundation jaisi live business websites manage karte hain.",
       "Tez loading speed, saf suthri typography aur SEO unki tarjeeh hai."
     ],
     expand: [
@@ -107,8 +107,8 @@ export const URDU_COMPOSER = {
 
   devicharan: {
     explain: [
-      "Geddada Devicharan Visakhapatnam aur Vizianagaram ke digital product builder, video editor (700+ deliverables) aur web developer hain.",
-      "Woh software (ExamFlowOS), video post-production aur web automation systems mein kaam karte hain."
+      "Geddada Devicharan Visakhapatnam (Vizag) / Visakhagram ke independent freelance video editor, motion designer, DaVinci Resolve 20 Certified Colorist (94%) aur digital product builder hain, jo remote clients ke liye kaam karte hain.",
+      "Woh video post-production, software (ExamFlowOS) aur web automation systems mein kaam karte hain."
     ],
     expand: [
       "Woh B.Tech Electrical and Electronics Engineering ke final year student hain aur BHEL Visakhapatnam mein training mukammal ki hai."

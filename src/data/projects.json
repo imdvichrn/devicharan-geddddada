@@ -2,7 +2,7 @@
   {
     "id": "examflow-os",
     "title": "ExamFlowOS",
-    "shortDescription": "Free competitive exam preparation & CBT platform with multi-stream exam database, 10K+ total users, approximately 700 active users, and low-cost Google Drive cloud backup architecture.",
+    "shortDescription": "Free competitive exam preparation & CBT platform with multi-stream exam database and user-owned Google Drive cloud backup architecture.",
     "longDescription": "ExamFlowOS is a dedicated exam preparation and Computer-Based Testing (CBT) platform built to make competitive-exam preparation seamless, structured, and completely free for students. It covers AP & TG ECET, POLYCET, ICET, and other state entrance exams with user-owned Google Drive cloud backups.",
     "category": "software",
     "year": "2025–2026",
@@ -21,8 +21,8 @@
       "offline first"
     ],
     "metrics": {
-      "totalUsers": "10,000+",
-      "activeUsers": "700+",
+      "targetRegions": "Andhra Pradesh & Telangana",
+      "syncArchitecture": "User-Owned Google Drive Sync",
       "costToStudent": "100% Free"
     },
     "links": {
@@ -35,7 +35,7 @@
     "id": "perfect-pack",
     "title": "Perfect Pack for DaVinci Resolve",
     "shortDescription": "Production editing asset toolkit for DaVinci Resolve Studio featuring cinematic presets, motion graphics, audio sweetening tools, and post-production workflows.",
-    "longDescription": "Perfect Pack is an all-in-one editing and post-production toolkit developed for video editors using DaVinci Resolve Studio on macOS and Windows. Built from 700+ deliverables of real-world editing experience.",
+    "longDescription": "Perfect Pack is an all-in-one editing and post-production toolkit currently in development for video editors using DaVinci Resolve Studio on macOS and Windows.",
     "category": "creative-tools",
     "year": "2024–2026",
     "technologies": ["DaVinci Resolve Studio", "Fusion VFX", "Fairlight Audio", "Lua Scripting", "DRFX Bundles"],
@@ -52,7 +52,7 @@
     ],
     "metrics": {
       "targetPlatform": "DaVinci Resolve Studio (macOS & Windows)",
-      "deliverablesGrounded": "700+ Projects"
+      "status": "In Development ($10 USD)"
     },
     "links": {
       "caseStudy": "/works/perfect-pack"
@@ -60,8 +60,8 @@
   },
   {
     "id": "video-editing-showcase",
-    "title": "Video Editing & Post-Production (700+ Deliverables)",
-    "shortDescription": "700+ client video projects delivered in DaVinci Resolve Studio on macOS across short-form reels, product ads, song shoots, and node-based color grading.",
+    "title": "Video Editing & Post-Production (DaVinci Resolve Studio)",
+    "shortDescription": "Commercial and creative video editing delivered in DaVinci Resolve Studio on macOS — raw footage in to finished edits across short-form reels, product ads, song shoots, and node-based color grading.",
     "longDescription": "Professional post-production pipeline built around DaVinci Resolve Studio on macOS: rhythm-driven timeline editing, node-based color grading, Fairlight audio mastering, and Fusion motion titles.",
     "category": "video",
     "year": "2022–2026",
@@ -79,7 +79,7 @@
       "fairlight"
     ],
     "metrics": {
-      "completedDeliverables": "700+",
+      "certification": "DaVinci Resolve 20 Certified Colorist (94%)",
       "hardware": "macOS Apple Silicon Studio Workflow"
     },
     "links": {
@@ -138,9 +138,9 @@
   },
   {
     "id": "managed-websites",
-    "title": "Managed Client Websites (8+ Active Deployments)",
-    "shortDescription": "Full-stack development, ongoing maintenance, UI design, technical SEO, and sitemap infrastructure for 8+ commercial client web properties.",
-    "longDescription": "Active management of production web properties with 99.9% uptime, core web vitals optimization, modern responsive UX, and automated deployment pipelines.",
+    "title": "Managed Client Websites & Stewardship",
+    "shortDescription": "Full-stack development, ongoing maintenance, UI design, technical SEO, and sitemap infrastructure for commercial and community web properties.",
+    "longDescription": "Active management of production web properties with clean responsive UX, core web vitals optimization, and automated deployment pipelines.",
     "category": "web",
     "year": "2024–2026",
     "technologies": ["React", "TypeScript", "Vite", "Tailwind CSS", "Next.js", "Technical SEO", "Cloudflare", "Vercel"],
@@ -153,8 +153,8 @@
       "ui design"
     ],
     "metrics": {
-      "activeWebsites": "8+",
-      "averageUptime": "99.9%"
+      "focus": "Commercial & NGO Digital Stewardship",
+      "stack": "React, Vite, Tailwind CSS & Vercel"
     },
     "links": {
       "showcase": "/web",

@@ -3,15 +3,15 @@
   "handle": "@imdvichrn",
   "headline": "Digital Product Builder · Video Editor · Digital Systems",
   "subtitle": "Digital Product Builder · Video Editor · Digital Systems",
-  "bio": "Designing minimal software systems, finishing commercial post-production video, and managing digital infrastructure from Visakhapatnam & Vizianagaram, Andhra Pradesh, India.",
+  "bio": "Independent freelance video editor, motion designer (DaVinci Resolve 20 Certified — 94%), and digital product builder in Visakhapatnam (Vizag), Visakhagram & remote worldwide.",
   "location": {
-    "city": "Visakhapatnam & Vizianagaram",
+    "city": "Visakhapatnam (Vizag) · Visakhagram",
     "state": "Andhra Pradesh",
     "country": "India"
   },
   "education": {
     "degree": "B.Tech in Electrical & Electronics Engineering (EEE)",
-    "institution": "JNTUK Affiliated Engineering College",
+    "institution": "Andhra University Affiliated Engineering College, Visakhapatnam",
     "foundation": "Systems engineering, signal analysis, mathematical modeling, first-principles logic"
   },
   "links": {
@@ -25,19 +25,19 @@
     {
       "id": "video",
       "title": "Video Editing & Post-Production",
-      "summary": "700+ deliverables finished in DaVinci Resolve Studio on macOS across short-form, ads, song shoots, node-based color grading, and Fairlight audio.",
+      "summary": "DaVinci Resolve Studio on macOS (Certified Resolve 20 — 94%): taking raw footage through narrative cutting, motion design, node-based color grading, and Fairlight audio.",
       "route": "/video"
     },
     {
       "id": "software",
       "title": "Software & Products",
-      "summary": "Offline-first web applications, ExamFlowOS serving 10K+ students, and digital creative tools built with React, TypeScript, and Vite.",
+      "summary": "Offline-first web applications, ExamFlowOS free CBT study platform for AP & TS entrance exams, and digital creative tools built with React, TypeScript, and Vite.",
       "route": "/software"
     },
     {
       "id": "web",
       "title": "Websites & Digital Presence",
-      "summary": "Full-stack development, technical SEO, and ongoing infrastructure management for 8+ commercial client websites.",
+      "summary": "Full-stack development, technical SEO, and ongoing infrastructure management for commercial clients and community organizations.",
       "route": "/web"
     },
     {

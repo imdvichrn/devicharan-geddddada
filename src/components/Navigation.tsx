@@ -1,7 +1,11 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { Moon, Sun, Menu, X } from 'lucide-react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Moon, Sun } from 'lucide-react';
+import { LayoutGroup, motion, useReducedMotion } from 'motion/react';
 import { useTheme } from '@/hooks/useTheme';
+import { springPresets } from '@/lib/motion';
+import { MorphIcon } from '@/components/motion/MorphIcon';
+import { handleViewTransitionLinkClick } from '@/lib/viewTransition';
 
 export function Navigation() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -9,6 +13,8 @@ export function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
   const { theme, toggleTheme } = useTheme();
   const location = useLocation();
+  const navigate = useNavigate();
+  const prefersReducedMotion = useReducedMotion();
   const menuRef = useRef<HTMLDivElement>(null);
 
   // Scroll tracking refs to avoid per-pixel re-renders
@@ -118,6 +124,7 @@ export function Navigation() {
           {/* Brand Anchor: Geddada Devicharan (@imdvichrn) */}
           <Link 
             to="/" 
+            onClick={(e) => handleViewTransitionLinkClick(e, navigate, '/')}
             className="flex items-center gap-2 text-sm font-medium tracking-tight text-foreground hover:opacity-85 transition-opacity focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded px-1 py-1 min-h-[44px]"
             aria-label="Geddada Devicharan home"
           >
@@ -144,26 +151,37 @@ export function Navigation() {
             </span>
           </Link>
 
-          {/* Desktop Navigation with Soft Rounded Bubble Active State */}
-          <nav 
-            aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-1.5 text-xs font-medium"
-          >
-            {navItems.map((item) => (
-              <Link
-                key={item.path}
-                to={item.path}
-                aria-current={item.isActive ? 'page' : undefined}
-                className={`px-3.5 py-1.5 rounded-full transition-all duration-150 active:scale-95 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
-                  item.isActive 
-                    ? 'bg-primary/10 text-primary font-semibold border border-primary/25 shadow-xs' 
-                    : 'text-muted-foreground hover:text-foreground hover:bg-muted/40 border border-transparent'
-                }`}
-              >
-                <span>{item.label}</span>
-              </Link>
-            ))}
-          </nav>
+          {/* Desktop Navigation with Shared-Element Spring Pill */}
+          <LayoutGroup id="desktop-primary-nav">
+            <nav 
+              aria-label="Primary navigation"
+              className="hidden md:flex items-center gap-1.5 text-xs font-medium"
+            >
+              {navItems.map((item) => (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  onClick={(e) => handleViewTransitionLinkClick(e, navigate, item.path)}
+                  aria-current={item.isActive ? 'page' : undefined}
+                  className={`relative px-3.5 py-1.5 rounded-full transition-colors duration-150 active:scale-95 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
+                    item.isActive 
+                      ? 'text-primary font-semibold' 
+                      : 'text-muted-foreground hover:text-foreground hover:bg-muted/40'
+                  }`}
+                >
+                  {item.isActive && (
+                    <motion.span
+                      layoutId="desktop-nav-active-pill"
+                      transition={prefersReducedMotion ? { duration: 0.01 } : springPresets.snappy}
+                      className="absolute inset-0 rounded-full bg-primary/10 border border-primary/25 shadow-xs -z-10"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className="relative z-10">{item.label}</span>
+                </Link>
+              ))}
+            </nav>
+          </LayoutGroup>
 
           {/* Right Action: Interactive Theme toggle + Mobile Menu Button */}
           <div className="flex items-center gap-2">
@@ -180,7 +198,7 @@ export function Navigation() {
               )}
             </button>
 
-            {/* Mobile hamburger button with accessible 44px target */}
+            {/* Mobile hamburger button with accessible 44px target & SVG morph */}
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -189,11 +207,7 @@ export function Navigation() {
               aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
               className="md:hidden min-h-[44px] min-w-[44px] h-11 w-11 rounded-xl depth-surface depth-interactive text-muted-foreground hover:text-foreground flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
-              {isMobileMenuOpen ? (
-                <X size={20} aria-hidden="true" />
-              ) : (
-                <Menu size={20} aria-hidden="true" />
-              )}
+              <MorphIcon variant="menu-close" active={isMobileMenuOpen} size={20} />
             </button>
           </div>
 
@@ -258,7 +272,7 @@ export function Navigation() {
                 aria-label="Close navigation menu"
                 className="min-h-[44px] min-w-[44px] h-11 w-11 rounded-xl border border-border/50 bg-card/50 text-muted-foreground hover:text-foreground flex items-center justify-center"
               >
-                <X size={20} aria-hidden="true" />
+                <MorphIcon variant="menu-close" active={true} size={20} />
               </button>
             </div>
           </div>
@@ -272,7 +286,9 @@ export function Navigation() {
               <Link
                 key={item.path}
                 to={item.path}
-                onClick={() => setIsMobileMenuOpen(false)}
+                onClick={(e) =>
+                  handleViewTransitionLinkClick(e, navigate, item.path, () => setIsMobileMenuOpen(false))
+                }
                 className={`flex items-center justify-between px-4 py-3.5 rounded-xl transition-all duration-150 min-h-[50px] ${
                   item.isActive 
                     ? 'bg-primary/10 text-primary font-semibold border border-primary/25 shadow-xs' 

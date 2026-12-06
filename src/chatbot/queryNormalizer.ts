@@ -100,8 +100,8 @@ export const REFERENT_PATTERNS = {
   tellMeMore: /(tell me more|more details|elaborate|details|go deeper|explain more)/i,
   technologies: /(what (tech|technology|stack|tools)|technology|tech stack|tools used|what did you use|how was it built|how is it built|built with)/i,
   metrics: /(how many (users|projects|deliverables|clients|students)|metrics|numbers|stats|how many people)/i,
-  links: /(show me the link|link|website|where can i see it|url|github|repo)/i,
-  thatProject: /(that project|this project|it|that|this tool|the app)/i,
+  links: /\b(show me the link|link|website|where can i see it|url|github|repo)\b/i,
+  thatProject: /\b(that project|this project|it|that|this tool|the app)\b/i,
 };
 
 export interface NormalizedQuery {

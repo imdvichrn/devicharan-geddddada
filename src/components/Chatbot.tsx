@@ -10,7 +10,7 @@ import { useToast } from '@/hooks/use-toast';
 import { streamChatMessage, sendChatMessage, getUserNameFromStorage, saveUserNameToStorage, parseUserNameFromMessage } from '@/services/chatService';
 import { defaultEngine } from '@/echoless/engine';
 import { runNaturalnessPipeline } from '@/echoless/naturalness';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 
 interface ActionButton {
   label: string;
@@ -82,6 +82,18 @@ export const Chatbot = forwardRef<{ toggleChat: () => void }, {}>((props, ref) =
   const streamIntervalRef = useRef<any>(null);
   const { toast } = useToast();
   const navigate = useNavigate();
+  const shouldReduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen]);
 
   // Quick Actions Configuration
   const quickActions: QuickAction[] = [
@@ -89,7 +101,7 @@ export const Chatbot = forwardRef<{ toggleChat: () => void }, {}>((props, ref) =
       id: 'examflow-os',
       label: 'ExamFlowOS',
       icon: <img src="/examflow-logo.jpg" alt="ExamFlowOS logo" className="w-4 h-4 rounded-xs object-cover" loading="lazy" decoding="async" />,
-      description: '10K+ users CBT testing platform (100% Free)',
+      description: 'Free AP & TG CBT platform with Google Drive Sync',
       action: () => {
         window.open('https://examflowos.in', '_blank', 'noopener,noreferrer');
       }
@@ -98,9 +110,9 @@ export const Chatbot = forwardRef<{ toggleChat: () => void }, {}>((props, ref) =
       id: 'explore-work',
       label: 'Explore Work',
       icon: <Film size={16} className="text-primary" />,
-      description: 'Software, 700+ video projects, web ecosystems',
+      description: 'Software, DaVinci Resolve video work & web systems',
       action: () => {
-        navigate('/work');
+        navigate('/works');
         setIsOpen(false);
       }
     },
@@ -435,7 +447,7 @@ export const Chatbot = forwardRef<{ toggleChat: () => void }, {}>((props, ref) =
       case 'scroll-projects':
       case 'view-portfolio':
       case 'projects':
-        navigate('/work');
+        navigate('/works');
         setIsOpen(false);
         break;
       case 'cv':
@@ -493,9 +505,9 @@ export const Chatbot = forwardRef<{ toggleChat: () => void }, {}>((props, ref) =
           } else if (projectLink.includes('examflow')) {
             navigate('/software');
           } else if (projectLink.includes('perfect-pack')) {
-            navigate('/perfect-pack');
+            navigate('/works/perfect-pack');
           } else {
-            navigate('/work');
+            navigate('/works');
           }
           setIsOpen(false);
         }
@@ -511,7 +523,8 @@ export const Chatbot = forwardRef<{ toggleChat: () => void }, {}>((props, ref) =
     'x.com': 'X (Twitter)',
     'github.com': 'GitHub',
     'wa.me': 'WhatsApp',
-    'examflowos.vercel.app': 'ExamFlow OS — Live Demo',
+    'examflowos.in': 'ExamFlowOS — Live Demo',
+    'examflowos.vercel.app': 'ExamFlowOS — Live Demo',
     'youtube.com': 'YouTube',
     'youtu.be': 'YouTube',
   };
@@ -615,7 +628,7 @@ export const Chatbot = forwardRef<{ toggleChat: () => void }, {}>((props, ref) =
     <>
       {/* Echo Less Toggle Button - Always-floating Siri Orb */}
       <motion.div
-        className="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 md:bottom-8 md:right-8 z-[9999] pointer-events-auto"
+        className="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 md:bottom-8 md:right-8 z-[35] pointer-events-auto"
         style={{
           bottom: 'max(1.25rem, env(safe-area-inset-bottom) + 0.5rem)',
           right: 'max(1.25rem, env(safe-area-inset-right) + 0.5rem)',
@@ -650,7 +663,7 @@ export const Chatbot = forwardRef<{ toggleChat: () => void }, {}>((props, ref) =
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.85, y: 16 }}
             transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-            className="fixed left-3 right-3 sm:left-auto sm:right-6 sm:w-96 max-w-[calc(100vw-1.5rem)] h-[min(520px,calc(100dvh-5.5rem))] z-[9998] flex flex-col"
+            className="fixed left-3 right-3 sm:left-auto sm:right-6 sm:w-96 max-w-[calc(100vw-1.5rem)] h-[min(520px,calc(100dvh-5.5rem))] z-[45] flex flex-col"
             style={{
               bottom: 'max(4.5rem, calc(env(safe-area-inset-bottom) + 4.25rem))',
             }}
@@ -814,20 +827,20 @@ export const Chatbot = forwardRef<{ toggleChat: () => void }, {}>((props, ref) =
                       <div className="w-4 h-4 rounded-full overflow-hidden flex items-center justify-center">
                         <SiriOrb className="w-full h-full" />
                       </div>
-                      <div className="flex items-center gap-1">
+                      <div className="flex items-center gap-1" aria-label="Echoless is thinking">
                         <motion.span
-                          animate={{ opacity: [0.35, 1, 0.35] }}
-                          transition={{ duration: 1.2, repeat: Infinity, delay: 0 }}
+                          animate={shouldReduceMotion ? { opacity: 0.7 } : { opacity: [0.35, 1, 0.35] }}
+                          transition={shouldReduceMotion ? { duration: 0 } : { duration: 1.2, repeat: Infinity, delay: 0 }}
                           className="w-1.5 h-1.5 rounded-full bg-primary/80"
                         />
                         <motion.span
-                          animate={{ opacity: [0.35, 1, 0.35] }}
-                          transition={{ duration: 1.2, repeat: Infinity, delay: 0.2 }}
+                          animate={shouldReduceMotion ? { opacity: 0.7 } : { opacity: [0.35, 1, 0.35] }}
+                          transition={shouldReduceMotion ? { duration: 0 } : { duration: 1.2, repeat: Infinity, delay: 0.2 }}
                           className="w-1.5 h-1.5 rounded-full bg-primary/80"
                         />
                         <motion.span
-                          animate={{ opacity: [0.35, 1, 0.35] }}
-                          transition={{ duration: 1.2, repeat: Infinity, delay: 0.4 }}
+                          animate={shouldReduceMotion ? { opacity: 0.7 } : { opacity: [0.35, 1, 0.35] }}
+                          transition={shouldReduceMotion ? { duration: 0 } : { duration: 1.2, repeat: Infinity, delay: 0.4 }}
                           className="w-1.5 h-1.5 rounded-full bg-primary/80"
                         />
                       </div>

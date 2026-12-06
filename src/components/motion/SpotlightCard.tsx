@@ -1,5 +1,6 @@
 import React, { useRef, useState, useCallback } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'motion/react';
+import { springPresets } from '@/lib/motion';
 
 export interface SpotlightCardProps {
   children: React.ReactNode;
@@ -26,7 +27,6 @@ export function SpotlightCard({
   spotlightColor = 'hsl(var(--primary) / 0.10)',
   enableTilt = true,
   maxTiltAngle = 2.5,
-  as: Component = 'div',
 }: SpotlightCardProps) {
   const cardRef = useRef<HTMLDivElement | null>(null);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
@@ -48,7 +48,6 @@ export function SpotlightCard({
     if (enableTilt && !prefersReducedMotion) {
       const centerX = rect.width / 2;
       const centerY = rect.height / 2;
-      // Calculate tilt angles (rotateX is derived from Y delta, rotateY from X delta)
       const rotateX = ((y - centerY) / centerY) * -maxTiltAngle;
       const rotateY = ((x - centerX) / centerX) * maxTiltAngle;
 
@@ -83,12 +82,7 @@ export function SpotlightCard({
             }
           : {}
       }
-      transition={{
-        type: 'spring',
-        stiffness: 350,
-        damping: 30,
-        mass: 0.5,
-      }}
+      transition={springPresets.snappy}
       className={`group relative overflow-hidden rounded-2xl border border-border/60 bg-card/50 backdrop-blur-md transition-colors duration-300 ${className}`}
       style={{
         transformStyle: 'preserve-3d',

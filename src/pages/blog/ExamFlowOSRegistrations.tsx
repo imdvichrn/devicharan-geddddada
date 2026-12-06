@@ -1,23 +1,19 @@
 import { Link } from 'react-router-dom';
 import { SEOHead } from '@/components/SEOHead';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'motion/react';
 import { WindowChrome } from '@/components/WindowChrome';
 import { PageShell } from '@/components/PageShell';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 import {
   ArrowLeft,
-  Calendar,
-  User,
   ExternalLink,
-  BookOpen,
 } from 'lucide-react';
 import { TableOfContents } from '@/components/TableOfContents';
 
 const CANONICAL = 'https://geddadadevicharan.vercel.app/writing/examflowos-10000-registrations';
 const PUBLISHED = '2026';
-const TITLE = '10,000 Registrations: The Journey Behind ExamFlowOS | Devicharan Geddada';
-const DESCRIPTION = 'From an idea in November 2025 to 10,000+ registrations and 700+ monthly active users. Devicharan Geddada shares the story, challenges, and Pinky Promise behind ExamFlowOS.';
+const TITLE = 'The Story Behind ExamFlowOS & Long-Term Trust | Devicharan Geddada';
+const DESCRIPTION = 'From an outline in late 2025 to a free, browser-first CBT platform with client-owned Google Drive sync and a clear long-term promise to students.';
 
 const articleSchema = {
   '@context': 'https://schema.org',
@@ -46,8 +42,8 @@ const articleSchema = {
     name: 'ExamFlowOS',
   },
   keywords: [
-    'ExamFlowOS',
-    '10,000 registrations',
+    'ExamFlowOS story',
+    'ExamFlowOS build log',
     'imdvichrn',
     'Devicharan Geddada',
     'student preparation CBT',
@@ -57,32 +53,9 @@ const articleSchema = {
   ],
 };
 
-const breadcrumbSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    {
-      '@type': 'ListItem',
-      position: 1,
-      name: 'Home',
-      item: 'https://geddadadevicharan.vercel.app/',
-    },
-    {
-      '@type': 'ListItem',
-      position: 2,
-      name: 'Writing',
-      item: 'https://geddadadevicharan.vercel.app/writing',
-    },
-    {
-      '@type': 'ListItem',
-      position: 3,
-      name: '10,000 Registrations Milestone',
-      item: CANONICAL,
-    },
-  ],
-};
-
 export default function ExamFlowOSRegistrations() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <PageShell maxWidth="default">
       <SEOHead
@@ -90,13 +63,13 @@ export default function ExamFlowOSRegistrations() {
         description={DESCRIPTION}
         path="/writing/examflowos-10000-registrations"
         ogType="article"
-        ogImage="https://geddadadevicharan.vercel.app/og/og-examflowos.png"
+        ogImage="https://geddadadevicharan.vercel.app/og/og-writing-examflowos-story.png"
         breadcrumbs={[
           { name: 'Home', url: 'https://geddadadevicharan.vercel.app/' },
           { name: 'Writing', url: 'https://geddadadevicharan.vercel.app/writing' },
-          { name: '10,000 Registrations Milestone', url: CANONICAL }
+          { name: 'The Story Behind ExamFlowOS', url: CANONICAL }
         ]}
-        structuredData={[articleSchema, breadcrumbSchema]}
+        structuredData={articleSchema}
       />
 
       <div className="w-full">
@@ -112,7 +85,7 @@ export default function ExamFlowOSRegistrations() {
             </li>
             <li aria-hidden>/</li>
             <li className="text-foreground truncate max-w-[200px] sm:max-w-none">
-              10,000 Registrations
+              Story Behind ExamFlowOS
             </li>
           </ol>
         </nav>
@@ -130,20 +103,14 @@ export default function ExamFlowOSRegistrations() {
         <div className="relative flex justify-center 2xl:justify-between items-start gap-10">
           {/* Article window */}
           <motion.article
-            initial={{ opacity: 0, y: 16 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.4 }}
             className="glass-panel border border-glass-border rounded-2xl overflow-hidden flex-1 max-w-full 2xl:max-w-[880px]"
           >
-          <div className="flex items-center justify-between px-4 py-3 border-b border-glass-border bg-background/40">
-            <WindowChrome />
-            <span className="text-xs text-muted-foreground font-mono">
-              milestone-10000-registrations.md
-            </span>
-            <div className="w-12" />
-          </div>
+          <WindowChrome title="milestone-10000-registrations.md" />
 
-          <div className="p-6 sm:p-10 md:p-12 space-y-10">
+          <div className="p-5 sm:p-10 md:p-12 space-y-10">
             
             {/* Hero Section */}
             <header className="border-b border-border/40 pb-8 space-y-6">
@@ -165,14 +132,16 @@ export default function ExamFlowOSRegistrations() {
                     width={80}
                     height={80}
                     className="w-full h-full object-cover"
+                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 <div className="space-y-1">
                   <span className="text-xs font-mono uppercase tracking-wider text-primary font-semibold">
-                    10,000 Registrations
+                    ExamFlowOS Build Story
                   </span>
                   <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-tight text-foreground font-sans">
-                    10,000 Registrations: The Story Behind ExamFlowOS and a Promise to Keep
+                    The Story Behind ExamFlowOS and a Promise to Keep
                   </h1>
                   <p className="text-sm sm:text-base text-muted-foreground font-sans">
                     Devicharan Geddada · 2026
@@ -182,15 +151,15 @@ export default function ExamFlowOSRegistrations() {
             </header>
 
             {/* Content Body: Source Serif 4 styling */}
-            <div className="font-editorial text-[17px] sm:text-[19px] leading-[1.75] text-foreground/90 space-y-8 tracking-[0.01em] max-w-prose">
+            <div className="font-editorial text-[15.5px] sm:text-[18px] leading-[1.7] sm:leading-[1.75] text-foreground/90 space-y-7 sm:space-y-8 tracking-[0.01em] max-w-prose">
               
               {/* Opening */}
-              <p className="text-lg sm:text-xl text-foreground leading-relaxed italic border-l-2 border-primary/60 pl-4 py-1">
-                There is a unique kind of quiet that happens late at night when you are looking at a system dashboard. The cursor blinks, the server logs scroll by, and suddenly you notice a counter has quietly ticked past 10,000.
+              <p className="text-base sm:text-xl text-foreground leading-relaxed italic border-l-2 border-primary/60 pl-4 py-1">
+                There is a unique kind of quiet that happens late at night when you are looking at a production build. The cursor blinks, the first student feedback messages arrive, and you realize something built from a notebook sketch is actually helping learners prepare.
               </p>
 
               <p>
-                For an independent developer, that number is more than a database row. It is a moment of deep reflection.
+                For an independent developer, that quiet moment of real utility is far more meaningful than vanity numbers. It is a moment of deep reflection.
               </p>
 
               {/* Origin Story */}
@@ -218,42 +187,34 @@ export default function ExamFlowOSRegistrations() {
                 In 2026, I launched ExamFlowOS publicly using the <strong>.in domain</strong> (<a href="https://examflowos.in" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline inline-flex items-center gap-0.5 font-sans text-[16px] font-medium">examflowos.in <ExternalLink size={12} /></a>).
               </p>
 
-              {/* 10,000 Registrations */}
+              {/* Public Launch & Student Adoption */}
               <h2 className="text-xl sm:text-2xl font-bold font-sans text-foreground tracking-tight pt-4">
-                10,000+ Registrations
+                Going Public &amp; Earning Student Trust
               </h2>
 
               <p>
-                Now, looking back from this milestone, ExamFlowOS has reached <strong>10,000+ registrations</strong>.
+                When ExamFlowOS opened publicly without paywalls or cluttered ad slots, students across Andhra Pradesh and Telangana began adopting it as part of their daily exam preparation.
               </p>
 
               <p>
-                To some, in the world of high-growth startups, 10,000 accounts might sound like a modest starting point.
+                For an independent creator, seeing strangers choose a tool you designed in your spare time over heavyweight coaching portals is humbling. Each session represents someone trusting your software with their study hours.
               </p>
 
-              <p>
-                But to me, as an independent creator, that number is massive. These are people who decided that something I built was worth their time.
-              </p>
-
-              {/* 700+ Monthly Active Users */}
+              {/* Returning Learners */}
               <h2 className="text-xl sm:text-2xl font-bold font-sans text-foreground tracking-tight pt-4">
-                700+ Monthly Active Users
+                What Returning Learners Taught Me
               </h2>
 
               <p>
-                And registrations only tell part of the story.
+                Initial visits only tell part of the story.
               </p>
 
               <p>
-                The quieter number that means just as much to me is <strong>700+ monthly active users</strong>.
+                What matters far more is students returning session after session to work through previous year papers, run timed CBT attempts, cross-check answers, and review conceptual gaps before exam day.
               </p>
 
               <p>
-                These users aren't simply creating accounts and disappearing. They return to ExamFlowOS to download examination papers, attempt CBTs, cross-check answers, review their preparation, and find mistakes they can improve before the real examination.
-              </p>
-
-              <p>
-                Knowing that hundreds of students return to something I built as part of their preparation is both a huge privilege and a deep responsibility.
+                Knowing that students return to something I built as part of their serious preparation is both a privilege and an engineering responsibility.
               </p>
 
               {/* Scaling/Infrastructure Reality */}
@@ -351,7 +312,7 @@ export default function ExamFlowOSRegistrations() {
               </p>
 
               <p>
-                Today, more than 10,000 registrations later, and with 700+ monthly active users, the perspective is very different.
+                Today, seeing real AP and TG aspirants rely on a calm, zero-cost platform with client-owned Google Drive backup makes the long-term direction crystal clear.
               </p>
 
               <p>
