@@ -11,7 +11,7 @@ export const DEVICHARAN_IDENTITY = {
   preferredName: "Devicharan",
   onlineHandle: "@imdvichrn",
   currentRole: "Independent Freelance Video Editor · Motion Designer · Digital Product Builder",
-  location: "Visakhapatnam (Vizag) · Visakhagram, Andhra Pradesh, India · Remote Worldwide",
+  location: "Visakhapatnam (Vizag), Andhra Pradesh, India · Remote Worldwide",
   summary: "A multidisciplinary builder blending full-stack software engineering, business automation, and certified DaVinci Resolve 20 video post-production.",
 } as const;
 

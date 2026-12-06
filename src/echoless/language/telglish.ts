@@ -107,7 +107,7 @@ export const TELGLISH_COMPOSER = {
 
   devicharan: {
     explain: [
-      "Geddada Devicharan Visakhapatnam (Vizag) & Visakhagram based freelance video editor (DaVinci Resolve 20 Certified — 94%), motion designer, and digital product builder.",
+      "Geddada Devicharan Visakhapatnam (Vizag) based freelance video editor (DaVinci Resolve 20 Certified — 94%), motion designer, and digital product builder.",
       "Athani core domains: software engineering (ExamFlowOS), video post-production in DaVinci Resolve Studio, and web automation systems."
     ],
     expand: [

@@ -107,7 +107,7 @@ export const URDU_COMPOSER = {
 
   devicharan: {
     explain: [
-      "Geddada Devicharan Visakhapatnam (Vizag) / Visakhagram ke independent freelance video editor, motion designer, DaVinci Resolve 20 Certified Colorist (94%) aur digital product builder hain, jo remote clients ke liye kaam karte hain.",
+      "Geddada Devicharan Visakhapatnam (Vizag) ke independent freelance video editor, motion designer, DaVinci Resolve 20 Certified Colorist (94%) aur digital product builder hain, jo remote clients ke liye kaam karte hain.",
       "Woh video post-production, software (ExamFlowOS) aur web automation systems mein kaam karte hain."
     ],
     expand: [

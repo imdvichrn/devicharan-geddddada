@@ -132,7 +132,7 @@ export const ENGLISH_COMPOSER = {
 
   devicharan: {
     explain: [
-      "Geddada Devicharan is an independent freelance video editor, motion designer, DaVinci Resolve 20 Certified Colorist (94%), and digital product builder based in Visakhapatnam (Vizag) · Visakhagram, serving clients remotely worldwide. He operates across video post-production in DaVinci Resolve Studio, software development (ExamFlowOS), and business systems automation, while completing his final year of B.Tech in Electrical & Electronics Engineering.",
+      "Geddada Devicharan is an independent freelance video editor, motion designer, DaVinci Resolve 20 Certified Colorist (94%), and digital product builder based in Visakhapatnam (Vizag), serving clients remotely worldwide. He operates across video post-production in DaVinci Resolve Studio, software development (ExamFlowOS), and business systems automation, while completing his final year of B.Tech in Electrical & Electronics Engineering.",
       "Devicharan is an engineer and digital creator from Visakhapatnam (Vizag), Andhra Pradesh. He edits commercial video in DaVinci Resolve Studio, builds software products like ExamFlowOS, and manages web infrastructure for regional organizations like Sri Lahari Studios and Annapurna Foundation."
     ],
     expand: [

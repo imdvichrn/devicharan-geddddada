@@ -371,7 +371,7 @@ export function VideoEditingPostProduction() {
                 Need Professional Post-Production?
               </h3>
               <p className="text-sm sm:text-base text-muted-foreground max-w-xl">
-                Available locally in Visakhapatnam (Vizag / Visakhagram) and remotely worldwide for commercial post-production, short-form editing, and colour grading.
+                Available locally in Visakhapatnam (Vizag / Vizianagaram) and remotely worldwide for commercial post-production, short-form editing, and colour grading.
               </p>
             </div>
 

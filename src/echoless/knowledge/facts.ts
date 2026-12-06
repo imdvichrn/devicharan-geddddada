@@ -60,7 +60,7 @@ export const VERIFIED_FACTS: TypedFact[] = [
     id: 'dc_location',
     entityId: 'devicharan',
     attribute: 'location',
-    value: 'Visakhapatnam (Vizag) · Visakhagram, Andhra Pradesh, India (Remote Worldwide)',
+    value: 'Visakhapatnam (Vizag), Andhra Pradesh, India (Remote Worldwide)',
     verified: true,
     category: 'identity',
     description: 'Primary geographic location',

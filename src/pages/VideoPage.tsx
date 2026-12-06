@@ -52,7 +52,7 @@ export function VideoPage() {
             Raw Footage In, Finished Edit Out
           </h1>
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-            Independent freelance post-production and motion design operating in <strong className="text-foreground font-medium">DaVinci Resolve Studio</strong> on macOS. Taking raw client footage from Visakhapatnam (Vizag), Visakhagram, and remote teams worldwide through story assembly, node-based color transforms, motion graphics, and Fairlight broadcast audio mastering.
+            Independent freelance post-production and motion design operating in <strong className="text-foreground font-medium">DaVinci Resolve Studio</strong> on macOS. Taking raw client footage from Visakhapatnam (Vizag), Vizianagaram, and remote teams worldwide through story assembly, node-based color transforms, motion graphics, and Fairlight broadcast audio mastering.
           </p>
         </header>
 
@@ -173,7 +173,7 @@ export function VideoPage() {
                   Commissionable Post-Production Services
                 </h3>
                 <p className="text-xs text-muted-foreground">
-                  Dedicated editing disciplines for Visakhapatnam (Vizag), Visakhagram &amp; remote creator teams worldwide.
+                  Dedicated editing disciplines for Visakhapatnam (Vizag), Vizianagaram &amp; remote creator teams worldwide.
                 </p>
               </div>
               <Link

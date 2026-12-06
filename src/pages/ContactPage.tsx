@@ -35,7 +35,7 @@ export function ContactPage() {
     <PageShell maxWidth="wide">
       <SEOHead
         title="Contact & Direct Communication — Geddada Devicharan"
-        description="Get in touch with Geddada Devicharan in Visakhapatnam (Vizag) / Visakhagram or remotely worldwide for video editing, software products, or web systems."
+        description="Get in touch with Geddada Devicharan in Visakhapatnam (Vizag) / Vizianagaram or remotely worldwide for video editing, software products, or web systems."
         path="/contact"
         ogImage="https://geddadadevicharan.vercel.app/og/og-contact.png"
         breadcrumbs={[
@@ -233,7 +233,7 @@ export function ContactPage() {
             <div className="p-5 sm:p-6 rounded-2xl border border-border/50 bg-muted/30 space-y-2.5 text-xs sm:text-sm text-muted-foreground">
               <div className="flex items-center gap-2.5">
                 <MapPin size={15} className="text-primary shrink-0" />
-                <span>Visakhapatnam (Vizag) · Visakhagram, AP — plus Remote Worldwide (IST / UTC+5:30)</span>
+                <span>Visakhapatnam (Vizag) · Vizianagaram, AP — plus Remote Worldwide (IST / UTC+5:30)</span>
               </div>
               <div className="flex items-center gap-2.5">
                 <Clock size={15} className="text-primary shrink-0" />

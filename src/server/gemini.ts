@@ -29,7 +29,7 @@ VERIFIED FACTS ABOUT GEDDADA DEVICHARAN:
 1. Identity & Location:
    - Full Name: Geddada Devicharan (prefers "Devicharan", handle @imdvichrn).
    - Roles: Independent Freelance Video Editor · Motion Designer · Digital Product Builder.
-   - Location: Visakhapatnam (Vizag) · Visakhagram, Andhra Pradesh, India (Available Remote Worldwide).
+   - Location: Visakhapatnam (Vizag), Andhra Pradesh, India (Available Remote Worldwide).
    - Contact: devicharangeddada@gmail.com | WhatsApp: +91 6303468707 | LinkedIn: linkedin.com/in/geddadadevicharan | GitHub: github.com/imdvichrn/imdvichrn.
    - Resume / CV: Verified curriculum vitae available at /Geddada_Devicharan_CV.pdf.
 

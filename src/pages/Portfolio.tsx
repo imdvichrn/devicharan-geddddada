@@ -211,7 +211,7 @@ const workflowFaqItems = [
     id: 'booking-scope',
     question: 'Do you take both local Vizag projects and remote clients?',
     answer:
-      'Yes. In-person shoots, studio collaborations, and business web setups run across Visakhapatnam (Vizag), Visakhagram, and Kothavalasa, while remote post-production and software builds operate worldwide.',
+      'Yes. In-person shoots, studio collaborations, and business web setups run across Visakhapatnam (Vizag) and Kothavalasa, while remote post-production and software builds operate worldwide.',
   },
 ];
 
@@ -245,7 +245,7 @@ export function Portfolio() {
     <div className="relative min-h-screen text-foreground selection:bg-primary/20 selection:text-primary">
       <SEOHead
         title="Geddada Devicharan — Digital Product Builder, Video Editor & Creator"
-        description="Digital Product Builder, Certified DaVinci Resolve 20 Video Editor & Post-Production Specialist serving Visakhapatnam (Vizag), Visakhagram & remote clients worldwide."
+        description="Digital Product Builder, Certified DaVinci Resolve 20 Video Editor & Post-Production Specialist serving Visakhapatnam (Vizag) & remote clients worldwide."
         path="/"
         breadcrumbs={[
           { name: 'Home', url: 'https://geddadadevicharan.vercel.app/' },
@@ -300,7 +300,7 @@ export function Portfolio() {
 
           {/* 2. Short Value Statement + Primary & Secondary CTAs */}
           <p className="hero-step-5 mt-3 sm:mt-4 text-xs sm:text-sm md:text-base text-muted-foreground max-w-xl md:max-w-2xl mx-0 md:mx-auto leading-relaxed font-normal px-0 md:px-2 text-left md:text-center">
-            Independent freelance video editor &amp; motion designer (DaVinci Resolve 20 Certified — 94%), builder of ExamFlowOS, and web systems developer — based in Visakhapatnam (Vizag) · Visakhagram, serving remote clients worldwide.
+            Independent freelance video editor &amp; motion designer (DaVinci Resolve 20 Certified — 94%), builder of ExamFlowOS, and web systems developer — based in Visakhapatnam (Vizag), serving remote clients worldwide.
           </p>
 
           <div className="hero-step-6 mt-6 sm:mt-7 flex flex-col sm:flex-row items-stretch sm:items-center justify-start md:justify-center gap-3 w-full sm:w-auto max-w-md md:max-w-none mx-0 md:mx-auto">
@@ -356,7 +356,7 @@ export function Portfolio() {
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-mono text-muted-foreground">
                   <span className="inline-flex items-center gap-1.5 text-foreground font-medium">
                     <MapPin size={12} className="text-primary shrink-0" />
-                    <span>Visakhapatnam (Vizag) · Visakhagram</span>
+                    <span>Visakhapatnam (Vizag)</span>
                   </span>
                   <span aria-hidden="true">·</span>
                   <span>Remote Worldwide</span>
@@ -924,7 +924,7 @@ export function Portfolio() {
                   {selectedArticle.title}
                 </h1>
                 <p className="text-xs text-muted-foreground">
-                  By Geddada Devicharan (@imdvichrn) · Visakhapatnam (Vizag) · Visakhagram
+                  By Geddada Devicharan (@imdvichrn) · Visakhapatnam (Vizag)
                 </p>
               </div>
 
@@ -1039,7 +1039,7 @@ export function Portfolio() {
                 </div>
                 <div>
                   <span className="text-foreground block font-semibold">Base</span>
-                  Visakhapatnam (Vizag) · Visakhagram, AP
+                  Visakhapatnam (Vizag), AP
                 </div>
               </div>
             </ScrollReveal>
@@ -1081,7 +1081,7 @@ export function Portfolio() {
       </section>
 
       {/* =========================================================================
-          8. LOCAL PRESENCE (VISAKHAGRAM, VIZAG, VISAKHAPATNAM) & REMOTE WORKFLOW
+          8. LOCAL PRESENCE (VIZAG, VISAKHAPATNAM, VIZIANAGARAM) & REMOTE WORKFLOW
           ========================================================================= */}
       <section
         id="local-workflow"
@@ -1104,10 +1104,10 @@ export function Portfolio() {
                   <span>Regional &amp; Remote Coverage</span>
                 </div>
                 <h2 className="font-display text-3xl sm:text-4xl font-normal text-foreground">
-                  Visakhapatnam (Vizag) &amp; Visakhagram — plus remote worldwide.
+                  Visakhapatnam (Vizag) &amp; Vizianagaram — plus remote worldwide.
                 </h2>
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  Available for on-location studio collaborations and local business digital systems across <strong className="text-foreground font-medium">Visakhapatnam (Vizag)</strong>, <strong className="text-foreground font-medium">Visakhagram</strong>, <strong className="text-foreground font-medium">Vizianagaram</strong>, and Kothavalasa, while running structured remote post-production for creators and agencies worldwide.
+                  Available for on-location studio collaborations and local business digital systems across <strong className="text-foreground font-medium">Visakhapatnam (Vizag)</strong>, <strong className="text-foreground font-medium">Vizianagaram</strong>, and Kothavalasa, while running structured remote post-production for creators and agencies worldwide.
                 </p>
 
                 {/* Compact Expandable Workflow Scope Accordion with MorphIcon plus-minus */}
@@ -1155,7 +1155,7 @@ export function Portfolio() {
                     <span>Local In-Person &amp; Coastal AP</span>
                   </div>
                   <p className="text-xs text-muted-foreground leading-relaxed">
-                    Direct hard-drive footage handoff, local brand film edits, regional SEO, and business system deployment across Visakhapatnam (Vizag), Visakhagram, and coastal Andhra Pradesh.
+                    Direct hard-drive footage handoff, local brand film edits, regional SEO, and business system deployment across Visakhapatnam (Vizag), Vizianagaram, and coastal Andhra Pradesh.
                   </p>
                 </div>
 
@@ -1264,7 +1264,7 @@ export function Portfolio() {
               Digital Product Builder · Video Editor · Digital Systems
             </p>
             <p className="text-[11px] sm:text-xs font-mono text-muted-foreground/60 pt-0.5">
-              Visakhapatnam (Vizag) · Visakhagram · Remote Worldwide · © {new Date().getFullYear()}
+              Visakhapatnam (Vizag) · Remote Worldwide · © {new Date().getFullYear()}
             </p>
           </div>
 

@@ -40,7 +40,7 @@ export function AboutPage() {
             <span aria-hidden="true">·</span>
             <span className="flex items-center gap-1">
               <MapPin size={12} className="text-primary" />
-              Visakhapatnam (Vizag) · Visakhagram · Remote Worldwide
+              Visakhapatnam (Vizag) · Vizianagaram · Remote Worldwide
             </span>
           </div>
 

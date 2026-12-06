@@ -24,7 +24,7 @@ export const generatePersonSchema = () => ({
   "image": `${BASE_URL}/profile-avatar.png`,
   "jobTitle": "Digital Product Builder · Video Editor · Digital Systems",
   "description":
-    "Geddada Devicharan — Independent Freelance Video Editor, Motion Designer (DaVinci Resolve 20 Certified Colorist — 94%) & Digital Product Builder based in Visakhapatnam (Vizag) and Visakhagram, AP, India, serving clients remotely worldwide.",
+    "Geddada Devicharan — Independent Freelance Video Editor, Motion Designer (DaVinci Resolve 20 Certified Colorist — 94%) & Digital Product Builder based in Visakhapatnam (Vizag) and Vizianagaram, AP, India, serving clients remotely worldwide.",
   "homeLocation": {
     "@type": "City",
     "name": "Visakhapatnam",
@@ -36,7 +36,7 @@ export const generatePersonSchema = () => ({
   },
   "workLocation": [
     { "@type": "City", "name": "Visakhapatnam", "alternateName": "Vizag" },
-    { "@type": "Place", "name": "Visakhagram" },
+    { "@type": "AdministrativeArea", "name": "Vizianagaram" },
     { "@type": "Place", "name": "Remote Worldwide" }
   ],
   "alumniOf": [
@@ -175,13 +175,12 @@ export const generateServiceSchema = () => ({
   "provider": { "@id": `${BASE_URL}/#person` },
   "areaServed": [
     { "@type": "City", "name": "Visakhapatnam", "alternateName": "Vizag" },
-    { "@type": "Place", "name": "Visakhagram" },
     { "@type": "AdministrativeArea", "name": "Vizianagaram" },
     { "@type": "State", "name": "Andhra Pradesh" },
     { "@type": "Place", "name": "Remote Worldwide" }
   ],
   "description":
-    "DaVinci Resolve Studio post-production (DaVinci Resolve 20 Certified Colorist — 94% score), commercial editing, colour grading, Fusion motion graphics, Fairlight audio mastering, and clean web/automation engineering across Visakhapatnam (Vizag), Visakhagram, and remote teams worldwide."
+    "DaVinci Resolve Studio post-production (DaVinci Resolve 20 Certified Colorist — 94% score), commercial editing, colour grading, Fusion motion graphics, Fairlight audio mastering, and clean web/automation engineering across Visakhapatnam (Vizag), Vizianagaram, and remote teams worldwide."
 });
 
 export const generateSoftwareApplicationSchema = (data: {

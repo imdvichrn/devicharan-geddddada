@@ -3,7 +3,7 @@
     "id": "who-is-devicharan",
     "question": "Who is Geddada Devicharan?",
     "keywords": ["who are you", "who is devicharan", "tell me about yourself", "bio", "background", "about"],
-    "answer": "Geddada Devicharan (@imdvichrn) is an independent freelance video editor, motion designer (DaVinci Resolve 20 Certified — 94%), and digital product builder based in Visakhapatnam (Vizag) & Visakhagram, AP, India, working remotely worldwide.",
+    "answer": "Geddada Devicharan (@imdvichrn) is an independent freelance video editor, motion designer (DaVinci Resolve 20 Certified — 94%), and digital product builder based in Visakhapatnam (Vizag), AP, India, working remotely worldwide.",
     "links": ["/about", "/works"]
   },
   {
@@ -51,8 +51,8 @@
   {
     "id": "location",
     "question": "Where is Devicharan located?",
-    "keywords": ["location", "where are you", "city", "country", "india", "vizag", "visakhapatnam", "visakhagram"],
-    "answer": "Devicharan is based in Visakhapatnam (Vizag / Visakhagram), Andhra Pradesh, India, collaborating with local clients and remote teams worldwide.",
+    "keywords": ["location", "where are you", "city", "country", "india", "vizag", "visakhapatnam"],
+    "answer": "Devicharan is based in Visakhapatnam (Vizag), Andhra Pradesh, India, collaborating with local clients and remote teams worldwide.",
     "links": ["/contact"]
   }
 ]
